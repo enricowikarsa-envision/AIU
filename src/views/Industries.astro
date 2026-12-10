@@ -3,53 +3,76 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
-import { industries, alsoServed, clients } from '../data/site';
+import { industries, alsoWorking, clients, cases, trainingResults, trainedAcross, ownProof, COLORS } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
 const C = {
   en: {
-    title: 'Industries · AI for manufacturing, trading and healthcare | AIU',
-    desc: 'How AIU applies AI in manufacturing, trading and distribution, and healthcare, plus the other sectors we have trained and built for across Indonesia.',
-    label: 'Industries', h1: 'AI architecture should follow the operating model.',
-    lede: 'The underlying AI may be similar. The workflow architecture rarely is. These are the sectors where we go deepest.',
-    uses: 'Where AI helps', talk: 'Talk about',
-    alsoH: 'Also served', alsoP: 'Our training and systems work has reached teams across these sectors, from Java to Lombok.',
-    trustH: 'Clients and partners',
-    seeWork: 'See case studies',
+    title: 'Industries and case studies · AI for Indonesian businesses | AIU',
+    desc: 'How AIU applies AI training and systems across insurance, legal, energy and shipping, retail, manufacturing, trading, healthcare and automotive services, with case studies and results.',
+    label: 'Industries', h1: 'The AI may be similar. The workflow never is.',
+    lede: 'Every industry runs on different rules, data and people. AIU designs training and systems around how your sector actually works, with proof from teams like yours.',
+    jump: 'Jump to', cases: 'Case studies',
+    challenges: 'Common challenges', uses: 'Where AI helps', proof: 'Proof', start: 'Recommended start', talk: 'Talk about',
+    alsoH: 'Also working with',
+    noneH: 'Don’t see your industry?', noneP: 'The same approach works everywhere: train the people, find the workflow, build the system, make it stick.',
+    casesH: 'Production systems, not demonstrations.', casesP: 'Every engagement is measured by what changes in the business: hours saved, sales closed, teams that ship.',
+    challenge: 'Challenge', built: 'What we built', result: 'Result',
+    trH: 'Training results', acrossH: 'Training across industries',
+    ownH: 'Our own proof: an AI agent office',
+    clientsH: 'Trusted by teams at',
   },
   id: {
-    title: 'Industri · AI untuk manufaktur, perdagangan, dan kesehatan | AIU',
-    desc: 'Bagaimana AIU menerapkan AI di manufaktur, perdagangan dan distribusi, serta kesehatan, ditambah sektor lain yang telah kami latih dan bangunkan sistemnya di Indonesia.',
-    label: 'Industri', h1: 'Arsitektur AI harus mengikuti model operasional.',
-    lede: 'AI di baliknya mungkin serupa. Arsitektur alur kerjanya jarang sama. Inilah sektor yang paling kami dalami.',
-    uses: 'Di mana AI membantu', talk: 'Diskusikan',
-    alsoH: 'Sektor lain yang kami layani', alsoP: 'Pelatihan dan sistem kami telah menjangkau tim di berbagai sektor ini, dari Jawa hingga Lombok.',
-    trustH: 'Klien dan mitra',
-    seeWork: 'Lihat studi kasus',
+    title: 'Industri dan studi kasus · AI untuk bisnis Indonesia | AIU',
+    desc: 'Bagaimana AIU menerapkan pelatihan dan sistem AI di asuransi, hukum, energi dan pelayaran, ritel, manufaktur, perdagangan, kesehatan, dan layanan otomotif, lengkap dengan studi kasus dan hasilnya.',
+    label: 'Industri', h1: 'AI-nya mungkin mirip. Alur kerjanya tidak pernah sama.',
+    lede: 'Setiap industri punya aturan, data, dan orang yang berbeda. AIU merancang pelatihan dan sistem sesuai cara kerja industri Anda, dengan bukti dari tim yang mirip dengan tim Anda.',
+    jump: 'Langsung ke', cases: 'Studi kasus',
+    challenges: 'Tantangan umum', uses: 'Di mana AI membantu', proof: 'Bukti', start: 'Rekomendasi awal', talk: 'Diskusikan',
+    alsoH: 'Juga bekerja dengan',
+    noneH: 'Industri Anda belum ada di sini?', noneP: 'Pendekatan yang sama berlaku di mana saja: latih orangnya, temukan alur kerjanya, bangun sistemnya, pastikan melekat.',
+    casesH: 'Sistem yang berjalan, bukan sekadar demo.', casesP: 'Setiap kerja sama diukur dari apa yang berubah di bisnis: waktu yang dihemat, penjualan yang closing, tim yang berhasil membangun.',
+    challenge: 'Tantangan', built: 'Yang kami bangun', result: 'Hasil',
+    trH: 'Hasil pelatihan', acrossH: 'Pelatihan lintas industri',
+    ownH: 'Bukti dari bisnis kami sendiri: kantor AI agent',
+    clientsH: 'Dipercaya oleh tim di',
   },
 }[lang];
+const name = (w: any) => (typeof w === 'string' ? w : w[lang]);
+const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
+const lightOf: Record<string, number> = { [COLORS.blue]: 0, [COLORS.green]: 1, [COLORS.amber]: 2, [COLORS.coral]: 3 };
 ---
 <Base lang={lang} title={C.title} description={C.desc} route="industries">
   <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} light={1} ph2="#d9533f">
-    <a class="btn btn--blue" href={wa(u.ctaMsg)}>{u.cta}</a>
-    <a class="btn btn--ghost" href={r('work', lang)}>{C.seeWork}</a>
+    <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
+    <a class="btn btn--ghost" href="#cases">{C.cases}</a>
   </PageHero>
 
-  <section class="sec">
+  <section class="sec sec--tight" style="border-bottom:1px solid var(--line)">
+    <div class="wrap jumpnav">
+      <span class="mono" style="margin-right:.6rem">{C.jump}</span>
+      {industries.map((ind) => <a class="btn btn--ghost" href={`#${ind.key}`}><span class="dot" style={`background:${ind.color}`}></span>{ind.name[lang]}</a>)}
+      <a class="btn btn--ghost" href="#cases">{C.cases}</a>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:clamp(1rem,3vw,2rem)">
     <div class="wrap">
       {industries.map((ind, i) => (
-        <article class="iblock" id={ind.key} data-light={[0, 1, 3][i]} data-sc-in>
+        <article class="iblock2" id={ind.key} data-light={lightOf[ind.color]} data-sc-in>
           <div>
             <span class="mono"><span class="dot" style={`background:${ind.color}`}></span>0{i + 1}</span>
-            <h2 class="d-lg" style="margin-top:.8rem">{ind.name[lang]}</h2>
-            <small>{ind.sub[lang]}</small>
+            <h2 class="d-lg">{ind.name[lang]}</h2>
+            <p class="tagline">{ind.tag[lang]}</p>
           </div>
-          <div>
-            <p class="lede">{ind.lead[lang]}</p>
-            <span class="mono">{C.uses}</span>
-            <ul style="margin-top:.6rem">{ind.uses[lang].map((x) => <li>{x}</li>)}</ul>
-            <p style="margin-top:1.4rem"><a class="btn btn--ghost" href={wa(`${u.ctaMsg} (${ind.name[lang]})`)}>{C.talk}: {ind.name[lang]}</a></p>
+          <div class="cols">
+            <div class="full"><h3 class="mono">{C.challenges}</h3><ul class="chiplist">{ind.challenges[lang].map((x) => <li>{x}</li>)}</ul></div>
+            <div><h3 class="mono">{C.uses}</h3><ul class="plain">{ind.uses[lang].map((x) => <li>{x}</li>)}</ul></div>
+            <div><h3 class="mono">{C.proof}</h3><ul class="plain">{ind.proof[lang].map((x) => <li><b>{x[0]}</b>: {x[1]}</li>)}</ul>
+              {ind.note && <p style="margin:.9rem 0 0;color:var(--sc-ink-soft);font-size:.92rem;line-height:1.5">{ind.note[lang]}</p>}</div>
+            <div class="full startbox"><span class="mono">{C.start}</span><span>{ind.start[lang]}</span></div>
+            <div class="full"><a class="btn btn--ghost" href={wa(`${u.ctaMsg} (${ind.name[lang]})`)}>{C.talk}: {ind.name[lang]}</a></div>
           </div>
         </article>
       ))}
@@ -57,13 +80,72 @@ const C = {
   </section>
 
   <section class="sec sec--stone">
-    <div class="wrap">
-      <div class="head2" data-sc-in><h2 class="d-lg">{C.alsoH}</h2><p>{C.alsoP}</p></div>
-      <div class="also" data-sc-in data-sc-stagger="30">{alsoServed[lang].map((x) => <span>{x}</span>)}</div>
-      <div style="margin-top:3.5rem" data-sc-in>
-        <span class="mono">{C.trustH}</span>
-        <div class="logos" style="border-top:0;padding-top:.8rem;margin-top:0">{clients.map((c) => <span>{c}</span>)}</div>
+    <div class="wrap split">
+      <h2 class="d-lg" data-sc-in>{C.alsoH}</h2>
+      <div data-sc-in>
+        <ul class="lines">{alsoWorking[lang].map((x, i) => <li><i style={`background:${fc[i % 4]}`}></i><span>{x}</span></li>)}</ul>
+        <h3 class="d-sm" style="margin:2.4rem 0 .6rem">{C.noneH}</h3>
+        <p style="margin:0 0 1.2rem;color:var(--sc-ink-soft);line-height:1.55;max-width:36rem">{C.noneP}</p>
+        <div class="ph__row" style="margin-top:0"><a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a><a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a></div>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="cases" style="scroll-margin-top:4rem">
+    <div class="wrap">
+      <div class="head2" data-sc-in><h2 class="d-lg">{C.casesH}</h2><p>{C.casesP}</p></div>
+      <div style="margin-top:2.5rem">
+        {cases.map((c) => (
+          <article class="case2" data-light={lightOf[c.color]} data-sc-in>
+            <div>
+              <div class="case__n" style={`color:${c.color}`}>{c.n}</div>
+              <p class="mono" style="margin-top:1rem">{c.sector[lang]}</p>
+            </div>
+            <div>
+              <h3 class="d-md">{c.h[lang]}</h3>
+              <p class="meta"><span>{name(c.who)}</span><span>{c.kind[lang]}</span></p>
+              <div class="case__grid">
+                <div><h4 class="mono" style="margin:0 0 .5rem">{C.challenge}</h4><p>{c.challenge[lang]}</p></div>
+                <div><h4 class="mono" style="margin:0 0 .5rem">{C.built}</h4><p>{c.built[lang]}</p></div>
+                <div><h4 class="mono" style="margin:0 0 .5rem">{C.result}</h4><p>{c.result[lang]}</p></div>
+              </div>
+              {c.q && <blockquote class="quote" style="margin-top:1.6rem"><p>"{c.q[lang]}"</p><cite>{c.by}</cite></blockquote>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--stone">
+    <div class="wrap">
+      <h2 class="d-lg" data-sc-in>{C.trH}</h2>
+      <div class="cards" data-sc-in data-sc-stagger="60">
+        {trainingResults.map((x, i) => (
+          <div class="card"><i class="bar-top" style={`background:${fc[i]}`}></i><h3>{x.h[lang]}</h3><p>{x.who[lang]}</p>
+            {x.q && <blockquote class="quote"><p>"{x.q[lang]}"</p><cite>{x.by}</cite></blockquote>}
+          </div>
+        ))}
+        <div class="card"><i class="bar-top" style={`background:${fc[3]}`}></i><h3>{C.acrossH}</h3><ul class="plain" style="list-style:none;margin:0;padding:0">{trainedAcross[lang].map((x) => <li style="padding:.4rem 0;border-top:1px solid var(--line);font-size:.92rem;color:#2b2b27">{x}</li>)}</ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <h2 class="d-lg" data-sc-in>{C.ownH}</h2>
+      <div data-sc-in>
+        <div class="statrow" style="--cols:3">{ownProof.stats.map((s) => <div><b>{s.n}</b><span>{s.l[lang]}</span></div>)}</div>
+        <p class="lede" style="margin-top:1.6rem">{ownProof.text[lang]}</p>
+        <a class="svc__more" style="display:inline-block" href="https://www.instagram.com/the7percent.co/" rel="noopener">@the7percent.co</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tight" style="border-top:1px solid var(--line)">
+    <div class="wrap" data-sc-in>
+      <span class="mono">{C.clientsH}</span>
+      <div class="logos" style="border-top:0;padding-top:.8rem;margin-top:0">{clients.map((c) => <span>{c}</span>)}</div>
     </div>
   </section>
 

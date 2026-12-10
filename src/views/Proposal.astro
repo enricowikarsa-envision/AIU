@@ -1,0 +1,153 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { t, WA, WA_DISPLAY, type Lang } from '../i18n/ui';
+import { EMAIL } from '../data/site';
+
+const { lang } = Astro.props as { lang: Lang };
+const u = t(lang);
+const C = {
+  en: {
+    title: 'Request a training proposal | AIU',
+    desc: 'Tell us about your team. AIU designs an AI training program around your workflows and sends a proposal within 2 working days.',
+    label: 'Proposal', h1: 'Request a training proposal.',
+    lede: 'Tell us about your team. We’ll design a program around your workflows and send a proposal within 2 working days.',
+    nextH: 'What happens next',
+    next: [['You submit the form', '(2 minutes).'], ['Short call:', 'we learn about your team, goals and timing (15 to 30 minutes).'], ['Tailored proposal:', 'program design, format, agenda and investment, within 2 working days.'], ['Pre-session briefing:', 'we customize the materials to your industry and use cases.']],
+    f: {
+      name: 'Full name', company: 'Company', job: 'Job title', wa: 'WhatsApp number', email: 'Work email', industry: 'Industry', size: 'Number of participants',
+      who: 'Who will attend?', format: 'Preferred format', delivery: 'Delivery', loc: 'Location (if on-site)', timing: 'Preferred timing', goal: 'What do you want AI to help your team with?', impl: 'Interested in implementation after training?',
+    },
+    industries: ['Insurance', 'Legal and professional services', 'Energy, shipping and industrial', 'Retail and consumer', 'Manufacturing', 'Trading and distribution', 'Healthcare and wellness', 'Automotive services', 'Finance', 'Education', 'Other'],
+    sizes: ['1 to 10', '11 to 30', '31 to 100', '100+'],
+    whos: ['Leadership / C-level', 'Marketing and sales', 'Operations and admin', 'Legal', 'Finance', 'Agents / field team', 'Company-wide'],
+    formats: ['Keynote', 'Half-day', '1-day', '2-day', 'Not sure'],
+    deliveries: ['On-site', 'Online', 'Hybrid'],
+    timings: ['This month', 'Next 1 to 3 months', 'Later', 'Not sure yet'],
+    impls: ['Yes', 'Maybe', 'Not now'],
+    send: 'Send my request',
+    note: 'Protected under our NDA-by-default policy and handled in line with UU PDP. Sending opens a WhatsApp message to AIU with your answers; nothing is stored on this website.',
+    err: 'Please fill in the required fields marked with *.',
+    msgHead: 'Hi AIU, I would like a training proposal.',
+    thanksH: 'Thank you. Your request is ready to send.',
+    thanksP: 'WhatsApp has opened with your answers. Once it reaches us, we’ll contact you within 1 working day to schedule a short call, and send your proposal within 2 working days after that.',
+    again: 'Send on WhatsApp', copy: 'Copy message', copied: 'Copied',
+    talkH: 'Prefer to talk first?',
+  },
+  id: {
+    title: 'Minta proposal pelatihan | AIU',
+    desc: 'Ceritakan tentang tim Anda. AIU merancang program pelatihan AI sesuai alur kerja Anda dan mengirimkan proposal dalam 2 hari kerja.',
+    label: 'Proposal', h1: 'Minta proposal pelatihan.',
+    lede: 'Ceritakan tentang tim Anda. Kami rancang program sesuai alur kerja Anda dan kirimkan proposal dalam 2 hari kerja.',
+    nextH: 'Langkah selanjutnya',
+    next: [['Isi formulir', '(2 menit).'], ['Diskusi singkat:', 'kami pelajari tim, tujuan, dan jadwal Anda (15 sampai 30 menit).'], ['Proposal khusus:', 'desain program, format, agenda, dan investasi, dalam 2 hari kerja.'], ['Briefing sebelum sesi:', 'materi kami sesuaikan dengan industri dan kebutuhan Anda.']],
+    f: {
+      name: 'Nama lengkap', company: 'Perusahaan', job: 'Jabatan', wa: 'Nomor WhatsApp', email: 'Email kantor', industry: 'Industri', size: 'Jumlah peserta',
+      who: 'Siapa yang akan ikut?', format: 'Format yang diinginkan', delivery: 'Pelaksanaan', loc: 'Lokasi (jika on-site)', timing: 'Waktu yang diinginkan', goal: 'Apa yang ingin dibantu AI untuk tim Anda?', impl: 'Tertarik lanjut ke implementasi setelah pelatihan?',
+    },
+    industries: ['Asuransi', 'Hukum dan jasa profesional', 'Energi, pelayaran, dan industri', 'Ritel dan consumer', 'Manufaktur', 'Perdagangan dan distribusi', 'Kesehatan dan wellness', 'Layanan otomotif', 'Keuangan', 'Pendidikan', 'Lainnya'],
+    sizes: ['1 sampai 10', '11 sampai 30', '31 sampai 100', '100+'],
+    whos: ['Pimpinan / C-level', 'Marketing dan sales', 'Operasional dan admin', 'Hukum', 'Keuangan', 'Agen / tim lapangan', 'Seluruh perusahaan'],
+    formats: ['Keynote', 'Setengah hari', '1 hari', '2 hari', 'Belum tahu'],
+    deliveries: ['On-site', 'Online', 'Hybrid'],
+    timings: ['Bulan ini', '1 sampai 3 bulan ke depan', 'Nanti', 'Belum tahu'],
+    impls: ['Ya', 'Mungkin', 'Belum sekarang'],
+    send: 'Kirim permintaan',
+    note: 'Dilindungi kebijakan NDA kami dan dikelola sesuai UU PDP. Mengirim formulir akan membuka pesan WhatsApp ke AIU berisi jawaban Anda; tidak ada data yang disimpan di website ini.',
+    err: 'Mohon isi kolom wajib yang bertanda *.',
+    msgHead: 'Halo AIU, saya ingin meminta proposal pelatihan.',
+    thanksH: 'Terima kasih. Permintaan Anda siap dikirim.',
+    thanksP: 'WhatsApp sudah terbuka berisi jawaban Anda. Setelah kami terima, kami akan menghubungi Anda dalam 1 hari kerja untuk menjadwalkan diskusi singkat, lalu mengirimkan proposal dalam 2 hari kerja setelahnya.',
+    again: 'Kirim via WhatsApp', copy: 'Salin pesan', copied: 'Tersalin',
+    talkH: 'Ingin ngobrol dulu?',
+  },
+}[lang];
+const F = C.f;
+const cfg = JSON.stringify({ wa: WA, head: C.msgHead, copied: C.copied });
+---
+<Base lang={lang} title={C.title} description={C.desc} route="proposal">
+  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} light={0} />
+
+  <section class="sec sec--stone" style="padding-block:clamp(3rem,6vw,5rem)">
+    <div class="wrap split">
+      <h2 class="d-md" data-sc-in>{C.nextH}</h2>
+      <ul class="lines numbered" data-sc-in>{C.next.map((x) => <li><i></i><span><b>{x[0]}</b> {x[1]}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <form class="pform" id="pform" novalidate data-cfg={cfg}>
+        <div><label for="f-name">{F.name}<span class="req" aria-hidden="true">*</span></label><input id="f-name" name={F.name} type="text" autocomplete="name" required></div>
+        <div><label for="f-company">{F.company}<span class="req" aria-hidden="true">*</span></label><input id="f-company" name={F.company} type="text" autocomplete="organization" required></div>
+        <div><label for="f-job">{F.job}<span class="req" aria-hidden="true">*</span></label><input id="f-job" name={F.job} type="text" autocomplete="organization-title" required></div>
+        <div><label for="f-wa">{F.wa}<span class="req" aria-hidden="true">*</span></label><input id="f-wa" name={F.wa} type="tel" autocomplete="tel" required></div>
+        <div><label for="f-email">{F.email}<span class="req" aria-hidden="true">*</span></label><input id="f-email" name={F.email} type="email" autocomplete="email" required></div>
+        <div><label for="f-ind">{F.industry}<span class="req" aria-hidden="true">*</span></label><select id="f-ind" name={F.industry} required><option value=""></option>{C.industries.map((x) => <option>{x}</option>)}</select></div>
+        <div><label for="f-size">{F.size}<span class="req" aria-hidden="true">*</span></label><select id="f-size" name={F.size} required><option value=""></option>{C.sizes.map((x) => <option>{x}</option>)}</select></div>
+        <div><label for="f-time">{F.timing}</label><select id="f-time" name={F.timing}><option value=""></option>{C.timings.map((x) => <option>{x}</option>)}</select></div>
+        <fieldset class="wide" style="border:0;margin:0;padding:0"><legend class="flabel">{F.who}</legend><div class="opts">{C.whos.map((x) => <label class="opt"><input type="checkbox" name={F.who} value={x}><span>{x}</span></label>)}</div></fieldset>
+        <fieldset class="wide" style="border:0;margin:0;padding:0"><legend class="flabel">{F.format}</legend><div class="opts">{C.formats.map((x) => <label class="opt"><input type="radio" name={F.format} value={x}><span>{x}</span></label>)}</div></fieldset>
+        <fieldset style="border:0;margin:0;padding:0"><legend class="flabel">{F.delivery}</legend><div class="opts">{C.deliveries.map((x) => <label class="opt"><input type="radio" name={F.delivery} value={x}><span>{x}</span></label>)}</div></fieldset>
+        <div><label for="f-loc">{F.loc}</label><input id="f-loc" name={F.loc} type="text"></div>
+        <div class="wide"><label for="f-goal">{F.goal}<span class="req" aria-hidden="true">*</span></label><textarea id="f-goal" name={F.goal} rows="4" required></textarea></div>
+        <fieldset class="wide" style="border:0;margin:0;padding:0"><legend class="flabel">{F.impl}</legend><div class="opts">{C.impls.map((x) => <label class="opt"><input type="radio" name={F.impl} value={x}><span>{x}</span></label>)}</div></fieldset>
+        <div class="wide">
+          <button class="btn btn--blue" type="submit">{C.send}</button>
+          <p class="fnote">{C.note}</p>
+          <p class="err" role="alert" hidden>{C.err}</p>
+        </div>
+      </form>
+
+      <div class="thanks" id="thanks" hidden tabindex="-1">
+        <h2 class="d-md">{C.thanksH}</h2>
+        <p class="lede" style="margin-top:1rem;font-size:1.1rem;line-height:1.55;color:#2b2b27">{C.thanksP}</p>
+        <div class="ph__row"><a class="btn btn--blue" id="t-send" href={WA} target="_blank" rel="noopener">{C.again}</a><button class="btn btn--ghost" type="button" id="t-copy">{C.copy}</button></div>
+        <pre id="t-msg"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--stone">
+    <div class="wrap split">
+      <h2 class="d-md" data-sc-in>{C.talkH}</h2>
+      <ul class="lines" data-sc-in>
+        <li><i style="background:#2e8a57"></i><span><b><a href={WA}>{WA_DISPLAY}</a></b> · WhatsApp</span></li>
+        <li><i style="background:#2f56d9"></i><span><b><a href={`mailto:${EMAIL}`}>{EMAIL}</a></b> · Email</span></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+(function () {
+  var form = document.getElementById('pform'); if (!form) return;
+  var cfg = JSON.parse(form.getAttribute('data-cfg'));
+  var err = form.querySelector('.err'), thanks = document.getElementById('thanks');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bad = [].filter.call(form.querySelectorAll('[required]'), function (el) { return !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value)); });
+    [].forEach.call(form.querySelectorAll('[required]'), function (el) { el.setAttribute('aria-invalid', bad.indexOf(el) > -1 ? 'true' : 'false'); });
+    if (bad.length) { err.hidden = false; bad[0].focus(); return; }
+    err.hidden = true;
+    var lines = [cfg.head, ''], seen = {};
+    [].forEach.call(form.elements, function (el) {
+      if (!el.name || seen[el.name] || el.type === 'submit') return;
+      var val;
+      if (el.type === 'checkbox' || el.type === 'radio') {
+        val = [].filter.call(form.querySelectorAll('[name="' + el.name + '"]'), function (x) { return x.checked; }).map(function (x) { return x.value; }).join(', ');
+      } else val = el.value.trim();
+      seen[el.name] = 1;
+      if (val) lines.push(el.name + ': ' + val);
+    });
+    var msg = lines.join('\n'), href = cfg.wa + '?text=' + encodeURIComponent(msg);
+    window.open(href, '_blank', 'noopener');
+    document.getElementById('t-send').href = href;
+    document.getElementById('t-msg').textContent = msg;
+    form.hidden = true; thanks.hidden = false; thanks.focus();
+    document.getElementById('t-copy').onclick = function () {
+      var b = this; if (navigator.clipboard) navigator.clipboard.writeText(msg).then(function () { b.textContent = cfg.copied; });
+    };
+  });
+})();
+</script>

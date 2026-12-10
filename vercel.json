@@ -2,5 +2,9 @@
   "framework": "astro",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/work", "destination": "/industries#cases", "permanent": true },
+    { "source": "/id/studi-kasus", "destination": "/id/industri#cases", "permanent": true }
+  ]
 }

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Lit from '../components/Lit.astro';
 import Logo from '../components/Logo.astro';
 import { t, r, wa, WA, WA_DISPLAY, type Lang } from '../i18n/ui';
-import { pillars, steps, levels, industries, principles, team, clients, faqCore } from '../data/site';
+import { pillars, stages, levels, industries, principles, team, clients, faqCore, stats, statsNote, results, ownership } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -19,16 +19,16 @@ const C = {
     gapA: 'AI adoption is easy.', gapB: 'Making it part of how your company runs is not.',
     gapLede: 'Access stopped being the problem. The hard part is fitting AI into real workflows, internal data, existing systems and the people who run them.',
     symptoms: [['Fragmented usage', 'Every team experiments alone, with no shared way of working.'], ['Manual bottlenecks', 'Your best people still spend the week on repetitive work.'], ['Disconnected data', 'Knowledge sits in documents, spreadsheets, CRMs and inboxes.'], ['Pilots that stall', 'The demo impressed. Nobody uses it three months later.']],
-    proof: [['companies trained'], ['participants, Java to Lombok'], ['delivered in both languages']],
-    clientsLabel: 'Clients and partners',
+    clientsLabel: 'Trusted by teams at',
     svcLabel: 'What we do', svcA: 'Training is where we start.', svcB: 'Systems are what we leave behind.',
     typical: 'Typical start', allServices: 'All services in detail',
-    methodH: 'From business requirement to production system.',
-    methodP: 'Strategy is not deployment. A prototype is not production. Tap a step to see what you leave with.',
-    leaveWith: 'You leave with', tap: 'Tap to see the outcome', again: 'Then we do it again, for the next team.',
+    methodH: 'From the first training to everyday use.',
+    methodP: 'Most providers do one piece. Some only train, some only build. AIU covers all four stages, so nothing is lost between them. Tap a stage to see what you leave with.',
+    leaveWith: 'You leave with', tap: 'Tap to see the outcome', again: 'We build it with you, hand you the keys, and move to your next use case.', howMore: 'See how we work',
     capLabel: 'Capability building', capA: 'The objective is not tool familiarity.', capB: 'It is operational competency.',
     capFoot: '1 to 2 day intensives · Real business use cases · Automation and creative AI · Post-training advisory',
-    indH: 'AI architecture should follow the operating model.', indP: 'The underlying AI may be similar. The workflow architecture rarely is.', indMore: 'See every industry',
+    indH: 'The AI may be similar. The workflow never is.', indP: 'Every industry runs on different rules, data and people. We design training and systems around how yours actually works.', indMore: 'See industries and case studies',
+    resH: 'Production systems, not demonstrations.', resMore: 'See all case studies',
     scoreLabel: 'AI opportunity score', scoreH: 'Where will AI pay off first?', scoreP: 'Pick one workflow you would like to improve. Rate it on the six factors we use in every assessment.',
     factors: [['Business impact', 'How much revenue, cost, speed or quality is at stake?'], ['Process readiness', 'Is the workflow clear, repeated and standardized?'], ['Data readiness', 'Is the information it needs available and structured?'], ['Integration ease', 'How easy is it to connect the systems involved?'], ['Human oversight', 'Are review, approval and escalation points clear?'], ['Deployment feasibility', 'Are effort, risk and team adoption manageable?']],
     bands: ['Ready to build', 'Pilot-ready, with some preparation', 'Map before you build'],
@@ -38,14 +38,14 @@ const C = {
     selfCheck: 'A quick self-check, not a formal assessment.', talk: 'Talk through your score',
     scoreMsg: 'Hi AIU, I scored {s}/100 on your AI opportunity score. Can we talk it through?',
     prinH: 'Six principles behind every engagement.', prinP: 'We do not engineer AI around the tool. We engineer it around how your business actually operates.',
-    faqH: 'Questions we get asked', faqP: 'Still unsure? Ask us directly on the free 20-minute call.', faqMore: 'All services',
+    faqH: 'Questions we get asked', faqP: 'Still unsure? Ask us directly in a free consultation.', faqMore: 'How we work',
     faqExtra: [
-      ['How much does it cost?', 'It depends on the scope: how many people take part, which workflows are involved and which systems need to connect. After the free 20-minute call we send a written proposal for the first step, with its price, before any work starts.'],
-      ['How long does it take?', 'Training programs run as 1 to 2 day intensives. For automation and internal systems, the timeline depends on the workflow and the systems involved, and we agree it in the proposal before we build.'],
-      ['Which industries do you work with?', 'Mainly manufacturing, trading and distribution, and healthcare. We have also worked with consumer and retail brands, professional services, logistics, automotive, insurance and family businesses, among others.'],
+      ['How much does it cost?', 'It depends on the scope: how many people take part, the format, and which workflows and systems are involved. After a short call we send a tailored proposal within 2 working days, covering program design, format, agenda and investment, before any work starts.'],
+      ['How long does it take?', 'Training runs from a 1 to 2 hour keynote to a half-day workshop, a 1-day intensive or a 2-day intensive program. For automation and internal systems, the timeline depends on the workflow and the systems involved, and we agree it in the proposal before we build.'],
+      ['Which industries do you work with?', 'Insurance, legal and professional services, energy and shipping, retail and consumer, manufacturing, trading and distribution, healthcare and wellness, and automotive services, plus finance, education, non-profits and media.'],
     ],
-    teamH: 'Strategy, engineering, automation and content. One team.', teamMore: 'About AIU',
-    closeH: "Let's build AI that actually works.", closeP: 'From business requirement to a system your team runs every day. Twenty minutes, free, in Bahasa Indonesia or English.',
+    teamH: 'Built by operators, not just presenters.', teamMore: 'About AIU',
+    closeH: "Let's build AI your team actually uses.", closeP: "Tell us about your team and we'll send a training proposal tailored to your workflows within 2 working days. Or start with a free consultation, in Bahasa Indonesia or English.",
     reasonsLabel: 'Or start with what is pushing you',
     reasons: ['Our team has AI licenses nobody really uses', 'Leadership is asking what AI is delivering', 'One manual workflow eats hours every week', 'We need more content than our team can make', 'We are not sure where to start'],
     reasonMsg: 'Hi AIU, ',
@@ -61,16 +61,16 @@ const C = {
     gapA: 'Mengadopsi AI itu mudah.', gapB: 'Menjadikannya bagian dari cara perusahaan berjalan, tidak.',
     gapLede: 'Akses bukan lagi masalah. Tantangannya adalah memasukkan AI ke dalam alur kerja nyata, data internal, sistem yang sudah ada, dan orang-orang yang menjalankannya.',
     symptoms: [['Penggunaan terpecah', 'Setiap tim bereksperimen sendiri, tanpa cara kerja bersama.'], ['Hambatan manual', 'Orang terbaik Anda masih menghabiskan minggunya untuk pekerjaan berulang.'], ['Data terpisah-pisah', 'Pengetahuan tersebar di dokumen, spreadsheet, CRM, dan kotak masuk.'], ['Pilot yang mandek', 'Demonya mengesankan. Tiga bulan kemudian, tidak ada yang memakainya.']],
-    proof: [['perusahaan telah dilatih'], ['peserta, dari Jawa hingga Lombok'], ['disampaikan dalam dua bahasa']],
-    clientsLabel: 'Klien dan mitra',
+    clientsLabel: 'Dipercaya oleh tim di',
     svcLabel: 'Layanan kami', svcA: 'Pelatihan adalah titik awal kami.', svcB: 'Sistem adalah yang kami tinggalkan.',
     typical: 'Biasanya dimulai dari', allServices: 'Lihat detail semua layanan',
-    methodH: 'Dari kebutuhan bisnis menjadi sistem yang berjalan.',
-    methodP: 'Strategi bukan implementasi. Prototipe bukan produksi. Ketuk tiap tahap untuk melihat hasilnya.',
-    leaveWith: 'Hasil untuk Anda', tap: 'Ketuk untuk melihat hasil', again: 'Lalu kami ulangi, untuk tim berikutnya.',
+    methodH: 'Dari pelatihan pertama sampai dipakai setiap hari.',
+    methodP: 'Kebanyakan penyedia hanya mengerjakan satu bagian: ada yang hanya melatih, ada yang hanya membangun. AIU mengerjakan keempat tahap, jadi tidak ada yang hilang di tengah jalan. Ketuk tiap tahap untuk melihat hasilnya.',
+    leaveWith: 'Hasil untuk Anda', tap: 'Ketuk untuk melihat hasil', again: 'Kami bangun bersama Anda, serahkan kuncinya, lalu lanjut ke kebutuhan Anda berikutnya.', howMore: 'Lihat cara kerja kami',
     capLabel: 'Pengembangan kapabilitas', capA: 'Tujuannya bukan sekadar mengenal alat.', capB: 'Tujuannya kompetensi operasional.',
     capFoot: 'Program intensif 1 sampai 2 hari · Kasus bisnis nyata · AI untuk otomasi dan kreatif · Pendampingan pascapelatihan',
-    indH: 'Arsitektur AI harus mengikuti model operasional.', indP: 'AI di baliknya mungkin serupa. Arsitektur alur kerjanya jarang sama.', indMore: 'Lihat semua industri',
+    indH: 'AI-nya mungkin mirip. Alur kerjanya tidak pernah sama.', indP: 'Setiap industri punya aturan, data, dan orang yang berbeda. Kami merancang pelatihan dan sistem sesuai cara kerja industri Anda.', indMore: 'Lihat industri dan studi kasus',
+    resH: 'Sistem yang berjalan, bukan sekadar demo.', resMore: 'Lihat semua studi kasus',
     scoreLabel: 'Skor peluang AI', scoreH: 'Di mana AI paling cepat memberi hasil?', scoreP: 'Pilih satu alur kerja yang ingin Anda perbaiki. Nilai dengan enam faktor yang kami gunakan di setiap asesmen.',
     factors: [['Dampak bisnis', 'Seberapa besar pendapatan, biaya, kecepatan, atau kualitas yang dipertaruhkan?'], ['Kesiapan proses', 'Apakah alur kerjanya jelas, berulang, dan terstandar?'], ['Kesiapan data', 'Apakah informasi yang dibutuhkan tersedia dan terstruktur?'], ['Kemudahan integrasi', 'Seberapa mudah menghubungkan sistem yang terlibat?'], ['Pengawasan manusia', 'Apakah titik tinjauan, persetujuan, dan eskalasi sudah jelas?'], ['Kelayakan implementasi', 'Apakah upaya, risiko, dan adopsi tim masih terkelola?']],
     bands: ['Siap dibangun', 'Siap untuk pilot, dengan sedikit persiapan', 'Petakan dulu sebelum membangun'],
@@ -80,14 +80,14 @@ const C = {
     selfCheck: 'Penilaian mandiri singkat, bukan asesmen formal.', talk: 'Diskusikan skor Anda',
     scoreMsg: 'Halo AIU, skor peluang AI saya {s}/100. Bisa kita diskusikan?',
     prinH: 'Enam prinsip di balik setiap kerja sama.', prinP: 'Kami tidak merancang AI di sekitar alatnya. Kami merancangnya di sekitar cara bisnis Anda benar-benar berjalan.',
-    faqH: 'Pertanyaan yang sering diajukan', faqP: 'Masih ragu? Tanyakan langsung di panggilan gratis 20 menit.', faqMore: 'Semua layanan',
+    faqH: 'Pertanyaan yang sering diajukan', faqP: 'Masih ragu? Tanyakan langsung di konsultasi gratis.', faqMore: 'Cara kerja kami',
     faqExtra: [
       ['Berapa biayanya?', 'Tergantung cakupannya: berapa banyak peserta, alur kerja mana yang dilibatkan, dan sistem apa yang perlu dihubungkan. Setelah panggilan gratis 20 menit, kami mengirim proposal tertulis untuk langkah pertama, lengkap dengan harganya, sebelum pekerjaan dimulai.'],
       ['Berapa lama prosesnya?', 'Program pelatihan berjalan sebagai intensif 1 sampai 2 hari. Untuk otomasi dan sistem internal, durasinya tergantung pada alur kerja dan sistem yang terlibat, dan kami sepakati dalam proposal sebelum mulai membangun.'],
       ['Industri apa saja yang Anda tangani?', 'Terutama manufaktur, perdagangan dan distribusi, serta kesehatan. Kami juga pernah bekerja dengan brand konsumen dan ritel, jasa profesional, logistik, otomotif, asuransi, dan bisnis keluarga, di antaranya.'],
     ],
-    teamH: 'Strategi, engineering, otomasi, dan konten. Satu tim.', teamMore: 'Tentang AIU',
-    closeH: 'Mari bangun AI yang benar-benar berjalan.', closeP: 'Dari kebutuhan bisnis menjadi sistem yang dipakai tim Anda setiap hari. Dua puluh menit, gratis, dalam Bahasa Indonesia atau Inggris.',
+    teamH: 'Dibangun oleh praktisi, bukan sekadar pembicara.', teamMore: 'Tentang AIU',
+    closeH: 'Mari bangun AI yang benar-benar dipakai tim Anda.', closeP: 'Ceritakan tentang tim Anda dan kami kirimkan proposal pelatihan yang disesuaikan dengan alur kerja Anda dalam 2 hari kerja. Atau mulai dengan konsultasi gratis, dalam Bahasa Indonesia atau Inggris.',
     reasonsLabel: 'Atau mulai dari yang paling mendesak',
     reasons: ['Tim kami punya lisensi AI, tapi jarang dipakai', 'Pimpinan menanyakan hasil nyata dari AI', 'Satu alur kerja manual menyita berjam-jam setiap minggu', 'Kami butuh konten lebih banyak dari kapasitas tim', 'Kami belum tahu harus mulai dari mana'],
     reasonMsg: 'Halo AIU, ',
@@ -119,8 +119,8 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
     <div class="h-sub">
       <p>{C.sub}</p>
       <div class="row">
-        <a class="btn btn--blue" href={wa(u.ctaMsg)}>{u.cta}</a>
-        <a class="btn btn--ghost" href="#score">{C.score}</a>
+        <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
+        <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>
       </div>
     </div>
     <div class="h-beat">
@@ -140,11 +140,10 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
     <div class="symptoms" data-sc-in data-sc-stagger="70">
       {C.symptoms.map((s) => <div><h3>{s[0]}</h3><p>{s[1]}</p></div>)}
     </div>
-    <div class="proof">
-      <div class="proof__item"><span class="proof__n"><span data-sc-count="0 50">50</span>+</span><span class="proof__l">{C.proof[0][0]}</span></div>
-      <div class="proof__item"><span class="proof__n"><span data-sc-count="0 1,000">1,000</span>+</span><span class="proof__l">{C.proof[1][0]}</span></div>
-      <div class="proof__item"><span class="proof__n">ID · EN</span><span class="proof__l">{C.proof[2][0]}</span></div>
+    <div class="proof proof--4">
+      {stats.map((st) => { const m = st.n[lang].match(/^([\d.,]+)(.*)$/); return <div class="proof__item"><span class="proof__n">{m && !m[1].includes('.') ? <span data-sc-count={`0 ${m[1]}`}>{m[1]}</span> : <span>{m ? m[1] : st.n[lang]}</span>}{m ? m[2] : ''}</span><span class="proof__l">{st.l[lang]}</span></div>; })}
     </div>
+    <p class="proof__note">{statsNote[lang]}</p>
     <div class="logos" aria-label={C.clientsLabel}>{clients.map((c) => <span>{c}</span>)}</div>
   </div>
 </section>
@@ -187,12 +186,13 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
         <h2 class="d-lg">{C.methodH}</h2>
         <p>{C.methodP}</p>
       </div>
-      {steps.map((s, i) => (
+      {stages.map((s, i) => (
         <button class="step step--fx" aria-expanded="false"><canvas class="bgfx" data-bgfx="stipple" data-bg="#fcfcfa" data-seed={i} aria-hidden="true"></canvas><span class="step__n">{s.n}</span><span class="step__t">{s.t[lang]}</span><p class="step__d">{s.d[lang]}</p><span class="step__out"><span class="mono">{C.leaveWith}</span><span>{s.out[lang]}</span></span><span class="step__hint">{C.tap}</span></button>
       ))}
       <div class="rail__note">
+        <p class="arcline">{ownership[lang].join(' → ')}</p>
         <p>{C.again}</p>
-        <a class="btn btn--ink" href={wa(u.ctaMsg)} style="align-self:flex-start">{u.cta}</a>
+        <a class="btn btn--ink" href={`${r('services', lang)}#how-we-work`} style="align-self:flex-start">{C.howMore}</a>
       </div>
     </div>
   </div>
@@ -224,7 +224,21 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
       <p style="margin-top:1.6rem"><a class="btn btn--ghost" href={r('industries', lang)}>{C.indMore}</a></p>
     </div>
     <div class="ind__rows" data-sc-in data-sc-stagger="80">
-      {industries.map((i) => <div><div><h3 class="d-sm">{i.name[lang]}</h3><small>{i.sub[lang]}</small></div><p>{i.uses[lang].join(', ')}.</p></div>)}
+      {industries.map((i) => <a class="ind__row" href={`${r('industries', lang)}#${i.key}`}><div><h3 class="d-sm">{i.name[lang]}</h3><small>{i.tag[lang]}</small></div><p>{i.short[lang]}</p></a>)}
+    </div>
+  </div>
+</section>
+
+<!-- 6b · RESULTS -->
+<section class="sc-section" data-sc-act="flow" data-sc-drift="#f4f3ef" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head2" data-sc-in><h2 class="d-lg">{C.resH}</h2><p><a class="btn btn--ghost" href={`${r('industries', lang)}#cases`}>{C.resMore}</a></p></div>
+    <div class="cards" data-sc-in data-sc-stagger="60">
+      {results.map((x) => (
+        <div class="card"><i class="bar-top" style={`background:${x.color}`}></i><h3>{x.h[lang]}</h3><span class="mono">{x.who}</span><p>{x.d[lang]}</p>
+          {x.q && <blockquote class="quote"><p>"{x.q[lang]}"</p><cite>{x.by}</cite></blockquote>}
+        </div>
+      ))}
     </div>
   </div>
 </section>
@@ -278,7 +292,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
   <div class="wrap">
     <div class="head2" data-sc-in><h2 class="d-lg" style="max-width:50rem">{C.teamH}</h2><p><a class="btn btn--ghost" href={r('about', lang)}>{C.teamMore}</a></p></div>
     <div class="team__grid" data-sc-in data-sc-stagger="60">
-      {team.map((m) => <div class="person"><div class="person__tile" style={`--pc:${m.color}`} aria-hidden="true">{m.i}</div><h3>{m.name}</h3><p>{m.role[lang]}</p></div>)}
+      {team.map((m) => <div class="person"><div class="person__tile" style={`--pc:${m.color}`} aria-hidden="true">{m.i}</div><h3>{m.name}</h3><p>{m.role[lang]}</p><p class="person__bio">{m.short[lang]}</p></div>)}
     </div>
   </div>
 </section>
@@ -289,7 +303,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
     <div class="faqs__head" data-sc-in>
       <h2 class="d-lg">{C.faqH}</h2>
       <p>{C.faqP}</p>
-      <p><a class="btn btn--ghost" href={r('services', lang)}>{C.faqMore}</a></p>
+      <p class="band__cta"><a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a><a class="btn btn--ghost" href={`${r('services', lang)}#how-we-work`}>{C.faqMore}</a></p>
     </div>
     <div class="faq" data-sc-in>{faqs.map((f) => <details><summary>{f[0]}</summary><p>{f[1]}</p></details>)}</div>
   </div>
@@ -304,7 +318,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
       <div>
         <h2 class="d-xl" data-sc-cue="0 1 0 0" data-sc-kinetic="lines">{C.closeH}</h2>
         <p data-sc-cue="0 1 0 0">{C.closeP}</p>
-        <a class="btn btn--blue" data-sc-magnet="0.26" data-sc-cue="0 1 0 0" data-sc-rise="0" href={wa(u.ctaMsg)}>{u.cta}</a>
+        <div class="band__cta" data-sc-cue="0 1 0 0" data-sc-rise="0"><a class="btn btn--blue" data-sc-magnet="0.26" href={r('proposal', lang)}>{u.proposal}</a><a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a></div>
       </div>
       <nav class="reasons" aria-label={C.reasonsLabel} data-sc-cue="0 1 0 0">
         <span class="mono">{C.reasonsLabel}</span>
@@ -313,7 +327,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
     </div>
     <footer class="foot">
       <span><Logo class="foot__logo" /> {u.footer.rights} · Jakarta, Indonesia</span>
-      <nav aria-label="Footer"><a href={r('services', lang)}>{u.nav.services}</a><a href={r('work', lang)}>{u.nav.work}</a><a href={r('blog', lang)}>{u.nav.blog}</a><a href={r('privacy', lang)}>{u.footer.privacy}</a><a href={WA}>WhatsApp {WA_DISPLAY}</a></nav>
+      <nav aria-label="Footer"><a href={r('training', lang)}>{u.nav.training}</a><a href={r('services', lang)}>{u.nav.services}</a><a href={r('industries', lang)}>{u.nav.industries}</a><a href={r('blog', lang)}>{u.nav.blog}</a><a href={r('privacy', lang)}>{u.footer.privacy}</a><a href={WA}>WhatsApp {WA_DISPLAY}</a></nav>
     </footer>
   </div>
 </section>

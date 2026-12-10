@@ -1,0 +1,148 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { t, r, wa, type Lang } from '../i18n/ui';
+import { stats, formats, modules, tracks, includes, programs, beyond, trainingFaq, trainingResults, COLORS } from '../data/site';
+
+const { lang } = Astro.props as { lang: Lang };
+const u = t(lang);
+const C = {
+  en: {
+    title: 'Corporate AI training for Indonesian teams | AIU',
+    desc: 'Hands-on AI training built around your team’s real work: keynotes, half-day workshops, 1-day and 2-day intensives, on-site anywhere in Indonesia or online, in Bahasa Indonesia or English.',
+    label: 'Training', h1: 'Training that ends in working output.',
+    lede: 'Hands-on AI programs built around your team’s real work. Your people leave able to use AI in their own jobs, not just talk about it.',
+    fast: 'Proposal within 2 working days.',
+    whyH: 'Why most AI training doesn’t stick',
+    why: ['Most AI training shows tools. People nod along, try a few prompts, and go back to how they worked before.', 'AIU training is different in three ways:'],
+    three: [['Built on your work.', 'Exercises use your team’s real tasks, documents and workflows, not generic examples.'], ['Ends in output.', 'Participants finish with something they built: a workflow, an automation, a prompt library, a working app.'], ['Connected to what comes next.', 'Every program ends with a roadmap, and AIU can implement it with you.']],
+    fmtH: 'Formats', fmtP: 'On-site anywhere in Indonesia or online. Bahasa Indonesia or English.',
+    modH: 'Modules', modP: 'Mix and match to fit your team. Each module runs 1 to 2 hours.',
+    thN: '#', thM: 'Module', thL: 'Level',
+    tracksH: 'Tailored tracks',
+    incH: 'What every program includes',
+    progH: 'Recent programs', thC: 'Client', thF: 'Format', thP: 'Participants', thO: 'Outcome',
+    resH: 'Training results',
+    beyondH: 'Beyond corporate programs',
+    faqH: 'Training FAQ',
+  },
+  id: {
+    title: 'Pelatihan AI korporat untuk tim di Indonesia | AIU',
+    desc: 'Pelatihan AI praktik langsung yang dibangun dari pekerjaan nyata tim Anda: keynote, workshop setengah hari, intensif 1 dan 2 hari, on-site di seluruh Indonesia atau online, dalam Bahasa Indonesia atau Inggris.',
+    label: 'Pelatihan', h1: 'Pelatihan yang berakhir dengan hasil kerja nyata.',
+    lede: 'Program AI praktik langsung yang dibangun dari pekerjaan nyata tim Anda. Peserta pulang dengan kemampuan memakai AI di pekerjaannya sendiri, bukan sekadar tahu teorinya.',
+    fast: 'Proposal dikirim dalam 2 hari kerja.',
+    whyH: 'Kenapa kebanyakan pelatihan AI tidak membekas',
+    why: ['Kebanyakan pelatihan AI hanya memperlihatkan tool. Peserta mengangguk, mencoba beberapa prompt, lalu kembali ke cara kerja lama.', 'Pelatihan AIU berbeda dalam tiga hal:'],
+    three: [['Dibangun dari pekerjaan Anda.', 'Latihan memakai tugas, dokumen, dan alur kerja nyata tim, bukan contoh umum.'], ['Berakhir dengan hasil.', 'Peserta menyelesaikan sesuatu yang mereka buat sendiri: alur kerja, otomasi, kumpulan prompt, atau aplikasi yang berfungsi.'], ['Terhubung ke langkah berikutnya.', 'Setiap program diakhiri dengan roadmap, dan AIU bisa mengimplementasikannya bersama Anda.']],
+    fmtH: 'Format', fmtP: 'On-site di seluruh Indonesia atau online. Bahasa Indonesia atau Inggris.',
+    modH: 'Modul', modP: 'Bisa dikombinasikan sesuai kebutuhan tim. Setiap modul berdurasi 1 sampai 2 jam.',
+    thN: '#', thM: 'Modul', thL: 'Level',
+    tracksH: 'Jalur khusus',
+    incH: 'Yang termasuk di setiap program',
+    progH: 'Program terbaru', thC: 'Klien', thF: 'Format', thP: 'Peserta', thO: 'Hasil',
+    resH: 'Hasil pelatihan',
+    beyondH: 'Selain program korporat',
+    faqH: 'FAQ pelatihan',
+  },
+}[lang];
+const faq = trainingFaq[lang];
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) };
+const courseLd = { '@context': 'https://schema.org', '@type': 'Service', name: C.label, serviceType: 'Corporate AI training', description: C.desc, provider: { '@id': `${Astro.site!.origin}/#org` }, areaServed: 'ID' };
+const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
+---
+<Base lang={lang} title={C.title} description={C.desc} route="training" jsonld={[courseLd, faqLd]}>
+  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="training" light={0}>
+    <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
+    <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>
+  </PageHero>
+
+  <section class="sec sec--tight">
+    <div class="wrap">
+      <div class="statrow" style="--cols:4" data-sc-in data-sc-stagger="60">{stats.map((s) => <div><b>{s.n[lang]}</b><span>{s.l[lang]}</span></div>)}</div>
+      <p class="note">{C.fast}</p>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap split">
+      <h2 class="d-lg" data-sc-in>{C.whyH}</h2>
+      <div data-sc-in>
+        {C.why.map((p) => <p class="lede">{p}</p>)}
+        <ul class="lines numbered">{C.three.map((x) => <li><i></i><span><b>{x[0]}</b> {x[1]}</span></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--stone" data-light="0">
+    <div class="wrap">
+      <div class="head2" data-sc-in><h2 class="d-lg">{C.fmtH}</h2><p>{C.fmtP}</p></div>
+      <div class="cards" data-sc-in data-sc-stagger="60">
+        {formats.map((f, i) => <div class="card"><i class="bar-top" style={`background:${fc[i]}`}></i><span class="mono">{f.t[lang]}</span><span class="big">{f.dur[lang]}</span><p>{f.d[lang]}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div data-sc-in><h2 class="d-lg">{C.modH}</h2><p class="lede" style="margin-top:1.2rem">{C.modP}</p></div>
+      <div data-sc-in>
+        <table class="tbl" style="margin-top:0">
+          <thead><tr><th>{C.thN}</th><th>{C.thM}</th><th>{C.thL}</th></tr></thead>
+          <tbody>{modules.map((m) => <tr><td class="n">{m.n}</td><td data-l={C.thM}><b>{m.t[lang]}</b>{m.d[lang] && <small>{m.d[lang]}</small>}</td><td data-l={C.thL}>{m.lv[lang]}</td></tr>)}</tbody>
+        </table>
+        <h3 class="mono" style="margin:2.2rem 0 .8rem">{C.tracksH}</h3>
+        <ul class="chiplist">{tracks[lang].map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--stone">
+    <div class="wrap split">
+      <h2 class="d-lg" data-sc-in>{C.incH}</h2>
+      <ul class="lines" data-sc-in data-sc-stagger="50">{includes[lang].map((x, i) => <li><i style={`background:${fc[i % 4]}`}></i><span>{x}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sec" id="programs">
+    <div class="wrap">
+      <h2 class="d-lg" data-sc-in>{C.progH}</h2>
+      <table class="tbl" data-sc-in>
+        <thead><tr><th>{C.thC}</th><th>{C.thF}</th><th>{C.thP}</th><th>{C.thO}</th></tr></thead>
+        <tbody>{programs.map((p) => <tr><td><b>{p.c}</b></td><td data-l={C.thF}>{p.f[lang]}</td><td data-l={C.thP}>{p.p[lang]}</td><td data-l={C.thO}>{p.o[lang]}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec sec--stone">
+    <div class="wrap">
+      <h2 class="d-lg" data-sc-in>{C.resH}</h2>
+      <div class="cards" style="--cols:3" data-sc-in data-sc-stagger="60">
+        {trainingResults.map((x, i) => (
+          <div class="card"><i class="bar-top" style={`background:${fc[i]}`}></i><h3>{x.h[lang]}</h3><p>{x.who[lang]}</p>
+            {x.q && <blockquote class="quote"><p>"{x.q[lang]}"</p><cite>{x.by}</cite></blockquote>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="d-lg" data-sc-in>{C.beyondH}</h2>
+      <div class="cards" style="--cols:3" data-sc-in data-sc-stagger="60">
+        {beyond.map((b, i) => <div class="card"><i class="bar-top" style={`background:${fc[(i + 1) % 4]}`}></i><h3>{b.t}</h3><p>{b.d[lang]}</p>{b.url && <a class="mono" href={b.url}>{b.link}</a>}</div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="d-lg" data-sc-in>{C.faqH}</h2>
+      <div class="faq">{faq.map((f) => <details><summary>{f[0]}</summary><p>{f[1]}</p></details>)}</div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>

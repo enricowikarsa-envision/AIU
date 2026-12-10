@@ -1,21 +1,25 @@
 # AIU (AI University & Agency)
 
-> AIU is a Jakarta-based AI training, automation and advisory team. It trains Indonesian companies' teams in AI, builds the AI systems they run (agentic workflows, integrations, internal tools, chatbots), produces AI content and digital IP, and advises leadership on where AI pays off first. Delivered in Bahasa Indonesia and English.
+> AIU is an end-to-end AI implementation partner based in Jakarta, Indonesia. It works in four stages: Training (hands-on corporate AI programs), Consultation (mapping where AI creates the most value), Implementation (AI agents, chatbots, automations, internal tools and ERP integrations) and Adoption (measuring, refining and handing over). Delivered in Bahasa Indonesia and English, on-site anywhere in Indonesia or online.
 
-Key facts: 50+ companies trained; 1,000+ participants from Java to Lombok; four service lines (Training, Automation & Systems, Content & Digital IP, Advisory); contact via WhatsApp +62 851-4728-0296.
+Key facts (updated December 2026): 300+ companies trained and advised; 1,000+ professionals trained; 59+ sessions; 7 cities across Indonesia. Founding partners: Edward Santoso, Kristian Ekachandra, Enrico Wikarsa, Rizki Malik. Training proposals within 2 working days; the first consultation is free. Contact: WhatsApp +62 851-4728-0296, aiuniversity2025@gmail.com.
+
+Results include: Top Coach Indonesia (up to 15x team productivity after training), Chirobone Wellness (80% of sales closings handled by an AI chatbot CRM), MDS Retailing (Matahari) (12 of 12 teams shipped a working app in a 2-day program), InsurAktif (10x ROI with its first enterprise client).
 
 ## Pages (English)
-- [Home](https://aiuna.vercel.app/): overview, AI opportunity score
-- [Services](https://aiuna.vercel.app/services): the four service lines in detail, engagement method, FAQ
-- [Industries](https://aiuna.vercel.app/industries): manufacturing, trading and distribution, healthcare, and other sectors served
-- [Case studies](https://aiuna.vercel.app/work): production rescheduling, B2B pricing chatbot, gold trading management, insurance gamification
-- [About](https://aiuna.vercel.app/about): story, team, principles
-- [Blog](https://aiuna.vercel.app/blog): articles on AI adoption, automation and AI search
+- [Home](https://aiuna.vercel.app/): overview, four stages, results, AI opportunity score, FAQ
+- [Training](https://aiuna.vercel.app/training): formats, eight modules, tracks, what every program includes, recent programs, training FAQ
+- [Services](https://aiuna.vercel.app/services): how we work (four stages), four service lines, ways to engage, data and trust, FAQ
+- [Industries and case studies](https://aiuna.vercel.app/industries): eight industries with challenges, use cases, proof and recommended start; six case studies; training results
+- [About](https://aiuna.vercel.app/about): why AIU exists, story, founding partners, beliefs, commitments
+- [Request a training proposal](https://aiuna.vercel.app/proposal)
+- [Blog](https://aiuna.vercel.app/blog)
 
 ## Halaman (Bahasa Indonesia)
 - [Beranda](https://aiuna.vercel.app/id)
+- [Pelatihan](https://aiuna.vercel.app/id/pelatihan)
 - [Layanan](https://aiuna.vercel.app/id/layanan)
-- [Industri](https://aiuna.vercel.app/id/industri)
-- [Studi kasus](https://aiuna.vercel.app/id/studi-kasus)
+- [Industri dan studi kasus](https://aiuna.vercel.app/id/industri)
 - [Tentang](https://aiuna.vercel.app/id/tentang)
+- [Minta proposal pelatihan](https://aiuna.vercel.app/id/proposal)
 - [Blog](https://aiuna.vercel.app/id/blog)

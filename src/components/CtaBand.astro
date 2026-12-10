@@ -1,6 +1,6 @@
 ---
 import Aura from './Aura.astro';
-import { t, wa, type Lang } from '../i18n/ui';
+import { t, r, wa, type Lang } from '../i18n/ui';
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
 ---
@@ -11,6 +11,6 @@ const u = t(lang);
       <h2 class="d-lg">{u.band.title}</h2>
       <p>{u.band.body}</p>
     </div>
-    <a class="btn btn--blue" href={wa(u.ctaMsg)}>{u.cta}</a>
+    <div class="band__cta"><a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a><a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a></div>
   </div>
 </section>

@@ -5,7 +5,7 @@ import Aura from '../components/Aura.astro';
 import Lit from '../components/Lit.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
-import { pillars, steps, COLORS, faqCore } from '../data/site';
+import { pillars, steps, COLORS, faqCore, stages, criteria, buildList, ownership, engage, paths, trust } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -13,8 +13,28 @@ const C = {
   en: {
     title: 'Services · AI training, automation, content and advisory | AIU',
     desc: 'Four service lines from one team: AI training for your teams, automation and internal systems, AI content and digital IP, and AI advisory for leadership.',
-    label: 'Services', h1: 'Four service lines. One team that stays.',
-    lede: 'Most clients start with training, then add systems as the use cases become clear. Every line is delivered in Bahasa Indonesia or English.',
+    label: 'Services', h1: 'From the first training to everyday use.',
+    lede: 'Most AI providers do one piece. AIU covers four stages: Training, Consultation, Implementation and Adoption, across four service lines. Nothing gets lost between skills, strategy and systems.',
+    howH: 'How we work', howP: 'AI projects rarely fail because of the model. They fail at the hand-offs: training that never becomes a habit, strategy that never becomes a build, a system nobody uses. When one team carries the work from the first session to adoption, nothing falls through the gaps.',
+    get: 'You get', critH: 'Criterion', critQ: 'The question we ask',
+    stageX: {
+      training: 'Hands-on programs built around your team’s real work, so people learn on the work they will actually do. See the Training page for formats and modules.',
+      consultation: 'We map your workflows, bottlenecks, data and systems, then score each opportunity on six criteria:',
+      implementation: 'We design, build and connect the systems your operations need:',
+      adoption: 'We stay alongside your team to monitor usage, refine the system and train the people who will own it.',
+    },
+    stageGet: {
+      training: 'People who can use AI in their own roles, plus 14 days of WhatsApp support.',
+      consultation: 'A prioritized AI opportunity map and a rollout plan. The first consultation is free.',
+      implementation: 'Working systems inside your operations, tested with real users.',
+      adoption: 'A team that runs and improves its own AI systems, plus a roadmap for the next use case.',
+    },
+    seeTraining: 'See training programs',
+    ownH: 'Ownership by design', ownP: 'We start in the lead, build together with your team, then hand over the keys: systems, prompts and documentation. You’re never locked in.',
+    pathsH: 'Built for how your organization actually runs.',
+    linesH: 'Four service lines', linesP: 'The stages run across four lines of work. Every line is delivered in Bahasa Indonesia or English.',
+    engageH: 'Ways to engage', engT: 'Starting point', engD: 'Good for',
+    trustH: 'Data and trust', trustP: 'What we will and won’t do, in every engagement.',
     jump: 'Jump to',
     forWho: 'Who it is for', inc: 'What is included', how: 'How it is delivered', typical: 'Typical start',
     talk: 'Talk about',
@@ -24,7 +44,7 @@ const C = {
       { c: [3, 0, 1], h: 'Map, train, build', p: 'Leadership maps where AI pays off first, the teams get trained on those use cases, and we build what they need.' },
       { c: [2, 0], h: 'Content engine', p: 'We set up the avatar and pipeline for your brand, and train your marketing team to run and extend it.' },
     ],
-    methodH: 'Every build follows the same six steps.', methodP: 'Strategy is not deployment. A prototype is not production.',
+    methodH: 'Inside implementation, every build follows the same six steps.', methodP: 'Strategy is not deployment. A prototype is not production.',
     faqH: 'Questions we get asked',
     faq: faqCore.en,
 
@@ -32,8 +52,28 @@ const C = {
   id: {
     title: 'Layanan · Pelatihan AI, otomasi, konten, dan konsultasi | AIU',
     desc: 'Empat lini layanan dari satu tim: pelatihan AI untuk tim Anda, otomasi dan sistem internal, konten AI dan digital IP, serta konsultasi AI untuk pimpinan.',
-    label: 'Layanan', h1: 'Empat lini layanan. Satu tim yang mendampingi.',
-    lede: 'Sebagian besar klien memulai dari pelatihan, lalu menambah sistem setelah kasus penggunaannya jelas. Setiap lini dapat disampaikan dalam Bahasa Indonesia atau Inggris.',
+    label: 'Layanan', h1: 'Dari pelatihan pertama sampai dipakai setiap hari.',
+    lede: 'Kebanyakan penyedia AI hanya mengerjakan satu bagian. AIU mengerjakan empat tahap: Pelatihan, Konsultasi, Implementasi, dan Adopsi, di empat lini layanan. Tidak ada yang hilang antara keterampilan, strategi, dan sistem.',
+    howH: 'Cara kerja kami', howP: 'Proyek AI jarang gagal karena modelnya. Proyek gagal di titik serah terima: pelatihan yang tidak pernah jadi kebiasaan, strategi yang tidak pernah dibangun, sistem yang tidak dipakai siapa pun. Ketika satu tim mengawal pekerjaan dari sesi pertama sampai adopsi, tidak ada yang tercecer.',
+    get: 'Yang Anda dapatkan', critH: 'Kriteria', critQ: 'Pertanyaan yang kami ajukan',
+    stageX: {
+      training: 'Program praktik yang dibangun dari pekerjaan nyata tim Anda, jadi tim belajar dari pekerjaan yang benar-benar akan mereka lakukan. Lihat halaman Pelatihan untuk format dan modul.',
+      consultation: 'Kami memetakan alur kerja, hambatan, data, dan sistem Anda, lalu menilai setiap peluang dengan enam kriteria:',
+      implementation: 'Kami rancang, bangun, dan hubungkan sistem yang dibutuhkan operasional Anda:',
+      adoption: 'Kami tetap mendampingi tim untuk memantau pemakaian, menyempurnakan sistem, dan melatih orang yang akan mengelolanya.',
+    },
+    stageGet: {
+      training: 'Tim yang mampu memakai AI di perannya masing-masing, plus 14 hari pendampingan via WhatsApp.',
+      consultation: 'Peta prioritas peluang AI dan rencana implementasi. Konsultasi pertama gratis.',
+      implementation: 'Sistem yang berjalan dalam operasional dan sudah diuji oleh pengguna sungguhan.',
+      adoption: 'Tim yang mampu menjalankan dan mengembangkan sistem AI-nya sendiri, plus roadmap untuk kebutuhan berikutnya.',
+    },
+    seeTraining: 'Lihat program pelatihan',
+    ownH: 'Kepemilikan sejak awal', ownP: 'Kami memimpin di awal, membangun bersama tim Anda, lalu menyerahkan kuncinya: sistem, prompt, dan dokumentasi. Anda tidak pernah terkunci pada kami.',
+    pathsH: 'Dirancang sesuai cara organisasi Anda berjalan.',
+    linesH: 'Empat lini layanan', linesP: 'Keempat tahap berjalan di empat lini pekerjaan. Setiap lini dapat disampaikan dalam Bahasa Indonesia atau Inggris.',
+    engageH: 'Cara memulai', engT: 'Titik awal', engD: 'Cocok untuk',
+    trustH: 'Data dan kepercayaan', trustP: 'Apa yang kami lakukan, dan yang tidak akan kami lakukan, di setiap kerja sama.',
     jump: 'Langsung ke',
     forWho: 'Untuk siapa', inc: 'Yang termasuk', how: 'Cara penyampaian', typical: 'Biasanya dimulai dari',
     talk: 'Diskusikan',
@@ -43,7 +83,7 @@ const C = {
       { c: [3, 0, 1], h: 'Petakan, latih, bangun', p: 'Pimpinan memetakan di mana AI paling berdampak, tim dilatih pada kasus tersebut, lalu kami membangun yang mereka butuhkan.' },
       { c: [2, 0], h: 'Mesin konten', p: 'Kami menyiapkan avatar dan alur produksi untuk brand Anda, lalu melatih tim pemasaran untuk menjalankan dan mengembangkannya.' },
     ],
-    methodH: 'Setiap pembangunan mengikuti enam tahap yang sama.', methodP: 'Strategi bukan implementasi. Prototipe bukan produksi.',
+    methodH: 'Di dalam implementasi, setiap pembangunan mengikuti enam tahap yang sama.', methodP: 'Strategi bukan implementasi. Prototipe bukan produksi.',
     faqH: 'Pertanyaan yang sering diajukan',
     faq: faqCore.id,
 
@@ -55,16 +95,63 @@ const colors = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
 ---
 <Base lang={lang} title={C.title} description={C.desc} route="services" jsonld={[...jsonld, faqLd]}>
   <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} light={0}>
-    <a class="btn btn--blue" href={wa(u.ctaMsg)}>{u.cta}</a>
+    <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
+    <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>
   </PageHero>
 
-  <section class="sec--tight" style="border-bottom:1px solid var(--line)">
-    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center">
+  <section class="sec sec--tight" style="border-bottom:1px solid var(--line)">
+    <div class="wrap jumpnav">
       <span class="mono" style="margin-right:.6rem">{C.jump}</span>
+      <a class="btn btn--ghost" href="#how-we-work">{C.howH}</a>
       {pillars.map((p) => <a class="btn btn--ghost" href={`#${p.key}`}><span class="dot" style={`background:${p.color}`}></span>{p.name[lang]}</a>)}
+      <a class="btn btn--ghost" href="#trust">{C.trustH}</a>
     </div>
   </section>
 
+  <section class="sec" id="how-we-work" style="scroll-margin-top:4rem">
+    <div class="wrap">
+      <div class="head2" data-sc-in><h2 class="d-lg">{C.howH}</h2><p>{C.howP}</p></div>
+      <div class="stages">
+        {stages.map((st) => (
+          <article class="stage" data-sc-in>
+            <span class="stage__n" style={`color:${st.color}`}>{st.n}</span>
+            <h3>{st.t[lang]}</h3>
+            <p>{C.stageX[st.key]}</p>
+            {st.key === 'consultation' && (
+              <table class="tbl"><thead><tr><th>{C.critH}</th><th>{C.critQ}</th></tr></thead>
+                <tbody>{criteria.map((c) => <tr><td><b>{c.t[lang]}</b></td><td data-l={C.critQ}>{c.q[lang]}</td></tr>)}</tbody></table>
+            )}
+            {st.key === 'implementation' && (
+              <ul class="lines">{buildList.map((b) => <li><i style={`background:${st.color}`}></i><span><b>{b.t[lang]}:</b> {b.d[lang]}</span></li>)}</ul>
+            )}
+            {st.key === 'training' && <p><a class="svc__more" style="display:inline-block;margin:0" href={r('training', lang)}>{C.seeTraining}</a></p>}
+            <p class="get"><b>{C.get}:</b> {C.stageGet[st.key]}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--stone">
+    <div class="wrap">
+      <h2 class="d-lg" data-sc-in>{C.ownH}</h2>
+      <p class="arc" data-sc-in>{ownership[lang].map((x) => <span>{x}</span>)}</p>
+      <p class="lede" style="margin-top:1.4rem;max-width:40rem;font-size:1.12rem;line-height:1.6;color:#2b2b27" data-sc-in>{C.ownP}</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="d-lg" data-sc-in>{C.pathsH}</h2>
+      <div class="cards" style="--cols:2" data-sc-in data-sc-stagger="60">
+        {paths.map((p, i) => <div class="card"><i class="bar-top" style={`background:${colors[i]}`}></i><h3>{p.t[lang]}</h3><p>{p.d[lang]}</p><div class="ph__row" style="margin-top:.8rem">{i === 0 ? <a class="btn btn--ink" href={r('proposal', lang)}>{u.proposal}</a> : <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>}</div></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tight" style="border-top:1px solid var(--line);padding-bottom:0">
+    <div class="wrap"><div class="head2" data-sc-in><h2 class="d-lg">{C.linesH}</h2><p>{C.linesP}</p></div></div>
+  </section>
   <div class="wrap">
     {pillars.map((p, i) => (
       <section class="pblock" id={p.key} data-light={i} data-sc-act="flow">
@@ -78,7 +165,7 @@ const colors = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
             <div><h3 class="mono">{C.how}</h3><ul>{p.formats[lang].map((x) => <li>{x}</li>)}</ul></div>
           </div>
           <div class="pblock__start"><span class="mono">{C.typical}</span><span>{p.start[lang]}</span></div>
-          <div><a class="btn btn--ink" href={wa(`${u.ctaMsg} (${p.name[lang]})`)}>{C.talk}: {p.name[lang]}</a></div>
+          <div><a class="btn btn--ink" href={p.key === 'training' ? r('training', lang) : wa(`${u.ctaMsg} (${p.name[lang]})`)}>{p.key === 'training' ? C.seeTraining : `${C.talk}: ${p.name[lang]}`}</a></div>
         </div>
         <div class="pblock__fig" style={`--lc-local:${p.color}`}>
           <div class="aura" aria-hidden="true"><i style={`background:${p.color}`}></i><i style={`background:${colors[(i + 2) % 4]}`}></i></div>
@@ -104,6 +191,21 @@ const colors = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
       <div class="case__grid" style="margin-top:2.5rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))" data-sc-in data-sc-stagger="50">
         {steps.map((s) => <div style="border-top:1px solid var(--sc-ink);padding-top:1rem"><span class="mono" style="color:var(--blue)">{s.n}</span><h3 class="d-sm" style="margin:.8rem 0 .4rem">{s.t[lang]}</h3><p style="color:var(--sc-ink-soft)">{s.d[lang]}</p></div>)}
       </div>
+    </div>
+  </section>
+
+  <section class="sec sec--stone">
+    <div class="wrap split">
+      <h2 class="d-lg" data-sc-in>{C.engageH}</h2>
+      <table class="tbl" style="margin-top:0" data-sc-in><thead><tr><th>{C.engT}</th><th>{C.engD}</th></tr></thead>
+        <tbody>{engage.map((e) => <tr><td><b>{e.t[lang]}</b></td><td data-l={C.engD}>{e.d[lang]}</td></tr>)}</tbody></table>
+    </div>
+  </section>
+
+  <section class="sec" id="trust" style="scroll-margin-top:4rem">
+    <div class="wrap">
+      <div class="head2" data-sc-in><h2 class="d-lg">{C.trustH}</h2><p>{C.trustP}</p></div>
+      <div class="trust" data-sc-in data-sc-stagger="50">{trust.map((x) => <div><h3>{x.t[lang]}</h3><p>{x.d[lang]}</p></div>)}</div>
     </div>
   </section>
 
