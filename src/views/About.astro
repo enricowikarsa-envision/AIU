@@ -3,75 +3,107 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
-import { team, principles, pillars } from '../data/site';
+import { team, teamLine, principles, stats, statsNote, story, beliefs, ecosystem, trust, COLORS } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
 const C = {
   en: {
     title: 'About AIU · AI University & Agency, Jakarta',
-    desc: 'AIU is a Jakarta-based AI training, systems and advisory team. We train Indonesian companies in AI, build the systems they run, and stay until it works.',
-    label: 'About', h1: 'We came to close the gap between trying AI and running on it.',
-    lede: 'AI University & Agency is a Jakarta-based team of practitioners. We teach, we build, and we stay inside the work until it runs.',
-    storyH: 'Why AIU exists',
-    story: [
-      'Most Indonesian companies have already tried AI. A few people use it well, a pilot gets built, and then it stalls, because nothing connected it to how the business actually works.',
-      'AIU started as a training company and grew into a forward-deployed partner. We still begin with people, because training is where trust and real use cases come from. Then we build the systems those people run: automations, internal tools, content pipelines, and the advisory that keeps them pointed at what matters.',
-      'The name says both halves. University, because capability has to stay inside your team. Agency, because someone has to build the thing and stand behind it.',
-    ],
-    facts: [['50+', 'companies trained'], ['1,000+', 'participants, Java to Lombok'], ['4', 'service lines, one team']],
-    teamH: 'The team', teamP: 'Strategy, engineering, automation and content, under one roof.',
+    desc: 'AI University & Agency (AIU) is an end-to-end AI implementation partner based in Jakarta, founded by Edward Santoso, Kristian Ekachandra, Enrico Wikarsa and Rizki Malik.',
+    label: 'About', h1: 'Built by operators, for businesses that need AI to actually work.',
+    lede: 'AI University & Agency (AIU) is an end-to-end AI implementation partner based in Jakarta. We help Indonesian companies go from AI curiosity to AI in daily operations.',
+    whyH: 'Why we exist',
+    why: ['Access to AI is no longer the problem. Every team can open ChatGPT tomorrow.', 'The hard part is everything after: choosing where AI matters, teaching people to use it well, building systems that fit existing operations, and making sure the change sticks.', 'Most providers cover one piece. Trainers train. Developers build. Consultants advise. We started AIU because Indonesian businesses need one partner who carries the work all the way through.'],
+    nameH: 'The name says what we do:',
+    name: [['University:', 'we build your team’s capability.'], ['Agency:', 'we build and run the systems.']],
+    storyH: 'Our story',
+    teamH: 'Founding partners', teamP: 'Built by operators, not just presenters.',
     photo: 'Photo coming soon',
+    beliefH: 'What we believe',
     prinH: 'How we build', prinP: 'Six principles behind every engagement.',
-    linesH: 'What we do',
+    commitH: 'Our commitments', commitMore: 'Read more about data and trust',
+    ecoH: 'Ecosystem',
   },
   id: {
     title: 'Tentang AIU · AI University & Agency, Jakarta',
-    desc: 'AIU adalah tim pelatihan, sistem, dan konsultasi AI yang berbasis di Jakarta. Kami melatih perusahaan Indonesia, membangun sistem yang mereka jalankan, dan mendampingi sampai berjalan.',
-    label: 'Tentang', h1: 'Kami hadir untuk menutup jarak antara mencoba AI dan benar-benar menjalankannya.',
-    lede: 'AI University & Agency adalah tim praktisi yang berbasis di Jakarta. Kami mengajar, membangun, dan tetap berada di dalam pekerjaan sampai berjalan.',
-    storyH: 'Mengapa AIU ada',
-    story: [
-      'Sebagian besar perusahaan Indonesia sudah pernah mencoba AI. Beberapa orang memakainya dengan baik, sebuah pilot dibuat, lalu berhenti, karena tidak ada yang menghubungkannya dengan cara bisnis benar-benar berjalan.',
-      'AIU dimulai sebagai perusahaan pelatihan dan berkembang menjadi mitra forward-deployed. Kami tetap memulai dari orang, karena dari pelatihanlah kepercayaan dan kasus penggunaan nyata muncul. Lalu kami membangun sistem yang mereka jalankan: otomasi, alat internal, alur produksi konten, serta pendampingan yang menjaga semuanya tetap fokus pada hal yang penting.',
-      'Namanya mencerminkan kedua sisi. University, karena kapabilitas harus tetap tinggal di dalam tim Anda. Agency, karena harus ada yang membangun sistemnya dan bertanggung jawab atasnya.',
-    ],
-    facts: [['50+', 'perusahaan telah dilatih'], ['1.000+', 'peserta, dari Jawa hingga Lombok'], ['4', 'lini layanan, satu tim']],
-    teamH: 'Tim kami', teamP: 'Strategi, engineering, otomasi, dan konten dalam satu atap.',
+    desc: 'AI University & Agency (AIU) adalah partner implementasi AI end-to-end yang berbasis di Jakarta, didirikan oleh Edward Santoso, Kristian Ekachandra, Enrico Wikarsa, dan Rizki Malik.',
+    label: 'Tentang', h1: 'Dibangun oleh praktisi, untuk bisnis yang butuh AI benar-benar berjalan.',
+    lede: 'AI University & Agency (AIU) adalah partner implementasi AI end-to-end yang berbasis di Jakarta. Kami membantu perusahaan Indonesia bergerak dari sekadar penasaran soal AI menjadi memakai AI dalam operasional sehari-hari.',
+    whyH: 'Kenapa kami ada',
+    why: ['Akses ke AI bukan lagi masalah. Setiap tim bisa membuka ChatGPT besok pagi.', 'Bagian yang sulit adalah setelahnya: memilih di mana AI paling berdampak, mengajari tim memakainya dengan benar, membangun sistem yang cocok dengan operasional yang ada, dan memastikan perubahannya bertahan.', 'Kebanyakan penyedia hanya mengerjakan satu bagian. Trainer melatih. Developer membangun. Konsultan memberi saran. Kami mendirikan AIU karena bisnis di Indonesia butuh satu partner yang mengawal pekerjaan sampai tuntas.'],
+    nameH: 'Nama kami menjelaskan apa yang kami lakukan:',
+    name: [['University:', 'kami membangun kemampuan tim Anda.'], ['Agency:', 'kami membangun dan menjalankan sistemnya.']],
+    storyH: 'Perjalanan kami',
+    teamH: 'Mitra pendiri', teamP: 'Dibangun oleh praktisi, bukan sekadar pembicara.',
     photo: 'Foto segera hadir',
+    beliefH: 'Yang kami yakini',
     prinH: 'Cara kami membangun', prinP: 'Enam prinsip di balik setiap kerja sama.',
-    linesH: 'Layanan kami',
+    commitH: 'Komitmen kami', commitMore: 'Selengkapnya tentang data dan kepercayaan',
+    ecoH: 'Ekosistem',
   },
 }[lang];
-const people = team.map((m) => ({ '@context': 'https://schema.org', '@type': 'Person', name: m.name, jobTitle: m.role.en, worksFor: { '@id': `${Astro.site!.origin}/#org` } }));
+const people = team.map((m) => ({ '@context': 'https://schema.org', '@type': 'Person', name: m.name, jobTitle: m.role.en, worksFor: { '@id': `${Astro.site!.origin}/#org` }, sameAs: m.links.map((l) => l[1]) }));
+const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
 ---
 <Base lang={lang} title={C.title} description={C.desc} route="about" jsonld={people}>
   <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="advisory" light={3}>
-    <a class="btn btn--blue" href={wa(u.ctaMsg)}>{u.cta}</a>
+    <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
+    <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>
   </PageHero>
 
   <section class="sec">
     <div class="wrap story">
-      <h2 class="d-lg" data-sc-in>{C.storyH}</h2>
-      <div class="story__text" data-sc-in data-sc-stagger="70">{C.story.map((p) => <p>{p}</p>)}</div>
+      <h2 class="d-lg" data-sc-in>{C.whyH}</h2>
+      <div class="story__text" data-sc-in data-sc-stagger="70">
+        {C.why.map((p) => <p>{p}</p>)}
+        <p><b style="font-weight:500">{C.nameH}</b></p>
+        <ul class="lines">{C.name.map((x, i) => <li><i style={`background:${fc[i]}`}></i><span><b>{x[0]}</b> {x[1]}</span></li>)}</ul>
+      </div>
     </div>
     <div class="wrap">
-      <div class="facts" data-sc-in data-sc-stagger="60">{C.facts.map((f) => <div><b>{f[0]}</b><span>{f[1]}</span></div>)}</div>
+      <div class="statrow" style="--cols:4;margin-top:3.5rem" data-sc-in data-sc-stagger="60">{stats.map((s) => <div><b>{s.n[lang]}</b><span>{s.l[lang]}</span></div>)}</div>
+      <p class="note">{statsNote[lang]}</p>
     </div>
   </section>
 
-  <section class="sec sec--stone" id="team">
+  <section class="sec sec--stone">
+    <div class="wrap split">
+      <h2 class="d-lg" data-sc-in>{C.storyH}</h2>
+      <ol class="timeline" data-sc-in data-sc-stagger="60">{story.map((s) => <li><span class="mono">{s.y}</span><span>{s.t[lang]}</span></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="sec" id="team">
     <div class="wrap">
       <div class="head2" data-sc-in><h2 class="d-lg">{C.teamH}</h2><p>{C.teamP}</p></div>
-      <div class="team__grid" data-sc-in data-sc-stagger="60">
-        {team.map((m) => <div class="person"><div class="person__tile" style={`--pc:${m.color}`} role="img" aria-label={C.photo}>{m.i}</div><h3>{m.name}</h3><p>{m.role[lang]}</p></div>)}
+      <div class="bios">
+        {team.map((m) => (
+          <article class="bio" data-sc-in>
+            <div class="person__tile" style={`--pc:${m.color}`} role="img" aria-label={C.photo}>{m.i}</div>
+            <div>
+              <h3>{m.name}</h3>
+              <p class="role">{m.role[lang]}</p>
+              {m.bio[lang].map((p) => <p>{p}</p>)}
+              <p class="links">{m.links.map((l) => <a href={l[1]} rel="noopener">{l[0]}</a>)}</p>
+            </div>
+          </article>
+        ))}
       </div>
+      <p class="teamline" data-sc-in>{teamLine[lang]}</p>
+    </div>
+  </section>
+
+  <section class="sec sec--stone">
+    <div class="wrap split">
+      <h2 class="d-lg" data-sc-in>{C.beliefH}</h2>
+      <ul class="lines" data-sc-in data-sc-stagger="50">{beliefs[lang].map((x, i) => <li><i style={`background:${fc[i]}`}></i><span><b>{x}</b></span></li>)}</ul>
     </div>
   </section>
 
   <section class="sec prin" data-sc-act="flow">
     <div class="prin__marks" aria-hidden="true">
-      <svg class="m1" viewBox="0 0 157 168" data-sc-parallax="-1.4"><path fill="currentColor" d="M64 0h31l62 168h-35L79 46 36 168H0Z"/></svg>
+      <svg class="m1" viewBox="0 0 487 172" data-sc-parallax="-0.5"><g fill="currentColor"><path d="M64 0h31l62 168h-35L79 46 36 168H0Z"/><path d="M234 0h35v168h-35Z"/><path d="M358 0h35v116c0 19 8 28 29 28s30-10 30-28V0h35v118c0 35-24 53-64 54-40 0-65-21-65-54Z"/></g></svg>
     </div>
     <div class="wrap prin__in">
       <div class="prin__head" data-sc-in><h2 class="d-lg">{C.prinH}</h2><p>{C.prinP}</p></div>
@@ -81,10 +113,17 @@ const people = team.map((m) => ({ '@context': 'https://schema.org', '@type': 'Pe
     </div>
   </section>
 
-  <section class="sec sec--tight" style="border-top:1px solid var(--line)">
-    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center">
-      <span class="mono" style="margin-right:.6rem">{C.linesH}</span>
-      {pillars.map((p) => <a class="btn btn--ghost" href={`${r('services', lang)}#${p.key}`}><span class="dot" style={`background:${p.color}`}></span>{p.name[lang]}</a>)}
+  <section class="sec sec--stone">
+    <div class="wrap">
+      <div class="head2" data-sc-in><h2 class="d-lg">{C.commitH}</h2><p><a class="svc__more" style="display:inline;margin:0" href={`${r('services', lang)}#trust`}>{C.commitMore}</a></p></div>
+      <div class="trust" data-sc-in data-sc-stagger="50">{trust.map((x) => <div><h3>{x.t[lang]}</h3><p>{x.d[lang]}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="sec sec--tight">
+    <div class="wrap jumpnav" data-sc-in>
+      <span class="mono" style="margin-right:.6rem">{C.ecoH}</span>
+      {ecosystem.map((e, i) => e.url ? <a class="btn btn--ghost" href={e.url} rel="noopener"><span class="dot" style={`background:${fc[i]}`}></span>{e.t}</a> : <span class="btn btn--ghost" style="cursor:default"><span class="dot" style={`background:${fc[i]}`}></span>{e.t}</span>)}
     </div>
   </section>
 

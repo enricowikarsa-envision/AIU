@@ -223,7 +223,7 @@ a { text-decoration: none; }
 .prin__list p { margin: .35rem 0 0; color: var(--sc-ink-soft); font-size: .96rem; line-height: 1.5; }
 
 /* ================= ACT 9 · TEAM ================= */
-.team__grid { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.2rem; }
+.team__grid { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
 .person__tile { aspect-ratio: 4 / 5; border-radius: 20px; background: #e9e7e0; display: flex; align-items: flex-end; padding: 1rem; font-size: 2.6rem; font-weight: 300; letter-spacing: -.05em; color: #8f8d85; position: relative; overflow: hidden; }
 .person__tile::after { content: ""; position: absolute; width: 60%; height: 60%; right: -20%; top: -20%; border-radius: 50%; background: var(--pc); filter: blur(40px); opacity: .45; }
 .person h3 { margin: 1rem 0 .15rem; font-size: 1.08rem; font-weight: 500; letter-spacing: -.01em; }
@@ -331,3 +331,15 @@ a { text-decoration: none; }
 .faqs__head p { margin: 1.4rem 0 0; color: var(--sc-ink-soft); font-size: 1.12rem; max-width: 24rem; }
 .faqs .faq { margin-top: 0; }
 @media (max-width: 860px) { .faqs__in { grid-template-columns: minmax(0, 1fr); } }
+/* v2 content: homepage additions */
+
+.proof__note { margin: 1rem 0 0; font-size: .85rem; color: var(--sc-ink-soft); }
+.ind__rows > a.ind__row { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: 1.2rem 2rem; padding: 1.5rem 0; border-top: 1px solid var(--line); color: inherit; text-decoration: none; transition: background 160ms; }
+.ind__rows > a.ind__row:last-child { border-bottom: 1px solid var(--line); }
+.ind__rows > a.ind__row:hover h3 { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--blue); text-decoration-thickness: 1px; }
+.rail__note .arcline { font-family: "Geist Mono", monospace; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
+.person .person__bio { margin-top: .6rem; color: #3b3a35; font-size: .9rem; line-height: 1.5; }
+@media (max-width: 860px) { .ind__rows > a.ind__row { grid-template-columns: minmax(0, 1fr); gap: .5rem; } }
+.proof--4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+.proof--4 .proof__item { min-width: 0; flex-direction: column; align-items: flex-start; gap: .5rem; }
+@media (max-width: 760px) { .proof--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

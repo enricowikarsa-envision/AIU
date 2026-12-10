@@ -7,7 +7,7 @@ Context for Claude Code sessions on this repo. The site was designed and built i
 The public website of AI University & Agency (AIU), Jakarta: AI training, automation and systems, content and digital IP, and AI advisory for Indonesian companies. Owner: Enrico Wikarsa (co-founder). Live at https://aiuna.vercel.app (no custom domain yet).
 
 - Astro 7 static site, `build.format: 'file'`, Vercel with `cleanUrls` (`vercel.json`).
-- English at `/`, Indonesian at `/id` (formal "Anda"). Route map in `src/i18n/ui.ts` (`/services` = `/id/layanan`, `/industries` = `/id/industri`, `/work` = `/id/studi-kasus`, `/about` = `/id/tentang`, `/privacy` = `/id/privasi`, `/terms` = `/id/ketentuan`, `/blog` = `/id/blog`).
+- English at `/`, Indonesian at `/id` (formal "Anda"). Route map in `src/i18n/ui.ts` (`/training` = `/id/pelatihan`, `/services` = `/id/layanan`, `/industries` = `/id/industri`, `/proposal` = `/id/proposal`, `/about` = `/id/tentang`, `/privacy` = `/id/privasi`, `/terms` = `/id/ketentuan`, `/blog` = `/id/blog`). Nav: Training, Services, Industries, Blog, About. `/work` and `/id/studi-kasus` redirect to the case studies on the Industries page (`vercel.json`).
 - Blog: markdown in `src/content/blog/en` and `src/content/blog/id`, schema in `src/content.config.ts`, guide in WRITING.md. RSS at `/rss.xml` and `/id/rss.xml`.
 - SEO: canonical, hreflang, OG and JSON-LD (ProfessionalService, WebSite, Service, FAQPage) in `src/layouts/Base.astro`; `public/robots.txt`, `public/llms.txt`, sitemap via `@astrojs/sitemap`.
 
@@ -26,7 +26,9 @@ npm run build    # must finish with no errors before any push
 
 ## Where things live
 
-- `src/data/site.ts`: shared bilingual content (pillars, method steps, capability levels, industries, case studies, team, principles, clients, statues, `faqCore`).
+- `src/data/site.ts`: shared bilingual content. Pillars, build steps, levels, principles, plus everything adopted from the December 2026 draft: `stats`, the four `stages` (Training, Consultation, Implementation, Adoption; AIU starts from training), consultation `criteria`, `trust` commitments, training `formats`/`modules`/`tracks`/`includes`/`programs`, `results`, `cases`, 8 `industries`, `clients`, the 4 founding partners in `team`, `story`, `faqCore`. These facts come from AIU and are confirmed by Enrico.
+- Pages: Home; Training (formats, modules, programs, results, FAQ); Services (how we work, ownership, service lines, ways to engage, data and trust `#trust`, FAQ); Industries (8 industries, case studies `#cases`, training results, own proof); About (story, founding partners, beliefs, commitments); Proposal (form that opens WhatsApp with the answers, nothing stored).
+- CTAs: "Request a training proposal" goes to `/proposal`; "Book a free consultation" opens WhatsApp. Both appear in heroes and the CTA band.
 - `src/views/*.astro`: one view per page, page copy in an `{ en, id }` object at the top; `src/pages` and `src/pages/id` just render a view with `lang`.
 - `src/styles/global.css`: homepage (scroll-craft) styles and the live texture rules; `site.css`: inner pages (nav, drawer, footer, page hero, FAQ accordion, blog, legal); `fonts.css`: self-hosted Geist (OFL, `public/fonts`).
 - `public/sc/scrollcraft.js|css`: scroll engine. Do not edit; drive it with data attributes (`data-sc-act="pin|pan|flow"`, `data-sc-span`, `data-sc-cue`, `data-sc-kinetic`, `data-sc-pan`, `data-sc-reveal`, `data-sc-parallax`, `data-sc-count`, `data-sc-in`, `data-sc-stagger`, `data-sc-magnet`, `data-sc-drift`). It publishes `--sc-p` (0 to 1) per act.
@@ -60,14 +62,13 @@ Attributes: `data-bg="#hex"` base colour, `data-night` dark mode, `data-seed="n"
 
 The Gap section has no texture by request. The principles section has a soft AIU wordmark silhouette (`.prin__marks .m1`): two thirds of the section height, anchored bottom right, about 6.5% opacity.
 
-## Content status (needs Enrico's review)
+## Content status
 
-Claude wrote these; treat them as drafts and do not present them as confirmed facts:
-- About page story, service "typical start" lines, case study challenge/built text.
-- FAQ answers (`faqCore` in site.ts, shared by Services and the homepage) and the three homepage-only ones (cost, timeline, industries).
-- Privacy policy and terms are templates (they cite UU No. 27 Tahun 2022), not legal advice; the entity name should change once the PT is incorporated (January 2027).
+Confirmed by Enrico (December 2026): headline numbers (300+, 1,000+, 59+, 7 cities), 4 founding partners, the four stages starting from training, proposal within 2 working days, 14-day WhatsApp support, free first consultation, and all case studies, results and industry proof from the draft.
 
-Placeholders still to replace: team initials instead of photos, client names as text instead of logos.
+Still Claude-written drafts: service line "typical start", "who it is for" and "how it is delivered" lines, the combos, the homepage gap and symptom copy. Privacy policy and terms are templates (they cite UU No. 27 Tahun 2022), not legal advice; the entity name should change once the PT is incorporated (January 2027).
+
+Placeholders still to replace: team initials instead of photos, client names as text instead of logos (logo files exist in the old draft but were not available here).
 
 ## Open items
 
