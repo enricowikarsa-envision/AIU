@@ -1,0 +1,21 @@
+# AIU (AI University & Agency)
+
+> AIU is a Jakarta-based AI training, automation and advisory team. It trains Indonesian companies' teams in AI, builds the AI systems they run (agentic workflows, integrations, internal tools, chatbots), produces AI content and digital IP, and advises leadership on where AI pays off first. Delivered in Bahasa Indonesia and English.
+
+Key facts: 50+ companies trained; 1,000+ participants from Java to Lombok; four service lines (Training, Automation & Systems, Content & Digital IP, Advisory); contact via WhatsApp +62 851-4728-0296.
+
+## Pages (English)
+- [Home](https://aiuna.vercel.app/): overview, AI opportunity score
+- [Services](https://aiuna.vercel.app/services): the four service lines in detail, engagement method, FAQ
+- [Industries](https://aiuna.vercel.app/industries): manufacturing, trading and distribution, healthcare, and other sectors served
+- [Case studies](https://aiuna.vercel.app/work): production rescheduling, B2B pricing chatbot, gold trading management, insurance gamification
+- [About](https://aiuna.vercel.app/about): story, team, principles
+- [Blog](https://aiuna.vercel.app/blog): articles on AI adoption, automation and AI search
+
+## Halaman (Bahasa Indonesia)
+- [Beranda](https://aiuna.vercel.app/id)
+- [Layanan](https://aiuna.vercel.app/id/layanan)
+- [Industri](https://aiuna.vercel.app/id/industri)
+- [Studi kasus](https://aiuna.vercel.app/id/studi-kasus)
+- [Tentang](https://aiuna.vercel.app/id/tentang)
+- [Blog](https://aiuna.vercel.app/id/blog)

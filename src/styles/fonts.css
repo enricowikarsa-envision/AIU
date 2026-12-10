@@ -1,0 +1,6 @@
+/* Geist, self-hosted (SIL Open Font License, see /fonts/GEIST-LICENSE.txt). No third-party font requests. */
+@font-face { font-family: "Geist"; src: url("/fonts/Geist-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("/fonts/Geist-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("/fonts/Geist-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/fonts/GeistMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/fonts/GeistMono-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }

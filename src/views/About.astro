@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { t, r, wa, type Lang } from '../i18n/ui';
+import { team, principles, pillars } from '../data/site';
+
+const { lang } = Astro.props as { lang: Lang };
+const u = t(lang);
+const C = {
+  en: {
+    title: 'About AIU · AI University & Agency, Jakarta',
+    desc: 'AIU is a Jakarta-based AI training, systems and advisory team. We train Indonesian companies in AI, build the systems they run, and stay until it works.',
+    label: 'About', h1: 'We came to close the gap between trying AI and running on it.',
+    lede: 'AI University & Agency is a Jakarta-based team of practitioners. We teach, we build, and we stay inside the work until it runs.',
+    storyH: 'Why AIU exists',
+    story: [
+      'Most Indonesian companies have already tried AI. A few people use it well, a pilot gets built, and then it stalls, because nothing connected it to how the business actually works.',
+      'AIU started as a training company and grew into a forward-deployed partner. We still begin with people, because training is where trust and real use cases come from. Then we build the systems those people run: automations, internal tools, content pipelines, and the advisory that keeps them pointed at what matters.',
+      'The name says both halves. University, because capability has to stay inside your team. Agency, because someone has to build the thing and stand behind it.',
+    ],
+    facts: [['50+', 'companies trained'], ['1,000+', 'participants, Java to Lombok'], ['4', 'service lines, one team']],
+    teamH: 'The team', teamP: 'Strategy, engineering, automation and content, under one roof.',
+    photo: 'Photo coming soon',
+    prinH: 'How we build', prinP: 'Six principles behind every engagement.',
+    linesH: 'What we do',
+  },
+  id: {
+    title: 'Tentang AIU · AI University & Agency, Jakarta',
+    desc: 'AIU adalah tim pelatihan, sistem, dan konsultasi AI yang berbasis di Jakarta. Kami melatih perusahaan Indonesia, membangun sistem yang mereka jalankan, dan mendampingi sampai berjalan.',
+    label: 'Tentang', h1: 'Kami hadir untuk menutup jarak antara mencoba AI dan benar-benar menjalankannya.',
+    lede: 'AI University & Agency adalah tim praktisi yang berbasis di Jakarta. Kami mengajar, membangun, dan tetap berada di dalam pekerjaan sampai berjalan.',
+    storyH: 'Mengapa AIU ada',
+    story: [
+      'Sebagian besar perusahaan Indonesia sudah pernah mencoba AI. Beberapa orang memakainya dengan baik, sebuah pilot dibuat, lalu berhenti, karena tidak ada yang menghubungkannya dengan cara bisnis benar-benar berjalan.',
+      'AIU dimulai sebagai perusahaan pelatihan dan berkembang menjadi mitra forward-deployed. Kami tetap memulai dari orang, karena dari pelatihanlah kepercayaan dan kasus penggunaan nyata muncul. Lalu kami membangun sistem yang mereka jalankan: otomasi, alat internal, alur produksi konten, serta pendampingan yang menjaga semuanya tetap fokus pada hal yang penting.',
+      'Namanya mencerminkan kedua sisi. University, karena kapabilitas harus tetap tinggal di dalam tim Anda. Agency, karena harus ada yang membangun sistemnya dan bertanggung jawab atasnya.',
+    ],
+    facts: [['50+', 'perusahaan telah dilatih'], ['1.000+', 'peserta, dari Jawa hingga Lombok'], ['4', 'lini layanan, satu tim']],
+    teamH: 'Tim kami', teamP: 'Strategi, engineering, otomasi, dan konten dalam satu atap.',
+    photo: 'Foto segera hadir',
+    prinH: 'Cara kami membangun', prinP: 'Enam prinsip di balik setiap kerja sama.',
+    linesH: 'Layanan kami',
+  },
+}[lang];
+const people = team.map((m) => ({ '@context': 'https://schema.org', '@type': 'Person', name: m.name, jobTitle: m.role.en, worksFor: { '@id': `${Astro.site!.origin}/#org` } }));
+---
+<Base lang={lang} title={C.title} description={C.desc} route="about" jsonld={people}>
+  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="advisory" light={3}>
+    <a class="btn btn--blue" href={wa(u.ctaMsg)}>{u.cta}</a>
+  </PageHero>
+
+  <section class="sec">
+    <div class="wrap story">
+      <h2 class="d-lg" data-sc-in>{C.storyH}</h2>
+      <div class="story__text" data-sc-in data-sc-stagger="70">{C.story.map((p) => <p>{p}</p>)}</div>
+    </div>
+    <div class="wrap">
+      <div class="facts" data-sc-in data-sc-stagger="60">{C.facts.map((f) => <div><b>{f[0]}</b><span>{f[1]}</span></div>)}</div>
+    </div>
+  </section>
+
+  <section class="sec sec--stone" id="team">
+    <div class="wrap">
+      <div class="head2" data-sc-in><h2 class="d-lg">{C.teamH}</h2><p>{C.teamP}</p></div>
+      <div class="team__grid" data-sc-in data-sc-stagger="60">
+        {team.map((m) => <div class="person"><div class="person__tile" style={`--pc:${m.color}`} role="img" aria-label={C.photo}>{m.i}</div><h3>{m.name}</h3><p>{m.role[lang]}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec prin" data-sc-act="flow">
+    <div class="prin__marks" aria-hidden="true">
+      <svg class="m1" viewBox="0 0 157 168" data-sc-parallax="-1.4"><path fill="currentColor" d="M64 0h31l62 168h-35L79 46 36 168H0Z"/></svg>
+    </div>
+    <div class="wrap prin__in">
+      <div class="prin__head" data-sc-in><h2 class="d-lg">{C.prinH}</h2><p>{C.prinP}</p></div>
+      <div class="prin__list" data-sc-in data-sc-stagger="60">
+        {principles.map((p) => <div><span class="mono">{p.n}</span><div><h3>{p.t[lang]}</h3><p>{p.d[lang]}</p></div></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tight" style="border-top:1px solid var(--line)">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center">
+      <span class="mono" style="margin-right:.6rem">{C.linesH}</span>
+      {pillars.map((p) => <a class="btn btn--ghost" href={`${r('services', lang)}#${p.key}`}><span class="dot" style={`background:${p.color}`}></span>{p.name[lang]}</a>)}
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>

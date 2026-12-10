@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { WA, WA_DISPLAY, type Lang } from '../i18n/ui';
+
+const { lang, kind } = Astro.props as { lang: Lang; kind: 'privacy' | 'terms' };
+const updated = { en: 'Last updated: 10 December 2026', id: 'Terakhir diperbarui: 10 Desember 2026' }[lang];
+const D = {
+  privacy: {
+    en: {
+      title: 'Privacy policy | AIU', h1: 'Privacy policy', desc: 'How AI University & Agency (AIU) collects, uses and protects personal data.',
+      sections: [
+        ['Who we are', ['AI University & Agency ("AIU", "we") provides AI training, automation, content and advisory services from Jakarta, Indonesia. This policy explains how we handle personal data when you visit this website or contact us, in line with Indonesia\'s Personal Data Protection Law (UU No. 27 Tahun 2022).']],
+        ['What we collect', ['When you contact us through WhatsApp or another channel, we receive what you choose to send: usually your name, phone number, company, role and the details of your request.', 'This website does not ask you to create an account or submit a form, and it does not set advertising cookies. If we add privacy-friendly analytics, it will count visits without identifying you.', 'Fonts and images are served from this website itself, so loading a page does not send your data to third-party font or image services.']],
+        ['Why we use it', ['To reply to your enquiry and schedule a call.', 'To prepare and deliver a proposal or engagement you ask for.', 'To keep records required for our business and legal obligations.', 'We do not sell personal data, and we do not use it for unrelated marketing without your consent.']],
+        ['Client data in our work', ['When we build systems or run training with your company\'s data, we handle it under the agreement with your company, only for that engagement, and with the access limits agreed with you.']],
+        ['How long we keep it', ['We keep enquiry data for as long as needed to respond and follow up, and engagement records for as long as our legal and accounting obligations require.']],
+        ['Your rights', ['You may ask to access, correct, or delete your personal data, or withdraw your consent, as provided by UU No. 27 Tahun 2022. Contact us through the details below and we will respond within a reasonable time.']],
+        ['Contact', [`WhatsApp ${WA_DISPLAY}. Jakarta, Indonesia.`]],
+      ],
+    },
+    id: {
+      title: 'Kebijakan privasi | AIU', h1: 'Kebijakan privasi', desc: 'Bagaimana AI University & Agency (AIU) mengumpulkan, menggunakan, dan melindungi data pribadi.',
+      sections: [
+        ['Tentang kami', ['AI University & Agency ("AIU", "kami") menyediakan layanan pelatihan AI, otomasi, konten, dan konsultasi dari Jakarta, Indonesia. Kebijakan ini menjelaskan cara kami menangani data pribadi saat Anda mengunjungi situs ini atau menghubungi kami, sesuai dengan Undang-Undang Pelindungan Data Pribadi (UU No. 27 Tahun 2022).']],
+        ['Data yang kami kumpulkan', ['Saat Anda menghubungi kami melalui WhatsApp atau kanal lain, kami menerima informasi yang Anda kirimkan: biasanya nama, nomor telepon, perusahaan, jabatan, dan rincian permintaan Anda.', 'Situs ini tidak meminta Anda membuat akun atau mengisi formulir, dan tidak memasang cookie iklan. Jika kami menambahkan analitik yang ramah privasi, analitik tersebut hanya menghitung kunjungan tanpa mengidentifikasi Anda.', 'Font dan gambar disajikan langsung dari situs ini, sehingga membuka halaman tidak mengirimkan data Anda ke layanan font atau gambar pihak ketiga.']],
+        ['Tujuan penggunaan', ['Untuk membalas pertanyaan Anda dan menjadwalkan panggilan.', 'Untuk menyiapkan dan menjalankan proposal atau kerja sama yang Anda minta.', 'Untuk menyimpan catatan yang diwajibkan oleh kewajiban bisnis dan hukum kami.', 'Kami tidak menjual data pribadi, dan tidak menggunakannya untuk pemasaran yang tidak berkaitan tanpa persetujuan Anda.']],
+        ['Data klien dalam pekerjaan kami', ['Saat kami membangun sistem atau menjalankan pelatihan dengan data perusahaan Anda, kami menanganinya berdasarkan perjanjian dengan perusahaan Anda, hanya untuk kerja sama tersebut, dan dengan batasan akses yang disepakati bersama Anda.']],
+        ['Lama penyimpanan', ['Kami menyimpan data pertanyaan selama diperlukan untuk menanggapi dan menindaklanjuti, serta catatan kerja sama selama diwajibkan oleh ketentuan hukum dan akuntansi.']],
+        ['Hak Anda', ['Anda dapat meminta akses, perbaikan, atau penghapusan data pribadi Anda, atau menarik persetujuan Anda, sebagaimana diatur dalam UU No. 27 Tahun 2022. Hubungi kami melalui kontak di bawah ini dan kami akan menanggapi dalam waktu yang wajar.']],
+        ['Kontak', [`WhatsApp ${WA_DISPLAY}. Jakarta, Indonesia.`]],
+      ],
+    },
+  },
+  terms: {
+    en: {
+      title: 'Terms of use | AIU', h1: 'Terms of use', desc: 'Terms for using the AI University & Agency (AIU) website.',
+      sections: [
+        ['Using this website', ['This website gives general information about AI University & Agency ("AIU") and our services. By using it, you agree to these terms.']],
+        ['Information, not advice', ['Content on this website, including articles and the AI opportunity score, is general information. It is not professional, legal or financial advice for your situation. The AI opportunity score is a quick self-check, not a formal assessment.']],
+        ['Services', ['Any engagement with AIU is governed by a separate proposal or agreement. Descriptions of services on this website are not an offer and may change.']],
+        ['Intellectual property', ['The text, design, images and AIU marks on this website belong to AIU or are used with permission. You may share links and short quotes with attribution. Please ask before reusing anything else.']],
+        ['Case studies and client names', ['Case studies describe real work with client names withheld. Names shown as clients and partners refer to organisations we have worked with or partnered with.']],
+        ['Links to other sites', ['Links to WhatsApp or other websites are provided for convenience. We are not responsible for their content or practices.']],
+        ['Liability', ['We work to keep this website accurate, but we do not guarantee that it is complete or error-free. To the extent permitted by law, AIU is not liable for loss arising from use of this website.']],
+        ['Governing law', ['These terms are governed by the laws of the Republic of Indonesia.']],
+        ['Contact', [`WhatsApp ${WA_DISPLAY}. Jakarta, Indonesia.`]],
+      ],
+    },
+    id: {
+      title: 'Ketentuan penggunaan | AIU', h1: 'Ketentuan penggunaan', desc: 'Ketentuan penggunaan situs AI University & Agency (AIU).',
+      sections: [
+        ['Penggunaan situs', ['Situs ini memberikan informasi umum tentang AI University & Agency ("AIU") dan layanan kami. Dengan menggunakannya, Anda menyetujui ketentuan ini.']],
+        ['Informasi, bukan nasihat', ['Konten di situs ini, termasuk artikel dan skor peluang AI, adalah informasi umum. Konten tersebut bukan nasihat profesional, hukum, atau keuangan untuk situasi Anda. Skor peluang AI adalah penilaian mandiri singkat, bukan asesmen formal.']],
+        ['Layanan', ['Setiap kerja sama dengan AIU diatur oleh proposal atau perjanjian terpisah. Deskripsi layanan di situs ini bukan penawaran dan dapat berubah.']],
+        ['Kekayaan intelektual', ['Teks, desain, gambar, dan merek AIU di situs ini adalah milik AIU atau digunakan dengan izin. Anda boleh membagikan tautan dan kutipan singkat dengan mencantumkan sumber. Mohon izin terlebih dahulu untuk penggunaan lainnya.']],
+        ['Studi kasus dan nama klien', ['Studi kasus menggambarkan pekerjaan nyata dengan nama klien dirahasiakan. Nama yang ditampilkan sebagai klien dan mitra merujuk pada organisasi yang pernah bekerja sama atau bermitra dengan kami.']],
+        ['Tautan ke situs lain', ['Tautan ke WhatsApp atau situs lain disediakan untuk kemudahan. Kami tidak bertanggung jawab atas konten atau praktik situs tersebut.']],
+        ['Batasan tanggung jawab', ['Kami berupaya menjaga akurasi situs ini, namun tidak menjamin kelengkapan atau bebas dari kesalahan. Sepanjang diizinkan oleh hukum, AIU tidak bertanggung jawab atas kerugian yang timbul dari penggunaan situs ini.']],
+        ['Hukum yang berlaku', ['Ketentuan ini tunduk pada hukum Republik Indonesia.']],
+        ['Kontak', [`WhatsApp ${WA_DISPLAY}. Jakarta, Indonesia.`]],
+      ],
+    },
+  },
+}[kind][lang];
+---
+<Base lang={lang} title={D.title} description={D.desc} route={kind}>
+  <PageHero lang={lang} title={D.h1} lede={updated} light={0} />
+  <section class="sec">
+    <div class="wrap legal">
+      {D.sections.map((s) => <section><h2>{s[0]}</h2>{(s[1] as string[]).map((p) => <p>{p}</p>)}</section>)}
+      <p style="margin-top:2.4rem"><a class="btn btn--ink" href={WA}>WhatsApp {WA_DISPLAY}</a></p>
+    </div>
+  </section>
+</Base>

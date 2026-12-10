@@ -1,0 +1,23 @@
+---
+import Logo from './Logo.astro';
+import { t, r, WA, WA_DISPLAY, type Lang } from '../i18n/ui';
+import { pillars } from '../data/site';
+const { lang } = Astro.props as { lang: Lang };
+const u = t(lang);
+---
+<footer class="footer">
+  <div class="footer__in">
+    <div class="footer__brand">
+      <Logo />
+      <p>{u.footer.blurb}</p>
+      <div class="spectrum" aria-hidden="true"><i style="background:#2f56d9"></i><i style="background:#2e8a57"></i><i style="background:#e2a72e"></i><i style="background:#d9533f"></i></div>
+    </div>
+    <div class="footer__cols">
+      <div><span class="mono">{u.footer.services}</span>{pillars.map((p) => <a href={`${r('services', lang)}#${p.key}`}>{p.name[lang]}</a>)}</div>
+      <div><span class="mono">{u.footer.company}</span><a href={r('industries', lang)}>{u.nav.industries}</a><a href={r('work', lang)}>{u.nav.work}</a><a href={r('about', lang)}>{u.nav.about}</a><a href={r('blog', lang)}>{u.nav.blog}</a></div>
+      <div><span class="mono">{u.footer.legal}</span><a href={r('privacy', lang)}>{u.footer.privacy}</a><a href={r('terms', lang)}>{u.footer.terms}</a></div>
+      <div><span class="mono">{u.footer.contact}</span><a href={WA}>WhatsApp {WA_DISPLAY}</a><span style="color:#b9b6ae">Jakarta, Indonesia</span></div>
+    </div>
+  </div>
+  <div class="footer__base"><span>{u.footer.rights}</span><span>Discover · Architect · Build · Integrate · Operationalize · Scale</span></div>
+</footer>

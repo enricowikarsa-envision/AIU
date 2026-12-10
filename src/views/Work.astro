@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { t, r, wa, type Lang } from '../i18n/ui';
+import { cases } from '../data/site';
+
+const { lang } = Astro.props as { lang: Lang };
+const u = t(lang);
+const C = {
+  en: {
+    title: 'Case studies · Production AI systems | AIU',
+    desc: 'Selected AIU deployments: production rescheduling, a B2B pricing chatbot, a gold trading management system and an insurance agency gamification platform.',
+    label: 'Case studies', h1: 'Production systems, not demonstrations.',
+    lede: 'A selection of systems we have built and deployed. Client names are withheld; the work is described as it runs.',
+    challenge: 'The challenge', built: 'What we built', fn: 'How it is used', env: 'Environment',
+    note: 'Client names are withheld. We can walk you through a relevant system on a call.',
+    services: 'See how we work',
+  },
+  id: {
+    title: 'Studi kasus · Sistem AI yang berjalan di produksi | AIU',
+    desc: 'Contoh implementasi AIU: penjadwalan ulang produksi, chatbot harga B2B, sistem manajemen perdagangan emas, dan platform gamifikasi agensi asuransi.',
+    label: 'Studi kasus', h1: 'Sistem yang berjalan, bukan sekadar demo.',
+    lede: 'Beberapa sistem yang telah kami bangun dan jalankan. Nama klien dirahasiakan; pekerjaannya dijelaskan sebagaimana berjalan.',
+    challenge: 'Tantangan', built: 'Yang kami bangun', fn: 'Cara digunakan', env: 'Lingkungan',
+    note: 'Nama klien dirahasiakan. Kami dapat menjelaskan sistem yang relevan untuk Anda dalam panggilan.',
+    services: 'Lihat cara kami bekerja',
+  },
+}[lang];
+---
+<Base lang={lang} title={C.title} description={C.desc} route="work">
+  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="automation" light={1}>
+    <a class="btn btn--blue" href={wa(u.ctaMsg)}>{u.cta}</a>
+    <a class="btn btn--ghost" href={r('services', lang)}>{C.services}</a>
+  </PageHero>
+
+  <section class="sec">
+    <div class="wrap">
+      {cases.map((c) => (
+        <article class="case" data-sc-in>
+          <div>
+            <div class="case__n" style={`color:${c.color}`}>{c.n}</div>
+            <p class="mono" style="margin-top:1rem">{c.sector[lang]}</p>
+          </div>
+          <div class="case__body">
+            <h2 class="d-md">{c.title[lang]}</h2>
+            <p class="case__env"><span class="mono">{C.env}</span> · {c.env[lang]}</p>
+            <div class="case__grid" style="margin-top:1.6rem">
+              <div><h3 class="mono">{C.challenge}</h3><p>{c.challenge[lang]}</p></div>
+              <div><h3 class="mono">{C.built}</h3><p>{c.built[lang]}</p></div>
+              <div><h3 class="mono">{C.fn}</h3><p>{c.fn[lang]}</p></div>
+            </div>
+          </div>
+        </article>
+      ))}
+      <p class="note">{C.note}</p>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>

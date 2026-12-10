@@ -1,0 +1,27 @@
+---
+// Inner-page hero: aura (back), glass frame (mid), lit statue (front), at different parallax rates.
+import Aura from './Aura.astro';
+import Lit from './Lit.astro';
+import type { Lang } from '../i18n/ui';
+const { lang, label, title, lede, statue, light = 0, ph2 } = Astro.props as { lang: Lang; label?: string; title: string; lede?: string; statue?: any; light?: number; ph2?: string };
+---
+<section class="ph" data-sc-act="flow" data-light={light} style={ph2 ? `--ph2:${ph2}` : ''}>
+  <div data-sc-parallax="-1.2" style="position:absolute;inset:0"><Aura n={3} /></div>
+  <div class:list={['ph__in', { 'ph__in--text': !statue }]}>
+    <div>
+      {label && <span class="mono" style="color:#3b3a35">{label}</span>}
+      <h1 class="d-xl">{title}</h1>
+      {lede && <p class="ph__lede">{lede}</p>}
+      <div class="ph__row"><slot /></div>
+    </div>
+    {statue && (
+      <div class="ph__fig">
+        <div class="ph__frame" aria-hidden="true" data-sc-parallax="-0.5">
+          <div class="glass"></div>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="50,0.5 99.5,99.8 0.5,99.8" fill="none" stroke="rgb(255 255 255 / .95)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+        </div>
+        <Lit name={statue} lang={lang} eager />
+      </div>
+    )}
+  </div>
+</section>

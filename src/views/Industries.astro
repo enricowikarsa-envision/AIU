@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { t, r, wa, type Lang } from '../i18n/ui';
+import { industries, alsoServed, clients } from '../data/site';
+
+const { lang } = Astro.props as { lang: Lang };
+const u = t(lang);
+const C = {
+  en: {
+    title: 'Industries · AI for manufacturing, trading and healthcare | AIU',
+    desc: 'How AIU applies AI in manufacturing, trading and distribution, and healthcare, plus the other sectors we have trained and built for across Indonesia.',
+    label: 'Industries', h1: 'AI architecture should follow the operating model.',
+    lede: 'The underlying AI may be similar. The workflow architecture rarely is. These are the sectors where we go deepest.',
+    uses: 'Where AI helps', talk: 'Talk about',
+    alsoH: 'Also served', alsoP: 'Our training and systems work has reached teams across these sectors, from Java to Lombok.',
+    trustH: 'Clients and partners',
+    seeWork: 'See case studies',
+  },
+  id: {
+    title: 'Industri · AI untuk manufaktur, perdagangan, dan kesehatan | AIU',
+    desc: 'Bagaimana AIU menerapkan AI di manufaktur, perdagangan dan distribusi, serta kesehatan, ditambah sektor lain yang telah kami latih dan bangunkan sistemnya di Indonesia.',
+    label: 'Industri', h1: 'Arsitektur AI harus mengikuti model operasional.',
+    lede: 'AI di baliknya mungkin serupa. Arsitektur alur kerjanya jarang sama. Inilah sektor yang paling kami dalami.',
+    uses: 'Di mana AI membantu', talk: 'Diskusikan',
+    alsoH: 'Sektor lain yang kami layani', alsoP: 'Pelatihan dan sistem kami telah menjangkau tim di berbagai sektor ini, dari Jawa hingga Lombok.',
+    trustH: 'Klien dan mitra',
+    seeWork: 'Lihat studi kasus',
+  },
+}[lang];
+---
+<Base lang={lang} title={C.title} description={C.desc} route="industries">
+  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} light={1} ph2="#d9533f">
+    <a class="btn btn--blue" href={wa(u.ctaMsg)}>{u.cta}</a>
+    <a class="btn btn--ghost" href={r('work', lang)}>{C.seeWork}</a>
+  </PageHero>
+
+  <section class="sec">
+    <div class="wrap">
+      {industries.map((ind, i) => (
+        <article class="iblock" id={ind.key} data-light={[0, 1, 3][i]} data-sc-in>
+          <div>
+            <span class="mono"><span class="dot" style={`background:${ind.color}`}></span>0{i + 1}</span>
+            <h2 class="d-lg" style="margin-top:.8rem">{ind.name[lang]}</h2>
+            <small>{ind.sub[lang]}</small>
+          </div>
+          <div>
+            <p class="lede">{ind.lead[lang]}</p>
+            <span class="mono">{C.uses}</span>
+            <ul style="margin-top:.6rem">{ind.uses[lang].map((x) => <li>{x}</li>)}</ul>
+            <p style="margin-top:1.4rem"><a class="btn btn--ghost" href={wa(`${u.ctaMsg} (${ind.name[lang]})`)}>{C.talk}: {ind.name[lang]}</a></p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec sec--stone">
+    <div class="wrap">
+      <div class="head2" data-sc-in><h2 class="d-lg">{C.alsoH}</h2><p>{C.alsoP}</p></div>
+      <div class="also" data-sc-in data-sc-stagger="30">{alsoServed[lang].map((x) => <span>{x}</span>)}</div>
+      <div style="margin-top:3.5rem" data-sc-in>
+        <span class="mono">{C.trustH}</span>
+        <div class="logos" style="border-top:0;padding-top:.8rem;margin-top:0">{clients.map((c) => <span>{c}</span>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>

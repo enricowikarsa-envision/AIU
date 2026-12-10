@@ -1,0 +1,32 @@
+---
+import Logo from './Logo.astro';
+import { t, r, wa, type Lang, type RouteKey } from '../i18n/ui';
+const { lang, current, alt, solid = true } = Astro.props as { lang: Lang; current?: RouteKey; alt: string; solid?: boolean };
+const u = t(lang);
+const links: RouteKey[] = ['services', 'industries', 'work', 'about', 'blog'];
+---
+<a class="skip" href="#main">{u.skip}</a>
+<header class:list={['bar', { 'bar--solid': solid }]} data-solid={solid ? '1' : '0'}>
+  <div class="bar__in">
+    <a class="bar__logo" href={r('home', lang)} aria-label="AIU"><Logo /></a>
+    <nav class="nav" aria-label="Main">
+      {links.map((k) => <a href={r(k, lang)} aria-current={current === k ? 'page' : undefined}>{u.nav[k]}</a>)}
+    </nav>
+    <div class="bar__right">
+      <a class="lang" href={alt} hreflang={lang === 'en' ? 'id' : 'en'} lang={lang === 'en' ? 'id' : 'en'} aria-label={u.switchTo}>{u.switchShort}</a>
+      <a class="btn btn--ink" href={wa(u.ctaMsg)}>{u.cta}</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer">{u.menu}</button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label={u.menu}>
+  <div class="drawer__top">
+    <a class="bar__logo" href={r('home', lang)} aria-label="AIU"><Logo /></a>
+    <button class="menu-btn" type="button" data-close>{u.close}</button>
+  </div>
+  <nav aria-label="Mobile">
+    {links.map((k) => <a href={r(k, lang)} aria-current={current === k ? 'page' : undefined}>{u.nav[k]}</a>)}
+    <a href={alt} lang={lang === 'en' ? 'id' : 'en'}>{u.switchTo}</a>
+  </nav>
+  <a class="btn btn--blue" href={wa(u.ctaMsg)}>{u.cta}</a>
+</div>

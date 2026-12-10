@@ -1,0 +1,380 @@
+---
+import Base from '../layouts/Base.astro';
+import Lit from '../components/Lit.astro';
+import Logo from '../components/Logo.astro';
+import { t, r, wa, WA, WA_DISPLAY, type Lang } from '../i18n/ui';
+import { pillars, steps, levels, industries, principles, team, clients, faqCore } from '../data/site';
+
+const { lang } = Astro.props as { lang: Lang };
+const u = t(lang);
+const C = {
+  en: {
+    title: 'AIU · AI that works inside your business',
+    desc: 'AI University & Agency trains your teams, builds the AI systems they run, and stays until it works in production. Forward-deployed AI for Indonesian companies.',
+    h1: ['AI that works', 'inside your business.'],
+    sub: 'We train your people, build the systems they run, and stay until it works in production. Forward-deployed AI for Indonesian companies.',
+    score: 'Check your AI score',
+    beatH: 'Not a workshop that ends on Friday.',
+    beatP: 'We sit inside your team, map the work, build the system, and stay through adoption. Content, operations and growth.',
+    gapA: 'AI adoption is easy.', gapB: 'Making it part of how your company runs is not.',
+    gapLede: 'Access stopped being the problem. The hard part is fitting AI into real workflows, internal data, existing systems and the people who run them.',
+    symptoms: [['Fragmented usage', 'Every team experiments alone, with no shared way of working.'], ['Manual bottlenecks', 'Your best people still spend the week on repetitive work.'], ['Disconnected data', 'Knowledge sits in documents, spreadsheets, CRMs and inboxes.'], ['Pilots that stall', 'The demo impressed. Nobody uses it three months later.']],
+    proof: [['companies trained'], ['participants, Java to Lombok'], ['delivered in both languages']],
+    clientsLabel: 'Clients and partners',
+    svcLabel: 'What we do', svcA: 'Training is where we start.', svcB: 'Systems are what we leave behind.',
+    typical: 'Typical start', allServices: 'All services in detail',
+    methodH: 'From business requirement to production system.',
+    methodP: 'Strategy is not deployment. A prototype is not production. Tap a step to see what you leave with.',
+    leaveWith: 'You leave with', tap: 'Tap to see the outcome', again: 'Then we do it again, for the next team.',
+    capLabel: 'Capability building', capA: 'The objective is not tool familiarity.', capB: 'It is operational competency.',
+    capFoot: '1 to 2 day intensives · Real business use cases · Automation and creative AI · Post-training advisory',
+    indH: 'AI architecture should follow the operating model.', indP: 'The underlying AI may be similar. The workflow architecture rarely is.', indMore: 'See every industry',
+    scoreLabel: 'AI opportunity score', scoreH: 'Where will AI pay off first?', scoreP: 'Pick one workflow you would like to improve. Rate it on the six factors we use in every assessment.',
+    factors: [['Business impact', 'How much revenue, cost, speed or quality is at stake?'], ['Process readiness', 'Is the workflow clear, repeated and standardized?'], ['Data readiness', 'Is the information it needs available and structured?'], ['Integration ease', 'How easy is it to connect the systems involved?'], ['Human oversight', 'Are review, approval and escalation points clear?'], ['Deployment feasibility', 'Are effort, risk and team adoption manageable?']],
+    bands: ['Ready to build', 'Pilot-ready, with some preparation', 'Map before you build'],
+    startAt: 'Where we would start',
+    recs: ['The value is not clear yet. Start with opportunity mapping to find a workflow worth automating.', 'The process is not stable enough to automate. Map and standardize it first, then build.', 'The data is the bottleneck. Start by deciding what information the system needs and where it lives.', 'Start with a standalone tool that proves value, then connect it to your core systems.', 'Define who reviews and approves AI output, and train those people first.', 'Adoption is the risk. Train the team on this workflow before building anything.'],
+    strong: 'This workflow is a strong pilot. Build it, integrate it, and measure the result.',
+    selfCheck: 'A quick self-check, not a formal assessment.', talk: 'Talk through your score',
+    scoreMsg: 'Hi AIU, I scored {s}/100 on your AI opportunity score. Can we talk it through?',
+    prinH: 'Six principles behind every engagement.', prinP: 'We do not engineer AI around the tool. We engineer it around how your business actually operates.',
+    faqH: 'Questions we get asked', faqP: 'Still unsure? Ask us directly on the free 20-minute call.', faqMore: 'All services',
+    faqExtra: [
+      ['How much does it cost?', 'It depends on the scope: how many people take part, which workflows are involved and which systems need to connect. After the free 20-minute call we send a written proposal for the first step, with its price, before any work starts.'],
+      ['How long does it take?', 'Training programs run as 1 to 2 day intensives. For automation and internal systems, the timeline depends on the workflow and the systems involved, and we agree it in the proposal before we build.'],
+      ['Which industries do you work with?', 'Mainly manufacturing, trading and distribution, and healthcare. We have also worked with consumer and retail brands, professional services, logistics, automotive, insurance and family businesses, among others.'],
+    ],
+    teamH: 'Strategy, engineering, automation and content. One team.', teamMore: 'About AIU',
+    closeH: "Let's build AI that actually works.", closeP: 'From business requirement to a system your team runs every day. Twenty minutes, free, in Bahasa Indonesia or English.',
+    reasonsLabel: 'Or start with what is pushing you',
+    reasons: ['Our team has AI licenses nobody really uses', 'Leadership is asking what AI is delivering', 'One manual workflow eats hours every week', 'We need more content than our team can make', 'We are not sure where to start'],
+    reasonMsg: 'Hi AIU, ',
+  },
+  id: {
+    title: 'AIU · AI yang benar-benar berjalan di bisnis Anda',
+    desc: 'AI University & Agency melatih tim Anda, membangun sistem AI yang mereka jalankan, dan mendampingi sampai benar-benar berjalan. AI forward-deployed untuk perusahaan Indonesia.',
+    h1: ['AI yang bekerja', 'di dalam bisnis Anda.'],
+    sub: 'Kami melatih tim Anda, membangun sistem yang mereka jalankan, dan mendampingi sampai benar-benar berjalan. AI forward-deployed untuk perusahaan Indonesia.',
+    score: 'Cek skor AI Anda',
+    beatH: 'Bukan workshop yang selesai hari Jumat.',
+    beatP: 'Kami bekerja di dalam tim Anda, memetakan pekerjaan, membangun sistemnya, dan mendampingi sampai diadopsi. Konten, operasional, dan pertumbuhan.',
+    gapA: 'Mengadopsi AI itu mudah.', gapB: 'Menjadikannya bagian dari cara perusahaan berjalan, tidak.',
+    gapLede: 'Akses bukan lagi masalah. Tantangannya adalah memasukkan AI ke dalam alur kerja nyata, data internal, sistem yang sudah ada, dan orang-orang yang menjalankannya.',
+    symptoms: [['Penggunaan terpecah', 'Setiap tim bereksperimen sendiri, tanpa cara kerja bersama.'], ['Hambatan manual', 'Orang terbaik Anda masih menghabiskan minggunya untuk pekerjaan berulang.'], ['Data terpisah-pisah', 'Pengetahuan tersebar di dokumen, spreadsheet, CRM, dan kotak masuk.'], ['Pilot yang mandek', 'Demonya mengesankan. Tiga bulan kemudian, tidak ada yang memakainya.']],
+    proof: [['perusahaan telah dilatih'], ['peserta, dari Jawa hingga Lombok'], ['disampaikan dalam dua bahasa']],
+    clientsLabel: 'Klien dan mitra',
+    svcLabel: 'Layanan kami', svcA: 'Pelatihan adalah titik awal kami.', svcB: 'Sistem adalah yang kami tinggalkan.',
+    typical: 'Biasanya dimulai dari', allServices: 'Lihat detail semua layanan',
+    methodH: 'Dari kebutuhan bisnis menjadi sistem yang berjalan.',
+    methodP: 'Strategi bukan implementasi. Prototipe bukan produksi. Ketuk tiap tahap untuk melihat hasilnya.',
+    leaveWith: 'Hasil untuk Anda', tap: 'Ketuk untuk melihat hasil', again: 'Lalu kami ulangi, untuk tim berikutnya.',
+    capLabel: 'Pengembangan kapabilitas', capA: 'Tujuannya bukan sekadar mengenal alat.', capB: 'Tujuannya kompetensi operasional.',
+    capFoot: 'Program intensif 1 sampai 2 hari · Kasus bisnis nyata · AI untuk otomasi dan kreatif · Pendampingan pascapelatihan',
+    indH: 'Arsitektur AI harus mengikuti model operasional.', indP: 'AI di baliknya mungkin serupa. Arsitektur alur kerjanya jarang sama.', indMore: 'Lihat semua industri',
+    scoreLabel: 'Skor peluang AI', scoreH: 'Di mana AI paling cepat memberi hasil?', scoreP: 'Pilih satu alur kerja yang ingin Anda perbaiki. Nilai dengan enam faktor yang kami gunakan di setiap asesmen.',
+    factors: [['Dampak bisnis', 'Seberapa besar pendapatan, biaya, kecepatan, atau kualitas yang dipertaruhkan?'], ['Kesiapan proses', 'Apakah alur kerjanya jelas, berulang, dan terstandar?'], ['Kesiapan data', 'Apakah informasi yang dibutuhkan tersedia dan terstruktur?'], ['Kemudahan integrasi', 'Seberapa mudah menghubungkan sistem yang terlibat?'], ['Pengawasan manusia', 'Apakah titik tinjauan, persetujuan, dan eskalasi sudah jelas?'], ['Kelayakan implementasi', 'Apakah upaya, risiko, dan adopsi tim masih terkelola?']],
+    bands: ['Siap dibangun', 'Siap untuk pilot, dengan sedikit persiapan', 'Petakan dulu sebelum membangun'],
+    startAt: 'Titik awal yang kami sarankan',
+    recs: ['Nilainya belum jelas. Mulailah dengan pemetaan peluang untuk menemukan alur kerja yang layak diotomasi.', 'Prosesnya belum cukup stabil untuk diotomasi. Petakan dan standarkan dulu, lalu bangun.', 'Data adalah hambatannya. Mulailah dengan menentukan informasi apa yang dibutuhkan sistem dan di mana letaknya.', 'Mulailah dengan alat mandiri yang membuktikan nilai, lalu hubungkan ke sistem inti Anda.', 'Tentukan siapa yang meninjau dan menyetujui hasil AI, dan latih mereka terlebih dahulu.', 'Adopsi adalah risikonya. Latih tim pada alur kerja ini sebelum membangun apa pun.'],
+    strong: 'Alur kerja ini kandidat pilot yang kuat. Bangun, integrasikan, dan ukur hasilnya.',
+    selfCheck: 'Penilaian mandiri singkat, bukan asesmen formal.', talk: 'Diskusikan skor Anda',
+    scoreMsg: 'Halo AIU, skor peluang AI saya {s}/100. Bisa kita diskusikan?',
+    prinH: 'Enam prinsip di balik setiap kerja sama.', prinP: 'Kami tidak merancang AI di sekitar alatnya. Kami merancangnya di sekitar cara bisnis Anda benar-benar berjalan.',
+    faqH: 'Pertanyaan yang sering diajukan', faqP: 'Masih ragu? Tanyakan langsung di panggilan gratis 20 menit.', faqMore: 'Semua layanan',
+    faqExtra: [
+      ['Berapa biayanya?', 'Tergantung cakupannya: berapa banyak peserta, alur kerja mana yang dilibatkan, dan sistem apa yang perlu dihubungkan. Setelah panggilan gratis 20 menit, kami mengirim proposal tertulis untuk langkah pertama, lengkap dengan harganya, sebelum pekerjaan dimulai.'],
+      ['Berapa lama prosesnya?', 'Program pelatihan berjalan sebagai intensif 1 sampai 2 hari. Untuk otomasi dan sistem internal, durasinya tergantung pada alur kerja dan sistem yang terlibat, dan kami sepakati dalam proposal sebelum mulai membangun.'],
+      ['Industri apa saja yang Anda tangani?', 'Terutama manufaktur, perdagangan dan distribusi, serta kesehatan. Kami juga pernah bekerja dengan brand konsumen dan ritel, jasa profesional, logistik, otomotif, asuransi, dan bisnis keluarga, di antaranya.'],
+    ],
+    teamH: 'Strategi, engineering, otomasi, dan konten. Satu tim.', teamMore: 'Tentang AIU',
+    closeH: 'Mari bangun AI yang benar-benar berjalan.', closeP: 'Dari kebutuhan bisnis menjadi sistem yang dipakai tim Anda setiap hari. Dua puluh menit, gratis, dalam Bahasa Indonesia atau Inggris.',
+    reasonsLabel: 'Atau mulai dari yang paling mendesak',
+    reasons: ['Tim kami punya lisensi AI, tapi jarang dipakai', 'Pimpinan menanyakan hasil nyata dari AI', 'Satu alur kerja manual menyita berjam-jam setiap minggu', 'Kami butuh konten lebih banyak dari kapasitas tim', 'Kami belum tahu harus mulai dari mana'],
+    reasonMsg: 'Halo AIU, ',
+  },
+}[lang];
+const nameNames = pillars.map((p) => p.name[lang]);
+const fc = faqCore[lang], fx = C.faqExtra as [string, string][];
+const faqs: [string, string][] = [fc[4], fx[0], fx[1], fc[0], fc[1], fx[2], fc[2], fc[3]];
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) };
+const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.startAt, names: nameNames, msg: C.scoreMsg, wa: WA };
+---
+<Base lang={lang} title={C.title} description={C.desc} route="home" solidNav={false} footer={false} jsonld={[faqLd]}>
+<!-- 1 · HERO: pin + five planes. The peak. -->
+<section id="hero" data-sc-act="pin" data-sc-span="3.2" data-sc-drift="#f4f3ef" data-light="0" data-bgfx-heal>
+  <div data-sc-stage class="hero__stage">
+    <div class="h-aura aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <canvas class="h-aura bgfx" data-bgfx="smear" data-bg="#f1f0ec" aria-hidden="true"></canvas>
+    <div class="h-grain grain" aria-hidden="true"></div>
+    <div class="h-frame" aria-hidden="true">
+      <div class="glass"></div>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="50,0.5 99.5,99.8 0.5,99.8" fill="none" stroke="rgb(255 255 255 / .95)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+    </div>
+    <h1 class="h-title d-xl"><span>{C.h1[0]}</span><span>{C.h1[1]}</span></h1>
+    <Lit name="hero" lang={lang} class="h-subject" eager />
+    <div class="h-fore" aria-hidden="true">
+      {['a', 'b', 'c'].map((k) => <div class={`shard shard--${k}`}><div class="glass"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="50,0.5 99.5,99.5 0.5,99.5" fill="none" stroke="rgb(255 255 255 / .9)" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg></div>)}
+    </div>
+    <div class="h-haze" aria-hidden="true"></div>
+    <div class="h-sub">
+      <p>{C.sub}</p>
+      <div class="row">
+        <a class="btn btn--blue" href={wa(u.ctaMsg)}>{u.cta}</a>
+        <a class="btn btn--ghost" href="#score">{C.score}</a>
+      </div>
+    </div>
+    <div class="h-beat">
+      <h2 class="d-md">{C.beatH}</h2>
+      <p>{C.beatP}</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · THE GAP -->
+<section class="gap" data-sc-act="flow" data-sc-drift="#f5f4f0">
+  <div class="wrap">
+    <div class="gap__head">
+      <h2 class="d-lg" data-sc-cue="0.08 1 0.25 0" data-sc-kinetic="lines"><span class="soft">{C.gapA}</span> {C.gapB}</h2>
+      <p class="gap__lede" data-sc-in>{C.gapLede}</p>
+    </div>
+    <div class="symptoms" data-sc-in data-sc-stagger="70">
+      {C.symptoms.map((s) => <div><h3>{s[0]}</h3><p>{s[1]}</p></div>)}
+    </div>
+    <div class="proof">
+      <div class="proof__item"><span class="proof__n"><span data-sc-count="0 50">50</span>+</span><span class="proof__l">{C.proof[0][0]}</span></div>
+      <div class="proof__item"><span class="proof__n"><span data-sc-count="0 1,000">1,000</span>+</span><span class="proof__l">{C.proof[1][0]}</span></div>
+      <div class="proof__item"><span class="proof__n">ID · EN</span><span class="proof__l">{C.proof[2][0]}</span></div>
+    </div>
+    <div class="logos" aria-label={C.clientsLabel}>{clients.map((c) => <span>{c}</span>)}</div>
+  </div>
+</section>
+
+<!-- 3 · SERVICES: pinned explorer -->
+<section id="services" data-sc-act="pin" data-sc-span="2.6" data-sc-drift="#efeee8" data-light="0">
+  <div data-sc-stage class="svc__stage">
+    <div class="svc__left">
+      <span class="mono">{C.svcLabel}</span>
+      <h2 class="d-lg">{C.svcA} <span class="soft">{C.svcB}</span></h2>
+      <div class="tabs" role="tablist" aria-label={C.svcLabel}>
+        {pillars.map((p, i) => <button class="tab" role="tab" id={`t${i}`} aria-controls={`p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><span class="mono">{p.roman}</span><b>{p.name[lang]}</b><i style={`background:${p.color}`}></i></button>)}
+      </div>
+      <a class="svc__more" href={r('services', lang)}>{C.allServices} →</a>
+    </div>
+    <div class="svc__panel">
+      <div class="aura" aria-hidden="true"><i></i><i></i></div>
+      <div class="grain" aria-hidden="true"></div>
+      {pillars.map((p, i) => (
+        <article class:list={['pillar', { 'is-on': i === 0 }]} id={`p${i}`} role="tabpanel" aria-labelledby={`t${i}`} aria-hidden={i === 0 ? undefined : 'true'}>
+          <div class="pillar__text">
+            <span class="mono">{p.name[lang]}</span>
+            <h3 class="d-md">{p.title[lang]}</h3>
+            <p>{p.desc[lang]}</p>
+            <ul>{p.items[lang].map((it) => <li>{it}</li>)}</ul>
+            <div class="pillar__start"><span class="mono">{C.typical}</span><br>{p.start[lang]}</div>
+          </div>
+          <Lit name={p.statue} lang={lang} />
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 4 · METHOD: pan -->
+<section id="approach" data-sc-act="pan" data-sc-span="2.4" data-sc-drift="#f4f3ef">
+  <div data-sc-stage class="method__stage">
+    <div class="rail" data-sc-pan="0.04">
+      <div class="rail__lead">
+        <h2 class="d-lg">{C.methodH}</h2>
+        <p>{C.methodP}</p>
+      </div>
+      {steps.map((s, i) => (
+        <button class="step step--fx" aria-expanded="false"><canvas class="bgfx" data-bgfx="stipple" data-bg="#fcfcfa" data-seed={i} aria-hidden="true"></canvas><span class="step__n">{s.n}</span><span class="step__t">{s.t[lang]}</span><p class="step__d">{s.d[lang]}</p><span class="step__out"><span class="mono">{C.leaveWith}</span><span>{s.out[lang]}</span></span><span class="step__hint">{C.tap}</span></button>
+      ))}
+      <div class="rail__note">
+        <p>{C.again}</p>
+        <a class="btn btn--ink" href={wa(u.ctaMsg)} style="align-self:flex-start">{u.cta}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · CAPABILITY: iris into night -->
+<section class="cap" data-sc-act="flow" data-sc-drift="#f4f3ef">
+  <div class="night night--light" data-sc-reveal="iris" data-sc-reveal-at="0.04 0.36">
+    <canvas class="bgfx" data-bgfx="prism" data-bg="#f7f6f2" aria-hidden="true"></canvas>
+    <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="grain grain--night" aria-hidden="true"></div>
+    <div class="night__in wrap">
+      <span class="mono">{C.capLabel}</span>
+      <h2 class="d-lg">{C.capA} <span class="soft">{C.capB}</span></h2>
+      <div class="path" data-sc-in data-sc-stagger="80">
+        {levels.map((l) => <div><h3>{l.t[lang]}</h3><p>{l.d[lang]}</p></div>)}
+      </div>
+      <p class="night__foot">{C.capFoot}</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · INDUSTRIES -->
+<section class="sc-section" data-sc-act="flow" data-sc-drift="#f2f1ec">
+  <div class="wrap ind">
+    <div class="ind__head" data-sc-in>
+      <h2 class="d-lg">{C.indH}</h2>
+      <p>{C.indP}</p>
+      <p style="margin-top:1.6rem"><a class="btn btn--ghost" href={r('industries', lang)}>{C.indMore}</a></p>
+    </div>
+    <div class="ind__rows" data-sc-in data-sc-stagger="80">
+      {industries.map((i) => <div><div><h3 class="d-sm">{i.name[lang]}</h3><small>{i.sub[lang]}</small></div><p>{i.uses[lang].join(', ')}.</p></div>)}
+    </div>
+  </div>
+</section>
+
+<!-- 7 · AI SCORE -->
+<section id="score" class="score" data-sc-act="flow" data-sc-drift="#f4f3ef" data-light="3">
+  <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas class="bgfx" data-bgfx="smear" data-bg="#f4f3ef" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap score__in">
+    <div class="score__left">
+      <span class="mono" style="color:#3b3a35">{C.scoreLabel}</span>
+      <h2 class="d-lg" style="margin-top:1rem">{C.scoreH}</h2>
+      <p>{C.scoreP}</p>
+      <Lit name="advisory" lang={lang} />
+    </div>
+    <form class="panel" id="scoreForm" onsubmit="return false" data-score={JSON.stringify(scoreData)}>
+      <div class="factors">
+        {C.factors.map((f, i) => (
+          <div class="factor"><label for={`f${i}`}>{f[0]} <output for={`f${i}`}>{[4, 3, 2, 3, 3, 4][i]} / 5</output></label><small>{f[1]}</small><input id={`f${i}`} type="range" min="1" max="5" step="1" value={[4, 3, 2, 3, 3, 4][i]}></div>
+        ))}
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="result__n"><span id="scoreN">54</span><small>/100</small></div>
+        <div class="result__band"><b id="scoreBand">{C.bands[1]}</b><div class="meter"><i id="scoreMeter"></i></div></div>
+      </div>
+      <div class="rec" aria-live="polite"><i></i><div><span class="mono" id="recP">{C.startAt} · {nameNames[3]}</span><p id="recT">{C.recs[2]}</p></div></div>
+      <div class="panel__foot"><span>{C.selfCheck}</span><a class="btn btn--ink" id="scoreCta" href={WA}>{C.talk}</a></div>
+    </form>
+  </div>
+</section>
+
+<!-- 8 · PRINCIPLES -->
+<section class="sc-section prin" data-sc-act="flow" data-sc-drift="#f5f4f0">
+  <div class="prin__marks" aria-hidden="true">
+    <svg class="m1" viewBox="0 0 487 172" data-sc-parallax="-0.5"><g fill="currentColor"><path d="M64 0h31l62 168h-35L79 46 36 168H0Z"/><path d="M234 0h35v168h-35Z"/><path d="M358 0h35v116c0 19 8 28 29 28s30-10 30-28V0h35v118c0 35-24 53-64 54-40 0-65-21-65-54Z"/></g></svg>
+  </div>
+  <div class="wrap prin__in">
+    <div class="prin__head" data-sc-in>
+      <h2 class="d-lg">{C.prinH}</h2>
+      <p>{C.prinP}</p>
+    </div>
+    <div class="prin__list" data-sc-in data-sc-stagger="60">
+      {principles.map((p) => <div><span class="mono">{p.n}</span><div><h3>{p.t[lang]}</h3><p>{p.d[lang]}</p></div></div>)}
+    </div>
+  </div>
+</section>
+
+<!-- 9 · TEAM -->
+<section id="team" class="sc-section" data-sc-act="flow" data-sc-drift="#f4f3ef" style="padding-top:clamp(2rem,4vw,4rem)">
+  <div class="wrap">
+    <div class="head2" data-sc-in><h2 class="d-lg" style="max-width:50rem">{C.teamH}</h2><p><a class="btn btn--ghost" href={r('about', lang)}>{C.teamMore}</a></p></div>
+    <div class="team__grid" data-sc-in data-sc-stagger="60">
+      {team.map((m) => <div class="person"><div class="person__tile" style={`--pc:${m.color}`} aria-hidden="true">{m.i}</div><h3>{m.name}</h3><p>{m.role[lang]}</p></div>)}
+    </div>
+  </div>
+</section>
+
+<!-- 9b · FAQ -->
+<section id="faq" class="sc-section faqs" data-sc-act="flow" data-sc-drift="#f4f3ef">
+  <div class="wrap faqs__in">
+    <div class="faqs__head" data-sc-in>
+      <h2 class="d-lg">{C.faqH}</h2>
+      <p>{C.faqP}</p>
+      <p><a class="btn btn--ghost" href={r('services', lang)}>{C.faqMore}</a></p>
+    </div>
+    <div class="faq" data-sc-in>{faqs.map((f) => <details><summary>{f[0]}</summary><p>{f[1]}</p></details>)}</div>
+  </div>
+</section>
+
+<!-- 10 · CLOSE: pin + magnet, footer inside the stage -->
+<section id="start" data-sc-act="pin" data-sc-span="1.3" data-sc-drift="#f4f3ef">
+  <div data-sc-stage class="close__stage">
+    <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="close__in">
+      <div>
+        <h2 class="d-xl" data-sc-cue="0 1 0 0" data-sc-kinetic="lines">{C.closeH}</h2>
+        <p data-sc-cue="0 1 0 0">{C.closeP}</p>
+        <a class="btn btn--blue" data-sc-magnet="0.26" data-sc-cue="0 1 0 0" data-sc-rise="0" href={wa(u.ctaMsg)}>{u.cta}</a>
+      </div>
+      <nav class="reasons" aria-label={C.reasonsLabel} data-sc-cue="0 1 0 0">
+        <span class="mono">{C.reasonsLabel}</span>
+        {C.reasons.map((x) => <a class="reason" href={wa(C.reasonMsg + x.charAt(0).toLowerCase() + x.slice(1) + '.')}>{x} <span>→</span></a>)}
+      </nav>
+    </div>
+    <footer class="foot">
+      <span><Logo class="foot__logo" /> {u.footer.rights} · Jakarta, Indonesia</span>
+      <nav aria-label="Footer"><a href={r('services', lang)}>{u.nav.services}</a><a href={r('work', lang)}>{u.nav.work}</a><a href={r('blog', lang)}>{u.nav.blog}</a><a href={r('privacy', lang)}>{u.footer.privacy}</a><a href={WA}>WhatsApp {WA_DISPLAY}</a></nav>
+    </footer>
+  </div>
+</section>
+
+<script is:inline slot="scripts">
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hero = document.getElementById('hero'), svc = document.getElementById('services'), score = document.getElementById('score');
+  var tabs = [].slice.call(document.querySelectorAll('.tab')), panels = [].slice.call(document.querySelectorAll('.pillar'));
+  var panel = document.querySelector('.svc__panel'), SECOND = ['#e2a72e', '#2f56d9', '#d9533f', '#e2a72e'], active = 0;
+  function prog(el) { return parseFloat(el.style.getPropertyValue('--sc-p')) || 0; }
+  function ss(a, b, v) { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); }
+  function setPillar(i) {
+    if (i === active) return; active = i;
+    tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
+    panels.forEach(function (p, k) { p.classList.toggle('is-on', k === i); if (k === i) p.removeAttribute('aria-hidden'); else p.setAttribute('aria-hidden', 'true'); });
+    panel.style.setProperty('--pc2', SECOND[i]); svc.setAttribute('data-light', i);
+  }
+  tabs.forEach(function (t, k) {
+    t.addEventListener('click', function () {
+      var travel = svc.offsetHeight - innerHeight;
+      scrollTo({ top: svc.getBoundingClientRect().top + scrollY + travel * (k + 0.5) / 4, behavior: reduce ? 'auto' : 'smooth' });
+      setPillar(k);
+    });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return; e.preventDefault(); var n = (k + d + 4) % 4; tabs[n].focus(); tabs[n].click();
+    });
+  });
+  [].forEach.call(document.querySelectorAll('.step'), function (b) {
+    b.addEventListener('click', function () { b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); });
+  });
+  // AI opportunity score
+  var form = document.getElementById('scoreForm'), D = JSON.parse(form.getAttribute('data-score'));
+  var inputs = [0, 1, 2, 3, 4, 5].map(function (i) { return document.getElementById('f' + i); });
+  var REC = [3, 3, 3, 1, 0, 0], RGB = ['47 86 217', '46 138 87', '226 167 46', '217 83 63'];
+  function rate() {
+    var v = inputs.map(function (i) { return +i.value; });
+    v.forEach(function (n, i) { form.querySelector('output[for="f' + i + '"]').textContent = n + ' / 5'; });
+    var s = Math.round((v.reduce(function (a, b) { return a + b; }, 0) - 6) / 24 * 100), low = 0;
+    v.forEach(function (n, i) { if (n < v[low]) low = i; });
+    var p = s >= 75 ? 1 : REC[low], txt = s >= 75 ? D.strong : D.recs[low];
+    document.getElementById('scoreN').textContent = s;
+    document.getElementById('scoreBand').textContent = s >= 75 ? D.bands[0] : s >= 50 ? D.bands[1] : D.bands[2];
+    document.getElementById('scoreMeter').style.width = s + '%';
+    document.getElementById('recP').textContent = D.startAt + ' · ' + D.names[p];
+    document.getElementById('recT').textContent = txt;
+    form.querySelector('.rec').style.setProperty('--rc', RGB[p]);
+    document.getElementById('scoreCta').href = D.wa + '?text=' + encodeURIComponent(D.msg.replace('{s}', s));
+    score.setAttribute('data-light', p);
+  }
+  inputs.forEach(function (i) { i.addEventListener('input', rate); }); rate();
+  function frame() {
+    var hp = prog(hero);
+    hero.style.setProperty('--push', ss(0.12, 0.62, hp).toFixed(4));
+    hero.style.setProperty('--beat', ss(0.56, 0.8, hp).toFixed(4));
+    var sr = svc.getBoundingClientRect();
+    if (sr.top <= 1 && sr.bottom >= innerHeight - 1) setPillar(Math.min(3, Math.floor(prog(svc) * 4)));
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</Base>

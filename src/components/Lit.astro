@@ -1,0 +1,12 @@
+---
+// A marble figure lit by the spectrum light (the site's signature move).
+import { statues } from '../data/site';
+import type { Lang } from '../i18n/ui';
+const { name, lang, class: cls = '', style = '', eager = false } = Astro.props as { name: keyof typeof statues; lang: Lang; class?: string; style?: string; eager?: boolean };
+const s = statues[name];
+---
+<div class={`lit ${cls}`} style={`--src: url('${s.src}');${style}`}>
+  <img src={s.src} width={s.w} height={s.h} alt={s.alt[lang]} loading={eager ? 'eager' : 'lazy'} decoding="async">
+  <div class="sheen sheen--c" aria-hidden="true"></div>
+  <div class="sheen sheen--h" aria-hidden="true"></div>
+</div>
