@@ -164,3 +164,21 @@ export const principles = [
 ];
 
 export const clients = ['Top Coach Indonesia', 'Kayella', 'Dokter Mobil', 'Divine Oracular', 'Buteyko Indonesia', 'One Vision', 'Kluk', 'TRE Indonesia', 'CryptoGen'];
+
+/* FAQ shared by Services and the homepage (answers to be reviewed by AIU) */
+export const faqCore: Record<'en' | 'id', [string, string][]> = {
+  en: [
+      ['Do we need technical staff to work with you?', 'No. We work with the people who own the workflow. For systems that connect to your software, we coordinate with your IT team or vendor where needed.'],
+      ['Can training be done in Bahasa Indonesia?', 'Yes. Every program is delivered in Bahasa Indonesia, English, or both, with examples from your own documents and tools.'],
+      ['Which AI tools do you use?', 'We choose tools to fit your workflow, data and budget, not the other way round. That often includes Claude, ChatGPT and Gemini, plus automation and integration platforms.'],
+      ['What happens to our data?', 'We define what data a system may use before building, keep human review where decisions matter, and follow your internal policies. See our privacy policy for how we handle personal data.'],
+      ['How do engagements start?', 'With a free 20-minute call. We discuss one workflow, then propose a scoped first step: usually a one-day training, a mapping session, or a single automated workflow.'],
+  ],
+  id: [
+      ['Apakah kami perlu staf teknis untuk bekerja sama?', 'Tidak. Kami bekerja dengan pemilik alur kerjanya. Untuk sistem yang terhubung ke perangkat lunak Anda, kami berkoordinasi dengan tim IT atau vendor Anda bila diperlukan.'],
+      ['Apakah pelatihan bisa dalam Bahasa Indonesia?', 'Bisa. Setiap program dapat disampaikan dalam Bahasa Indonesia, Inggris, atau keduanya, dengan contoh dari dokumen dan alat Anda sendiri.'],
+      ['Alat AI apa yang Anda gunakan?', 'Kami memilih alat yang sesuai dengan alur kerja, data, dan anggaran Anda, bukan sebaliknya. Biasanya termasuk Claude, ChatGPT, dan Gemini, ditambah platform otomasi dan integrasi.'],
+      ['Bagaimana dengan data kami?', 'Kami menentukan data apa yang boleh digunakan sistem sebelum membangun, mempertahankan tinjauan manusia untuk keputusan penting, dan mengikuti kebijakan internal Anda. Lihat kebijakan privasi kami untuk cara kami menangani data pribadi.'],
+      ['Bagaimana kerja sama dimulai?', 'Dengan panggilan gratis 20 menit. Kami membahas satu alur kerja, lalu mengusulkan langkah pertama yang terukur: biasanya pelatihan satu hari, sesi pemetaan, atau satu alur kerja yang diotomasi.'],
+  ],
+};

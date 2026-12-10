@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Lit from '../components/Lit.astro';
 import Logo from '../components/Logo.astro';
 import { t, r, wa, WA, WA_DISPLAY, type Lang } from '../i18n/ui';
-import { pillars, steps, levels, industries, principles, team, clients } from '../data/site';
+import { pillars, steps, levels, industries, principles, team, clients, faqCore } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -38,6 +38,12 @@ const C = {
     selfCheck: 'A quick self-check, not a formal assessment.', talk: 'Talk through your score',
     scoreMsg: 'Hi AIU, I scored {s}/100 on your AI opportunity score. Can we talk it through?',
     prinH: 'Six principles behind every engagement.', prinP: 'We do not engineer AI around the tool. We engineer it around how your business actually operates.',
+    faqH: 'Questions we get asked', faqP: 'Still unsure? Ask us directly on the free 20-minute call.', faqMore: 'All services',
+    faqExtra: [
+      ['How much does it cost?', 'It depends on the scope: how many people take part, which workflows are involved and which systems need to connect. After the free 20-minute call we send a written proposal for the first step, with its price, before any work starts.'],
+      ['How long does it take?', 'Training programs run as 1 to 2 day intensives. For automation and internal systems, the timeline depends on the workflow and the systems involved, and we agree it in the proposal before we build.'],
+      ['Which industries do you work with?', 'Mainly manufacturing, trading and distribution, and healthcare. We have also worked with consumer and retail brands, professional services, logistics, automotive, insurance and family businesses, among others.'],
+    ],
     teamH: 'Strategy, engineering, automation and content. One team.', teamMore: 'About AIU',
     closeH: "Let's build AI that actually works.", closeP: 'From business requirement to a system your team runs every day. Twenty minutes, free, in Bahasa Indonesia or English.',
     reasonsLabel: 'Or start with what is pushing you',
@@ -74,6 +80,12 @@ const C = {
     selfCheck: 'Penilaian mandiri singkat, bukan asesmen formal.', talk: 'Diskusikan skor Anda',
     scoreMsg: 'Halo AIU, skor peluang AI saya {s}/100. Bisa kita diskusikan?',
     prinH: 'Enam prinsip di balik setiap kerja sama.', prinP: 'Kami tidak merancang AI di sekitar alatnya. Kami merancangnya di sekitar cara bisnis Anda benar-benar berjalan.',
+    faqH: 'Pertanyaan yang sering diajukan', faqP: 'Masih ragu? Tanyakan langsung di panggilan gratis 20 menit.', faqMore: 'Semua layanan',
+    faqExtra: [
+      ['Berapa biayanya?', 'Tergantung cakupannya: berapa banyak peserta, alur kerja mana yang dilibatkan, dan sistem apa yang perlu dihubungkan. Setelah panggilan gratis 20 menit, kami mengirim proposal tertulis untuk langkah pertama, lengkap dengan harganya, sebelum pekerjaan dimulai.'],
+      ['Berapa lama prosesnya?', 'Program pelatihan berjalan sebagai intensif 1 sampai 2 hari. Untuk otomasi dan sistem internal, durasinya tergantung pada alur kerja dan sistem yang terlibat, dan kami sepakati dalam proposal sebelum mulai membangun.'],
+      ['Industri apa saja yang Anda tangani?', 'Terutama manufaktur, perdagangan dan distribusi, serta kesehatan. Kami juga pernah bekerja dengan brand konsumen dan ritel, jasa profesional, logistik, otomotif, asuransi, dan bisnis keluarga, di antaranya.'],
+    ],
     teamH: 'Strategi, engineering, otomasi, dan konten. Satu tim.', teamMore: 'Tentang AIU',
     closeH: 'Mari bangun AI yang benar-benar berjalan.', closeP: 'Dari kebutuhan bisnis menjadi sistem yang dipakai tim Anda setiap hari. Dua puluh menit, gratis, dalam Bahasa Indonesia atau Inggris.',
     reasonsLabel: 'Atau mulai dari yang paling mendesak',
@@ -82,13 +94,17 @@ const C = {
   },
 }[lang];
 const nameNames = pillars.map((p) => p.name[lang]);
+const fc = faqCore[lang], fx = C.faqExtra as [string, string][];
+const faqs: [string, string][] = [fc[4], fx[0], fx[1], fc[0], fc[1], fx[2], fc[2], fc[3]];
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) };
 const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.startAt, names: nameNames, msg: C.scoreMsg, wa: WA };
 ---
-<Base lang={lang} title={C.title} description={C.desc} route="home" solidNav={false} footer={false}>
+<Base lang={lang} title={C.title} description={C.desc} route="home" solidNav={false} footer={false} jsonld={[faqLd]}>
 <!-- 1 · HERO: pin + five planes. The peak. -->
-<section id="hero" data-sc-act="pin" data-sc-span="3.2" data-sc-drift="#f4f3ef" data-light="0">
+<section id="hero" data-sc-act="pin" data-sc-span="3.2" data-sc-drift="#f4f3ef" data-light="0" data-bgfx-heal>
   <div data-sc-stage class="hero__stage">
     <div class="h-aura aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <canvas class="h-aura bgfx" data-bgfx="smear" data-bg="#f1f0ec" aria-hidden="true"></canvas>
     <div class="h-grain grain" aria-hidden="true"></div>
     <div class="h-frame" aria-hidden="true">
       <div class="glass"></div>
@@ -171,8 +187,8 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
         <h2 class="d-lg">{C.methodH}</h2>
         <p>{C.methodP}</p>
       </div>
-      {steps.map((s) => (
-        <button class="step" aria-expanded="false"><span class="step__n">{s.n}</span><span class="step__t">{s.t[lang]}</span><p class="step__d">{s.d[lang]}</p><span class="step__out"><span class="mono">{C.leaveWith}</span><span>{s.out[lang]}</span></span><span class="step__hint">{C.tap}</span></button>
+      {steps.map((s, i) => (
+        <button class="step step--fx" aria-expanded="false"><canvas class="bgfx" data-bgfx="stipple" data-bg="#fcfcfa" data-seed={i} aria-hidden="true"></canvas><span class="step__n">{s.n}</span><span class="step__t">{s.t[lang]}</span><p class="step__d">{s.d[lang]}</p><span class="step__out"><span class="mono">{C.leaveWith}</span><span>{s.out[lang]}</span></span><span class="step__hint">{C.tap}</span></button>
       ))}
       <div class="rail__note">
         <p>{C.again}</p>
@@ -184,7 +200,8 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
 
 <!-- 5 · CAPABILITY: iris into night -->
 <section class="cap" data-sc-act="flow" data-sc-drift="#f4f3ef">
-  <div class="night" data-sc-reveal="iris" data-sc-reveal-at="0.04 0.36">
+  <div class="night night--light" data-sc-reveal="iris" data-sc-reveal-at="0.04 0.36">
+    <canvas class="bgfx" data-bgfx="prism" data-bg="#f7f6f2" aria-hidden="true"></canvas>
     <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="grain grain--night" aria-hidden="true"></div>
     <div class="night__in wrap">
@@ -215,6 +232,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
 <!-- 7 · AI SCORE -->
 <section id="score" class="score" data-sc-act="flow" data-sc-drift="#f4f3ef" data-light="3">
   <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas class="bgfx" data-bgfx="smear" data-bg="#f4f3ef" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
   <div class="wrap score__in">
     <div class="score__left">
@@ -242,8 +260,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
 <!-- 8 · PRINCIPLES -->
 <section class="sc-section prin" data-sc-act="flow" data-sc-drift="#f5f4f0">
   <div class="prin__marks" aria-hidden="true">
-    <svg class="m1" viewBox="0 0 157 168" data-sc-parallax="-1.4"><path fill="currentColor" d="M64 0h31l62 168h-35L79 46 36 168H0Z"/></svg>
-    <svg class="m2" viewBox="0 0 157 168" data-sc-parallax="1.1"><path fill="currentColor" d="M64 0h31l62 168h-35L79 46 36 168H0Z"/></svg>
+    <svg class="m1" viewBox="0 0 487 172" data-sc-parallax="-0.5"><g fill="currentColor"><path d="M64 0h31l62 168h-35L79 46 36 168H0Z"/><path d="M234 0h35v168h-35Z"/><path d="M358 0h35v116c0 19 8 28 29 28s30-10 30-28V0h35v118c0 35-24 53-64 54-40 0-65-21-65-54Z"/></g></svg>
   </div>
   <div class="wrap prin__in">
     <div class="prin__head" data-sc-in>
@@ -263,6 +280,18 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
     <div class="team__grid" data-sc-in data-sc-stagger="60">
       {team.map((m) => <div class="person"><div class="person__tile" style={`--pc:${m.color}`} aria-hidden="true">{m.i}</div><h3>{m.name}</h3><p>{m.role[lang]}</p></div>)}
     </div>
+  </div>
+</section>
+
+<!-- 9b · FAQ -->
+<section id="faq" class="sc-section faqs" data-sc-act="flow" data-sc-drift="#f4f3ef">
+  <div class="wrap faqs__in">
+    <div class="faqs__head" data-sc-in>
+      <h2 class="d-lg">{C.faqH}</h2>
+      <p>{C.faqP}</p>
+      <p><a class="btn btn--ghost" href={r('services', lang)}>{C.faqMore}</a></p>
+    </div>
+    <div class="faq" data-sc-in>{faqs.map((f) => <details><summary>{f[0]}</summary><p>{f[1]}</p></details>)}</div>
   </div>
 </section>
 
