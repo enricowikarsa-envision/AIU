@@ -1,0 +1,82 @@
+# CLAUDE.md: AIU website
+
+Context for Claude Code sessions on this repo. The site was designed and built in a claude.ai chat (December 2026) and handed over here. Read this first, then README.md and WRITING.md.
+
+## What this is
+
+The public website of AI University & Agency (AIU), Jakarta: AI training, automation and systems, content and digital IP, and AI advisory for Indonesian companies. Owner: Enrico Wikarsa (co-founder). Live at https://aiuna.vercel.app (no custom domain yet).
+
+- Astro 7 static site, `build.format: 'file'`, Vercel with `cleanUrls` (`vercel.json`).
+- English at `/`, Indonesian at `/id` (formal "Anda"). Route map in `src/i18n/ui.ts` (`/services` = `/id/layanan`, `/industries` = `/id/industri`, `/work` = `/id/studi-kasus`, `/about` = `/id/tentang`, `/privacy` = `/id/privasi`, `/terms` = `/id/ketentuan`, `/blog` = `/id/blog`).
+- Blog: markdown in `src/content/blog/en` and `src/content/blog/id`, schema in `src/content.config.ts`, guide in WRITING.md. RSS at `/rss.xml` and `/id/rss.xml`.
+- SEO: canonical, hreflang, OG and JSON-LD (ProfessionalService, WebSite, Service, FAQPage) in `src/layouts/Base.astro`; `public/robots.txt`, `public/llms.txt`, sitemap via `@astrojs/sitemap`.
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # must finish with no errors before any push
+```
+
+## Git and deploy rules
+
+- `main` is production: every push to `main` deploys aiuna.vercel.app. Never push or merge to `main` without Enrico's explicit approval in the session.
+- Work on a branch (e.g. `astro-site` or a feature branch). Branch pushes get Vercel preview URLs, which are protected by Vercel SSO.
+- The previous production deployment stays available in Vercel for a one-click rollback.
+- The GitHub repo was renamed to `enricowikarsa-envision/AIU` (capitals); the old lowercase URL redirects.
+
+## Where things live
+
+- `src/data/site.ts`: shared bilingual content (pillars, method steps, capability levels, industries, case studies, team, principles, clients, statues, `faqCore`).
+- `src/views/*.astro`: one view per page, page copy in an `{ en, id }` object at the top; `src/pages` and `src/pages/id` just render a view with `lang`.
+- `src/styles/global.css`: homepage (scroll-craft) styles and the live texture rules; `site.css`: inner pages (nav, drawer, footer, page hero, FAQ accordion, blog, legal); `fonts.css`: self-hosted Geist (OFL, `public/fonts`).
+- `public/sc/scrollcraft.js|css`: scroll engine. Do not edit; drive it with data attributes (`data-sc-act="pin|pan|flow"`, `data-sc-span`, `data-sc-cue`, `data-sc-kinetic`, `data-sc-pan`, `data-sc-reveal`, `data-sc-parallax`, `data-sc-count`, `data-sc-in`, `data-sc-stagger`, `data-sc-magnet`, `data-sc-drift`). It publishes `--sc-p` (0 to 1) per act.
+- `public/sc/bgfx.js`: live WebGL background textures (see below).
+- `public/assets`: transparent marble statue WebPs (hero, training, automation, content, advisory) and the logo SVG.
+
+## Design rules (AIU Design System)
+
+The design system is a claude.ai artifact; these are the parts that matter here.
+
+- Tokens: surface `#fcfcfa`, canvas `#f4f3ef`, ink `#171716`, accent `#2f56d9`, night `#0a0c10`. Pillar colours: Training blue `#2f56d9`, Automation green `#2e8a57`, Content amber `#e2a72e`, Advisory coral `#d9533f`.
+- Type: Geist Light for display, Geist Mono for small uppercase labels.
+- No emoji. No em dashes in site copy. Real numbers only: never invent metrics, timelines, prices, client names or claims.
+- Website exception, the aura: blurred pillar-colour fields and grain are allowed on the website only.
+- Website exception, eyebrows: a mono label on at most 1 in 3 sections, no numbering, no em dash.
+- Logo: use the official paths (`src/components/Logo.astro`), black or white only.
+- Signature move "spectrum light" (inline script in Base.astro): the pointer (or scroll on touch) is a light in the colour of the `[data-light]` zone at viewport centre (0 blue, 1 green, 2 amber, 3 coral); it tints the statues (`.lit`) and moves the aura.
+
+## Live textures (`public/sc/bgfx.js`)
+
+`<canvas class="bgfx" data-bgfx="KIND">` inside a positioned parent. Draws only while on screen, a still frame under reduced motion; if WebGL fails the CSS aura stays. When live, the parent gets `.has-bgfx`, which hides its CSS `.aura` and `.grain` (except the hero grain).
+
+Attributes: `data-bg="#hex"` base colour, `data-night` dark mode, `data-seed="n"` animation offset, and `data-bgfx-heal` on an ancestor makes `smear` heal (clean) over the first ~35% of that section's scroll. Blob placement per kind is in `LAYOUT`.
+
+| Kind | Look | Used on the homepage |
+|---|---|---|
+| `smear` | soft corrupted gradient (torn horizontal bands, faint scanlines) | Hero (heals on scroll), AI opportunity score (stays softly corrupted) |
+| `stipple` | stippled gradient, light | Method cards 01 to 06 (frosted panel behind "You leave with") |
+| `prism` | prism light, light version | Capability block (`.night.night--light`) |
+| `fluteprism` | fluted glass with prism edges | not used now (tried on The gap and the method cards, reverted) |
+
+The Gap section has no texture by request. The principles section has a soft AIU wordmark silhouette (`.prin__marks .m1`): two thirds of the section height, anchored bottom right, about 6.5% opacity.
+
+## Content status (needs Enrico's review)
+
+Claude wrote these; treat them as drafts and do not present them as confirmed facts:
+- About page story, service "typical start" lines, case study challenge/built text.
+- FAQ answers (`faqCore` in site.ts, shared by Services and the homepage) and the three homepage-only ones (cost, timeline, industries).
+- Privacy policy and terms are templates (they cite UU No. 27 Tahun 2022), not legal advice; the entity name should change once the PT is incorporated (January 2027).
+
+Placeholders still to replace: team initials instead of photos, client names as text instead of logos.
+
+## Open items
+
+- Custom domain: then update `site` in `astro.config.mjs`, `public/robots.txt` and `public/llms.txt`.
+- Real team photos and client logos.
+- Optional: Vercel Analytics.
+
+## Working with Enrico
+
+- Ask clarifying questions before larger changes.
+- He writes in English or Indonesian; for Indonesian-market topics reply in casual Jakarta-style Indonesian-English, keep site copy in formal Indonesian ("Anda").
+- Show a preview (branch deploy or screenshots) before anything goes to `main`.
