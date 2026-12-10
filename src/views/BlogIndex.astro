@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { t, type Lang } from '../i18n/ui';
+import { posts, postUrl, readMinutes, fmtDate } from '../lib';
+
+const { lang } = Astro.props as { lang: Lang };
+const u = t(lang);
+const list = await posts(lang);
+const C = {
+  en: { title: 'Blog · Notes on making AI work inside companies | AIU', desc: 'Practical writing from AIU on AI adoption, automation, content and AI search for Indonesian companies.', label: 'Blog', h1: 'Notes from inside the work.', lede: 'Practical writing on AI adoption, automation, content and AI search, from the people who build it.', empty: 'The first articles are on their way.' },
+  id: { title: 'Blog · Catatan tentang menjalankan AI di perusahaan | AIU', desc: 'Tulisan praktis dari AIU tentang adopsi AI, otomasi, konten, dan pencarian berbasis AI untuk perusahaan Indonesia.', label: 'Blog', h1: 'Catatan dari dalam pekerjaan.', lede: 'Tulisan praktis tentang adopsi AI, otomasi, konten, dan pencarian berbasis AI, dari orang-orang yang membangunnya.', empty: 'Artikel pertama sedang disiapkan.' },
+}[lang];
+---
+<Base lang={lang} title={C.title} description={C.desc} route="blog">
+  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} light={2} ph2="#2f56d9" />
+  <section class="sec">
+    <div class="wrap">
+      {list.length === 0 ? <p class="empty">{C.empty}</p> : (
+        <div class="posts">
+          {list.map((p, i) => (
+            <a class:list={['post-card', { 'post-card--lead': i === 0 }]} href={postUrl(p)} data-sc-in>
+              <span class="meta"><span>{fmtDate(p.data.date, lang)}</span><span>{readMinutes(p)} {u.minRead}</span>{p.data.tags.slice(0, 2).map((tg) => <span>{tg}</span>)}</span>
+              <h2>{p.data.title}</h2>
+              <p>{p.data.description}</p>
+              <span class="meta" style="color:var(--blue)">{u.readMore} →</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+  <CtaBand lang={lang} />
+</Base>

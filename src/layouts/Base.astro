@@ -1,0 +1,134 @@
+---
+import '../styles/fonts.css';
+import '../styles/global.css';
+import '../styles/site.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { type Lang, type RouteKey, routes, WA } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  route?: RouteKey;          // for hreflang pairing and nav state
+  altPath?: string;          // explicit alternate-language path (blog posts)
+  enPath?: string; idPath?: string;
+  jsonld?: object[];
+  solidNav?: boolean;
+  footer?: boolean;
+  ogType?: string;
+  noindex?: boolean;
+}
+const { lang, title, description, route, jsonld = [], solidNav = true, footer = true, ogType = 'website', noindex = false } = Astro.props;
+const site = Astro.site!.origin;
+const enPath = Astro.props.enPath ?? (route ? routes[route].en : '/');
+const idPath = Astro.props.idPath ?? (route ? routes[route].id : '/id');
+const selfPath = lang === 'en' ? enPath : idPath;
+const altPath = Astro.props.altPath ?? (lang === 'en' ? idPath : enPath);
+const canonical = new URL(selfPath, site).href;
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site}/#org`,
+  name: 'AI University & Agency',
+  alternateName: 'AIU',
+  url: site,
+  logo: `${site}/assets/aiu-logo.svg`,
+  image: `${site}/og.png`,
+  description: 'AI training, automation and systems, content and digital IP, and AI advisory for Indonesian companies.',
+  areaServed: { '@type': 'Country', name: 'Indonesia' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Jakarta', addressCountry: 'ID' },
+  contactPoint: { '@type': 'ContactPoint', telephone: '+62-851-4728-0296', contactType: 'sales', availableLanguage: ['Indonesian', 'English'], url: WA },
+  knowsLanguage: ['id', 'en'],
+};
+const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site}/#website`, url: site, name: 'AIU', inLanguage: lang === 'en' ? 'en' : 'id-ID', publisher: { '@id': `${site}/#org` } };
+---
+<!doctype html>
+<html lang={lang === 'en' ? 'en' : 'id'}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+{noindex && <meta name="robots" content="noindex">}
+<link rel="canonical" href={canonical}>
+<link rel="alternate" hreflang="en" href={new URL(enPath, site).href}>
+<link rel="alternate" hreflang="id" href={new URL(idPath, site).href}>
+<link rel="alternate" hreflang="x-default" href={new URL(enPath, site).href}>
+<link rel="alternate" type="application/rss+xml" title="AIU" href={lang === 'en' ? '/rss.xml' : '/id/rss.xml'}>
+<meta name="theme-color" content="#f4f3ef">
+<meta property="og:type" content={ogType}>
+<meta property="og:site_name" content="AIU · AI University & Agency">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={`${site}/og.png`}>
+<meta property="og:locale" content={lang === 'en' ? 'en_US' : 'id_ID'}>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Geist-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/sc/scrollcraft.css">
+<slot name="head" />
+<script type="application/ld+json" set:html={JSON.stringify([org, webSite, ...jsonld])}></script>
+</head>
+<body>
+<Nav lang={lang} current={route} alt={altPath} solid={solidNav} />
+<main id="main">
+  <slot />
+</main>
+{footer && <Footer lang={lang} />}
+<script is:inline src="/sc/scrollcraft.js"></script>
+<script is:inline>
+ScrollCraft.mount(document.body);
+/* Nav: drawer and scrolled state */
+(function () {
+  var bar = document.querySelector('.bar'), drawer = document.getElementById('drawer');
+  var open = bar.querySelector('.menu-btn'), close = drawer.querySelector('[data-close]');
+  function set(on) { drawer.classList.toggle('is-open', on); open.setAttribute('aria-expanded', on ? 'true' : 'false'); document.body.style.overflow = on ? 'hidden' : ''; (on ? close : open).focus(); }
+  open.addEventListener('click', function () { set(true); });
+  close.addEventListener('click', function () { set(false); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('is-open')) set(false); });
+  if (bar.dataset.solid === '0') {
+    var hero = document.getElementById('hero');
+    var on = function () { bar.classList.toggle('is-scrolled', scrollY > (hero ? hero.offsetHeight - innerHeight * 0.6 : 40)); };
+    addEventListener('scroll', on, { passive: true }); on();
+  }
+})();
+/* Signature move: spectrum light. The pointer is a light in the colour of the
+   section on screen ([data-light] = 0 blue, 1 green, 2 amber, 3 coral). It tints and
+   highlights each marble figure (masked to its silhouette), swings its shadow and pulls
+   the aura toward it. On touch screens, scroll position steers the light. */
+(function () {
+  var root = document.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var P = [[47, 86, 217], [46, 138, 87], [226, 167, 46], [217, 83, 63]];
+  var tx = 0.32, ty = 0.3, x = tx, y = ty, col = P[0].slice();
+  var lits = [].slice.call(document.querySelectorAll('.lit'));
+  var zones = [].slice.call(document.querySelectorAll('[data-light]'));
+  var vw = innerWidth, vh = innerHeight;
+  addEventListener('resize', function () { vw = innerWidth; vh = innerHeight; });
+  if (fine && !reduce) addEventListener('pointermove', function (e) { tx = e.clientX / vw; ty = e.clientY / vh; }, { passive: true });
+  function frame() {
+    var tc = P[0];
+    for (var z = 0; z < zones.length; z++) { var b = zones[z].getBoundingClientRect(); if (b.top < vh * 0.5 && b.bottom > vh * 0.5) { tc = P[+zones[z].getAttribute('data-light') || 0]; break; } }
+    if (!fine || reduce) { var s = scrollY / vh; tx = reduce ? 0.3 : 0.5 + 0.32 * Math.sin(s * 1.1); ty = reduce ? 0.28 : 0.32 + 0.12 * Math.cos(s * 0.8); }
+    var k = reduce ? 1 : 0.08; x += (tx - x) * k; y += (ty - y) * k;
+    for (var c = 0; c < 3; c++) col[c] += (tc[c] - col[c]) * (reduce ? 1 : 0.12);
+    root.style.setProperty('--lx', x.toFixed(4)); root.style.setProperty('--ly', y.toFixed(4));
+    root.style.setProperty('--lc', Math.round(col[0]) + ' ' + Math.round(col[1]) + ' ' + Math.round(col[2]));
+    for (var i = 0; i < lits.length; i++) {
+      var r = lits[i].getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh || r.width === 0) continue;
+      lits[i].style.setProperty('--llx', ((x * vw - r.left) / r.width).toFixed(3));
+      lits[i].style.setProperty('--lly', ((y * vh - r.top) / r.height).toFixed(3));
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<slot name="scripts" />
+</body>
+</html>

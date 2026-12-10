@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Aura from '../components/Aura.astro';
+import Lit from '../components/Lit.astro';
+---
+<Base lang="en" title="Page not found | AIU" description="This page does not exist." noindex>
+  <section class="ph" data-light="2">
+    <Aura n={3} />
+    <div class="ph__in">
+      <div>
+        <span class="mono" style="color:#3b3a35">404</span>
+        <h1 class="d-xl">This page wandered off.</h1>
+        <p class="ph__lede">Halaman ini tidak ditemukan. The link may be old, or the page has moved.</p>
+        <div class="ph__row"><a class="btn btn--blue" href="/">Back to home</a><a class="btn btn--ghost" href="/id" lang="id">Kembali ke beranda</a></div>
+      </div>
+      <div class="ph__fig"><Lit name="content" lang="en" eager /></div>
+    </div>
+  </section>
+</Base>

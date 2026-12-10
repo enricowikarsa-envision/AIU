@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Aura from '../components/Aura.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { render } from 'astro:content';
+import { t, r, type Lang } from '../i18n/ui';
+import { postUrl, readMinutes, fmtDate, translationOf, type Post } from '../lib';
+
+const { post } = Astro.props as { post: Post };
+const lang: Lang = post.id.startsWith('id/') ? 'id' : 'en';
+const u = t(lang);
+const { Content } = await render(post);
+const tr = await translationOf(post);
+const self = postUrl(post);
+const enPath = lang === 'en' ? self : tr ? postUrl(tr) : r('blog', 'en');
+const idPath = lang === 'id' ? self : tr ? postUrl(tr) : r('blog', 'id');
+const site = Astro.site!.origin;
+const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), dateModified: (post.data.updated ?? post.data.date).toISOString(), inLanguage: lang === 'en' ? 'en' : 'id-ID', author: { '@type': 'Organization', name: post.data.author === 'AIU' ? 'AI University & Agency' : post.data.author }, publisher: { '@id': `${site}/#org` }, mainEntityOfPage: new URL(self, site).href, image: `${site}/og.png`, keywords: post.data.tags.join(', ') };
+---
+<Base lang={lang} title={`${post.data.title} | AIU`} description={post.data.description} route="blog" enPath={enPath} idPath={idPath} jsonld={[ld]} ogType="article">
+  <section class="ph" data-light="0" style="min-height:0">
+    <Aura n={3} />
+    <div class="ph__in ph__in--text" style="padding-top:clamp(8rem,13vw,10rem)">
+      <div class="article-head">
+        <a class="mono" href={r('blog', lang)} style="color:#3b3a35">← {u.allPosts}</a>
+        <h1 class="d-lg">{post.data.title}</h1>
+        <p class="desc">{post.data.description}</p>
+        <p class="meta" style="margin-top:1.4rem"><span>{fmtDate(post.data.date, lang)}</span><span>{readMinutes(post)} {u.minRead}</span><span>{post.data.author}</span></p>
+        {tr && <p style="margin-top:1rem"><a class="btn btn--ghost" href={postUrl(tr)} lang={lang === 'en' ? 'id' : 'en'}>{u.otherLang}</a></p>}
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <article class="prose"><Content /></article>
+      {post.data.tags.length > 0 && <div class="tags">{post.data.tags.map((tg) => <span>{tg}</span>)}</div>}
+    </div>
+  </section>
+  <CtaBand lang={lang} />
+</Base>

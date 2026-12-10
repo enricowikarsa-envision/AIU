@@ -1,0 +1,16 @@
+---
+import Aura from './Aura.astro';
+import { t, wa, type Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const u = t(lang);
+---
+<section class="band" data-light="0">
+  <Aura n={3} />
+  <div class="band__in" data-sc-in>
+    <div>
+      <h2 class="d-lg">{u.band.title}</h2>
+      <p>{u.band.body}</p>
+    </div>
+    <a class="btn btn--blue" href={wa(u.ctaMsg)}>{u.cta}</a>
+  </div>
+</section>

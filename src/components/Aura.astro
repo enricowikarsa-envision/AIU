@@ -1,0 +1,5 @@
+---
+const { n = 3, night = false } = Astro.props;
+---
+<div class="aura" aria-hidden="true">{Array.from({ length: n }).map(() => <i></i>)}</div>
+<div class={night ? 'grain grain--night' : 'grain'} aria-hidden="true"></div>
