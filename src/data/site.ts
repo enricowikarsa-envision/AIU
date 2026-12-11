@@ -364,33 +364,36 @@ export const alsoWorking: LL = {
 
 export const clients = ['Pertamina International Shipping', 'MDS Retailing (Matahari)', 'Manulife', 'Allianz', 'Assegaf Hamzah & Partners', 'Sweef Capital', 'Dokter Mobil', 'Top Coach Indonesia', 'Buteyko Indonesia', 'One Vision', 'Indevco', 'Kayella Consumer Partners', 'PT Adimitra Prima Lestari', 'InsurAktif', 'CryptoGen', 'IT’s Buah'];
 
-/* Founding partners */
+/* Founding partners. social: personal Instagram and LinkedIn URLs; an empty string shows the icon without a link until the URL is filled in. */
 export const team = [
   { i: 'ES', photo: '/assets/team/edward-santoso.webp', name: 'Edward Santoso', color: COLORS.blue,
     role: { en: 'Founding Partner · Chief AI Officer', id: 'Founding Partner · Chief AI Officer' },
     short: { en: 'Founder of The Seven Percent (500K+ community) and host of the Game of Life podcast. Has trained and advised 300+ companies on bringing AI into their work.', id: 'Founder The Seven Percent (komunitas 500K+) dan host podcast Game of Life. Telah melatih dan mendampingi 300+ perusahaan dalam membawa AI ke pekerjaan sehari-hari.' },
     bio: { en: ['Founder of The Seven Percent (500K+ community) and host of the Game of Life podcast (586K+ YouTube views).', 'Edward has trained and advised 300+ companies on bringing AI into their work, and speaks at events such as Top Coach Indonesia and BrainBoost. He runs his own media business on a team of AI agents.'], id: ['Founder The Seven Percent (komunitas 500K+) dan host podcast Game of Life (586K+ views di YouTube).', 'Edward telah melatih dan mendampingi 300+ perusahaan dalam membawa AI ke pekerjaan sehari-hari, dan menjadi pembicara di berbagai acara seperti Top Coach Indonesia dan BrainBoost. Ia menjalankan bisnis medianya sendiri dengan tim AI agent.'] },
-    links: [['edvvardsantoso.com', 'https://edvvardsantoso.com'], ['@the7percent.co', 'https://www.instagram.com/the7percent.co/']] },
+    links: [['edvvardsantoso.com', 'https://edvvardsantoso.com'], ['@the7percent.co', 'https://www.instagram.com/the7percent.co/']],
+    social: { instagram: '', linkedin: '' } },
   { i: 'EW', photo: '/assets/team/enrico-wikarsa.webp', name: 'Enrico Wikarsa', color: COLORS.green,
     role: { en: 'Founding Partner · AI-Ready System Architect', id: 'Founding Partner · AI-Ready System Architect' },
     short: { en: 'Former tech investment banker ($115M+ in growth-stage deals). Builds AI systems, ERP integrations and SaaS for manufacturing, distribution and insurance. Holds Anthropic Academy certifications.', id: 'Mantan tech investment banker (transaksi growth-stage senilai $115M+). Membangun sistem AI, integrasi ERP, dan SaaS untuk manufaktur, distribusi, dan asuransi. Bersertifikasi Anthropic Academy.' },
     bio: { en: ['Former tech investment banker at Favour Capital ($115M+ in Series B and C transactions across Southeast Asia).', 'Enrico builds AI systems, ERP integrations and SaaS platforms for manufacturing, distribution and insurance, including InsurAktif. He holds Anthropic Academy certifications and studied Finance at The Chinese University of Hong Kong, Shenzhen.'], id: ['Mantan tech investment banker di Favour Capital (transaksi Series B dan C senilai $115M+ di Asia Tenggara).', 'Enrico membangun sistem AI, integrasi ERP, dan platform SaaS untuk manufaktur, distribusi, dan asuransi, termasuk InsurAktif. Bersertifikasi Anthropic Academy, lulusan Finance dari The Chinese University of Hong Kong, Shenzhen.'] },
-    links: [['enricowikarsa.web.id', 'https://enricowikarsa.web.id']] },
+    links: [['enricowikarsa.com', 'https://enricowikarsa.com']],
+    social: { instagram: '', linkedin: '' } },
   { i: 'KE', photo: '/assets/team/kristian-ekachandra.webp', name: 'Kristian Ekachandra', color: COLORS.amber,
     role: { en: 'Founding Partner · AI Automation & Agents', id: 'Founding Partner · AI Automation & Agents' },
     short: { en: 'AI solutions builder and creator of @aichandre (49K+ audience). Builds AI automations, WhatsApp chatbots and AI agents; founder of Sambungan.', id: 'AI solutions builder dan kreator @aichandre (audiens 49K+). Membangun otomasi AI, chatbot WhatsApp, dan AI agent; pendiri Sambungan.' },
     bio: { en: ['AI solutions builder, trainer and creator of @aichandre (49K+ audience across YouTube, Instagram and TikTok; 105+ tutorial videos).', 'Kristian builds AI automations, WhatsApp chatbots, document assistants and AI agents, and founded Sambungan, a WhatsApp Business API and Instagram DM platform. As a Bangkit Academy mentor, he guided 50+ students to a graduation rate above 90%.'], id: ['AI solutions builder, trainer, dan kreator @aichandre (audiens 49K+ di YouTube, Instagram, dan TikTok; 105+ video tutorial).', 'Kristian membangun otomasi AI, chatbot WhatsApp, asisten dokumen, dan AI agent, serta mendirikan Sambungan, platform WhatsApp Business API dan Instagram DM. Sebagai mentor Bangkit Academy, ia membimbing 50+ mahasiswa dengan tingkat kelulusan di atas 90%.'] },
-    links: [['aichandre.com', 'https://aichandre.com']] },
+    links: [['aichandre.com', 'https://aichandre.com']],
+    social: { instagram: '', linkedin: '' } },
   { i: 'RM', photo: '/assets/team/rizki-malik.webp', name: 'Rizki Malik', color: COLORS.coral,
     role: { en: 'Founding Partner · AI Creative & Marketing Specialist', id: 'Founding Partner · AI Creative & Marketing Specialist' },
     short: { en: 'AI trainer and creator known as Malikustik. Has produced AI content and product videos for 21 clients and brands, and builds AI agents for business teams.', id: 'AI trainer dan kreator yang dikenal sebagai Malikustik. Telah memproduksi konten dan video produk berbasis AI untuk 21 klien dan brand, serta membangun AI agent untuk tim bisnis.' },
     bio: { en: ['AI trainer, coach and content creator known as Malikustik (14K+ Instagram followers).', 'Rizki has produced AI content and product videos for 21 clients and brands, including Top Coach Indonesia and IT’s Buah, and built a five-agent AI virtual office for MOC Group. He created an AI content e-course on Kuncie and was part of the AIU team for the Claude for Legal Professionals workshop at Assegaf Hamzah & Partners.'], id: ['AI trainer, coach, dan kreator konten yang dikenal sebagai Malikustik (14K+ followers Instagram).', 'Rizki telah memproduksi konten dan video produk berbasis AI untuk 21 klien dan brand, termasuk Top Coach Indonesia dan IT’s Buah, serta membangun AI virtual office berisi lima AI agent untuk MOC Group. Ia membuat e-course konten AI di Kuncie dan menjadi bagian dari tim AIU untuk workshop Claude untuk Profesional Hukum di Assegaf Hamzah & Partners.'] },
-    links: [['malikustik.id', 'https://malikustik.id']] },
+    links: [['malikustik.id', 'https://malikustik.id']],
+    social: { instagram: '', linkedin: '' } },
 ];
 export const teamLine: L = { en: 'Four partners, one job: make AI matter to your business, and make sure it works.', id: 'Empat mitra, satu tugas: memastikan AI berdampak bagi bisnis Anda, dan benar-benar berjalan.' };
 
 export const story = [
-  { y: '2023', t: { en: 'Edward Santoso’s first "hire" at The Seven Percent was a $20 ChatGPT subscription. It saved him four hours a day.', id: '"Karyawan" pertama Edward Santoso di The Seven Percent adalah langganan ChatGPT seharga $20, yang menghemat empat jam kerjanya setiap hari.' } },
   { y: '2025', t: { en: 'Edward Santoso, Kristian Ekachandra, Enrico Wikarsa and Rizki Malik found AI University & Agency.', id: 'Edward Santoso, Kristian Ekachandra, Enrico Wikarsa, dan Rizki Malik mendirikan AI University & Agency.' } },
   { y: '2025 to 2026', t: { en: 'AIU builds custom AI and ERP systems for manufacturing, chemical, insurance and automotive businesses.', id: 'AIU membangun sistem AI dan ERP khusus untuk bisnis manufaktur, kimia, asuransi, dan otomotif.' } },
   { y: '2026', t: { en: 'AIU’s training scales to 300+ companies, including Pertamina International Shipping, MDS Retailing (Matahari), Manulife and Allianz agencies, and Assegaf Hamzah & Partners.', id: 'Pelatihan AIU menjangkau 300+ perusahaan, termasuk Pertamina International Shipping, MDS Retailing (Matahari), agensi Manulife dan Allianz, serta Assegaf Hamzah & Partners.' } },
