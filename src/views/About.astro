@@ -19,7 +19,6 @@ const C = {
     name: [['University:', 'we build your team’s capability.'], ['Agency:', 'we build and run the systems.']],
     storyH: 'Our story',
     teamH: 'Founding partners', teamP: 'Built by operators, not just presenters.',
-    photo: 'Photo coming soon',
     beliefH: 'What we believe',
     prinH: 'How we build', prinP: 'Six principles behind every engagement.',
     commitH: 'Our commitments', commitMore: 'Read more about data and trust',
@@ -36,7 +35,6 @@ const C = {
     name: [['University:', 'kami membangun kemampuan tim Anda.'], ['Agency:', 'kami membangun dan menjalankan sistemnya.']],
     storyH: 'Perjalanan kami',
     teamH: 'Mitra pendiri', teamP: 'Dibangun oleh praktisi, bukan sekadar pembicara.',
-    photo: 'Foto segera hadir',
     beliefH: 'Yang kami yakini',
     prinH: 'Cara kami membangun', prinP: 'Enam prinsip di balik setiap kerja sama.',
     commitH: 'Komitmen kami', commitMore: 'Selengkapnya tentang data dan kepercayaan',
@@ -80,7 +78,7 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
       <div class="bios">
         {team.map((m) => (
           <article class="bio" data-sc-in>
-            <div class="person__tile" style={`--pc:${m.color}`} role="img" aria-label={C.photo}>{m.i}</div>
+            <div class="person__tile person__tile--photo" style={`--pc:${m.color}`}><img src={m.photo} alt={m.name} width="720" height="960" loading="lazy" decoding="async" /></div>
             <div>
               <h3>{m.name}</h3>
               <p class="role">{m.role[lang]}</p>
