@@ -33,7 +33,7 @@ npm run build    # must finish with no errors before any push
 - `src/styles/global.css`: homepage (scroll-craft) styles and the live texture rules; `site.css`: inner pages (nav, drawer, footer, page hero, FAQ accordion, blog, legal); `fonts.css`: self-hosted Geist (OFL, `public/fonts`).
 - `public/sc/scrollcraft.js|css`: scroll engine. Do not edit; drive it with data attributes (`data-sc-act="pin|pan|flow"`, `data-sc-span`, `data-sc-cue`, `data-sc-kinetic`, `data-sc-pan`, `data-sc-reveal`, `data-sc-parallax`, `data-sc-count`, `data-sc-in`, `data-sc-stagger`, `data-sc-magnet`, `data-sc-drift`). It publishes `--sc-p` (0 to 1) per act.
 - `public/sc/bgfx.js`: live WebGL background textures (see below).
-- `public/assets`: transparent marble statue WebPs (hero, training, automation, content, advisory) and the logo SVG.
+- `public/assets`: transparent marble statue WebPs (hero, training, automation, content, advisory) and the logo SVG; `public/assets/team`: transparent founding partner cutouts (720x960 WebP), referenced by `photo` in `team`.
 
 ## Design rules (AIU Design System)
 
@@ -68,12 +68,12 @@ Confirmed by Enrico (December 2026): headline numbers (300+, 1,000+, 59+, 7 citi
 
 Still Claude-written drafts: service line "typical start", "who it is for" and "how it is delivered" lines, the combos, the homepage gap and symptom copy. Privacy policy and terms are templates (they cite UU No. 27 Tahun 2022), not legal advice; the entity name should change once the PT is incorporated (January 2027).
 
-Placeholders still to replace: team initials instead of photos, client names as text instead of logos (logo files exist in the old draft but were not available here).
+Placeholders still to replace: client names as text instead of logos (logo files exist in the old draft but were not available here).
 
 ## Open items
 
 - Custom domain: then update `site` in `astro.config.mjs`, `public/robots.txt` and `public/llms.txt`.
-- Real team photos and client logos.
+- Client logos.
 - Optional: Vercel Analytics.
 
 ## Working with Enrico

@@ -10,7 +10,7 @@ const u = t(lang);
 const C = {
   en: {
     title: 'About AIU · AI University & Agency, Jakarta',
-    desc: 'AI University & Agency (AIU) is an end-to-end AI implementation partner based in Jakarta, founded by Edward Santoso, Kristian Ekachandra, Enrico Wikarsa and Rizki Malik.',
+    desc: 'AI University & Agency (AIU) is an end-to-end AI implementation partner based in Jakarta, founded by Edward Santoso, Enrico Wikarsa, Kristian Ekachandra and Rizki Malik.',
     label: 'About', h1: 'Built by operators, for businesses that need AI to actually work.',
     lede: 'AI University & Agency (AIU) is an end-to-end AI implementation partner based in Jakarta. We help Indonesian companies go from AI curiosity to AI in daily operations.',
     whyH: 'Why we exist',
@@ -19,7 +19,6 @@ const C = {
     name: [['University:', 'we build your team’s capability.'], ['Agency:', 'we build and run the systems.']],
     storyH: 'Our story',
     teamH: 'Founding partners', teamP: 'Built by operators, not just presenters.',
-    photo: 'Photo coming soon',
     beliefH: 'What we believe',
     prinH: 'How we build', prinP: 'Six principles behind every engagement.',
     commitH: 'Our commitments', commitMore: 'Read more about data and trust',
@@ -27,7 +26,7 @@ const C = {
   },
   id: {
     title: 'Tentang AIU · AI University & Agency, Jakarta',
-    desc: 'AI University & Agency (AIU) adalah partner implementasi AI end-to-end yang berbasis di Jakarta, didirikan oleh Edward Santoso, Kristian Ekachandra, Enrico Wikarsa, dan Rizki Malik.',
+    desc: 'AI University & Agency (AIU) adalah partner implementasi AI end-to-end yang berbasis di Jakarta, didirikan oleh Edward Santoso, Enrico Wikarsa, Kristian Ekachandra, dan Rizki Malik.',
     label: 'Tentang', h1: 'Dibangun oleh praktisi, untuk bisnis yang butuh AI benar-benar berjalan.',
     lede: 'AI University & Agency (AIU) adalah partner implementasi AI end-to-end yang berbasis di Jakarta. Kami membantu perusahaan Indonesia bergerak dari sekadar penasaran soal AI menjadi memakai AI dalam operasional sehari-hari.',
     whyH: 'Kenapa kami ada',
@@ -36,7 +35,6 @@ const C = {
     name: [['University:', 'kami membangun kemampuan tim Anda.'], ['Agency:', 'kami membangun dan menjalankan sistemnya.']],
     storyH: 'Perjalanan kami',
     teamH: 'Mitra pendiri', teamP: 'Dibangun oleh praktisi, bukan sekadar pembicara.',
-    photo: 'Foto segera hadir',
     beliefH: 'Yang kami yakini',
     prinH: 'Cara kami membangun', prinP: 'Enam prinsip di balik setiap kerja sama.',
     commitH: 'Komitmen kami', commitMore: 'Selengkapnya tentang data dan kepercayaan',
@@ -80,7 +78,7 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
       <div class="bios">
         {team.map((m) => (
           <article class="bio" data-sc-in>
-            <div class="person__tile" style={`--pc:${m.color}`} role="img" aria-label={C.photo}>{m.i}</div>
+            <div class="person__tile person__tile--photo" style={`--pc:${m.color}`}><img src={m.photo} alt={m.name} width="720" height="960" loading="lazy" decoding="async" /></div>
             <div>
               <h3>{m.name}</h3>
               <p class="role">{m.role[lang]}</p>
