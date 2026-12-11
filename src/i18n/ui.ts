@@ -50,6 +50,9 @@ export const ui = {
     minRead: 'min read',
     allPosts: 'All articles',
     otherLang: 'Baca dalam Bahasa Indonesia',
+    updated: 'Updated',
+    faqH: 'Frequently asked questions',
+    home: 'Home',
   },
   id: {
     nav: { training: 'Pelatihan', services: 'Layanan', industries: 'Industri', blog: 'Blog', about: 'Tentang', proposal: 'Minta proposal' },
@@ -81,6 +84,9 @@ export const ui = {
     minRead: 'menit baca',
     allPosts: 'Semua artikel',
     otherLang: 'Read in English',
+    updated: 'Diperbarui',
+    faqH: 'Pertanyaan yang sering diajukan',
+    home: 'Beranda',
   },
 } as const;
 

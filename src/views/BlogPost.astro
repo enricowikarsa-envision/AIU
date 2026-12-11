@@ -5,6 +5,7 @@ import CtaBand from '../components/CtaBand.astro';
 import { render } from 'astro:content';
 import { t, r, type Lang } from '../i18n/ui';
 import { postUrl, readMinutes, fmtDate, translationOf, type Post } from '../lib';
+import { team } from '../data/site';
 
 const { post } = Astro.props as { post: Post };
 const lang: Lang = post.id.startsWith('id/') ? 'id' : 'en';
@@ -15,9 +16,25 @@ const self = postUrl(post);
 const enPath = lang === 'en' ? self : tr ? postUrl(tr) : r('blog', 'en');
 const idPath = lang === 'id' ? self : tr ? postUrl(tr) : r('blog', 'id');
 const site = Astro.site!.origin;
-const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), dateModified: (post.data.updated ?? post.data.date).toISOString(), inLanguage: lang === 'en' ? 'en' : 'id-ID', author: { '@type': 'Organization', name: post.data.author === 'AIU' ? 'AI University & Agency' : post.data.author }, publisher: { '@id': `${site}/#org` }, mainEntityOfPage: new URL(self, site).href, image: `${site}/og.png`, keywords: post.data.tags.join(', ') };
+const member = team.find((m) => m.name === post.data.author);
+const aboutTeam = `${r('about', lang)}#team`;
+const author = member
+  ? { '@type': 'Person', '@id': `${site}/about#${member.name.toLowerCase().replace(/ /g, '-')}`, name: member.name, jobTitle: member.role.en, url: new URL(aboutTeam, site).href, image: new URL(member.photo, site).href, sameAs: member.links.map((l) => l[1]), worksFor: { '@id': `${site}/#org` } }
+  : { '@type': 'Organization', name: post.data.author === 'AIU' ? 'AI University & Agency' : post.data.author };
+const url = new URL(self, site).href;
+const words = (post.body ?? '').split(/\s+/).filter(Boolean).length;
+const faq = post.data.faq;
+const ld: object[] = [
+  { '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': `${url}#article`, headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), dateModified: (post.data.updated ?? post.data.date).toISOString(), inLanguage: lang === 'en' ? 'en' : 'id-ID', author, publisher: { '@id': `${site}/#org` }, mainEntityOfPage: url, isPartOf: { '@type': 'Blog', name: 'AIU Blog', url: new URL(r('blog', lang), site).href }, image: `${site}/og.png`, keywords: post.data.tags.join(', '), articleSection: post.data.tags[0], wordCount: words },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: u.home, item: new URL(lang === 'en' ? '/' : '/id', site).href },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: new URL(r('blog', lang), site).href },
+    { '@type': 'ListItem', position: 3, name: post.data.title, item: url },
+  ] },
+];
+if (faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 ---
-<Base lang={lang} title={`${post.data.title} | AIU`} description={post.data.description} route="blog" enPath={enPath} idPath={idPath} jsonld={[ld]} ogType="article">
+<Base lang={lang} title={`${post.data.title} | AIU`} description={post.data.description} route="blog" enPath={enPath} idPath={idPath} jsonld={ld} ogType="article">
   <section class="ph" data-light="0" style="min-height:0">
     <Aura n={3} />
     <div class="ph__in ph__in--text" style="padding-top:clamp(8rem,13vw,10rem)">
@@ -25,14 +42,21 @@ const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline:
         <a class="mono" href={r('blog', lang)} style="color:#3b3a35">← {u.allPosts}</a>
         <h1 class="d-lg">{post.data.title}</h1>
         <p class="desc">{post.data.description}</p>
-        <p class="meta" style="margin-top:1.4rem"><span>{fmtDate(post.data.date, lang)}</span><span>{readMinutes(post)} {u.minRead}</span><span>{post.data.author}</span></p>
+        <p class="meta" style="margin-top:1.4rem"><span><time datetime={post.data.date.toISOString().slice(0, 10)}>{fmtDate(post.data.date, lang)}</time></span>{post.data.updated && <span>{u.updated} <time datetime={post.data.updated.toISOString().slice(0, 10)}>{fmtDate(post.data.updated, lang)}</time></span>}<span>{readMinutes(post)} {u.minRead}</span><span>{member ? <a href={aboutTeam} rel="author">{member.name}</a> : post.data.author}</span></p>
         {tr && <p style="margin-top:1rem"><a class="btn btn--ghost" href={postUrl(tr)} lang={lang === 'en' ? 'id' : 'en'}>{u.otherLang}</a></p>}
       </div>
     </div>
   </section>
   <section class="sec">
     <div class="wrap">
-      <article class="prose"><Content /></article>
+      <article class="prose"><Content />
+        {faq.length > 0 && (
+          <section class="article-faq" aria-labelledby="faq">
+            <h2 id="faq">{u.faqH}</h2>
+            <div class="faq">{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+          </section>
+        )}
+      </article>
       {post.data.tags.length > 0 && <div class="tags">{post.data.tags.map((tg) => <span>{tg}</span>)}</div>}
     </div>
   </section>

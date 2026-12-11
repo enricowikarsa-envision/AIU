@@ -16,6 +16,8 @@ const blog = defineCollection({
     // same value on the EN and ID version of one article, so they link to each other
     translationKey: z.string().optional(),
     draft: z.boolean().default(false),
+    // optional FAQ shown at the end of the article and published as FAQPage structured data
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
   }),
 });
 

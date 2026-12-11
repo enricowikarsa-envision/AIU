@@ -29,7 +29,15 @@ Your article starts here.
 
 - `translationKey`: give the EN and ID versions of the same article the same value. The two pages then link to each other and tell Google they are translations. Leave it out if there is only one language.
 - `draft: true` keeps the article off the site until you change it to `false`.
-- `updated: 2026-12-20` (optional) shows Google the article was revised.
+- `updated: 2026-12-20` (optional) shows Google the article was revised. It also appears under the title.
+- `author`: write a founding partner's full name exactly as on the About page (e.g. "Enrico Wikarsa") and the byline links to their profile and is published as a Person (good for AI search). Anything else, e.g. "AIU", shows as the organization.
+- `faq` (optional): questions shown at the end of the article and published as FAQPage data, which AI search engines quote directly:
+
+```yaml
+faq:
+  - q: "A question phrased the way people ask it?"
+    a: "A complete answer in 2 to 3 sentences that makes sense on its own."
+```
 
 ## 3. Write in Markdown
 
@@ -54,6 +62,15 @@ Images: put them in `public/blog-images/` (WebP or JPG, under 300 KB) and link t
 - Sentence case headlines. No emoji. No em dashes: use a period, comma or colon.
 - Real numbers only. No invented statistics.
 - Indonesian articles use formal "Anda".
+
+## Make it easy for AI search to quote (GEO/AEO)
+
+- Open with a **Short answer:** paragraph of 40 to 60 words that answers the headline on its own.
+- Phrase H2 headings as the questions people ask ("When is a keynote the right choice?").
+- Use a table for comparisons and a numbered list for steps.
+- Use AIU's own confirmed numbers, client names and quotes with the person's name and title. Never invent them.
+- Link to related articles and to the relevant page (Training, Services, Proposal).
+- Add the article to `public/llms.txt` under Articles.
 
 ## Preview locally (optional)
 
