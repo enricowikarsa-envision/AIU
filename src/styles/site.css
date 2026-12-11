@@ -292,9 +292,9 @@
 .bio .links { margin-top: auto; padding-top: .3rem; display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem; font-size: .9rem; }
 .bio .links a { color: var(--sc-ink); text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--blue); }
 .bio .soc { display: inline-flex; gap: .35rem; align-items: center; }
-.bio .soc a { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1px solid var(--line); color: var(--sc-ink); text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
+.bio .soc a, .bio .soc > span { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1px solid var(--line); color: var(--sc-ink); text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
 .bio .soc a[href]:hover { background: var(--sc-ink); border-color: var(--sc-ink); color: #fcfcfa; }
-.bio .soc a:not([href]) { cursor: default; }
+.bio .soc > span { cursor: default; }
 .bio .soc svg { width: 1rem; height: 1rem; }
 .teamline { margin: 2.5rem 0 0; font-weight: 300; font-size: clamp(1.4rem, 2.6vw, 2.1rem); letter-spacing: -.035em; line-height: 1.2; max-width: 40rem; }
 @media (max-width: 1100px) { .bios { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -417,7 +417,7 @@
   .stepper__num b { font-size: 5.4rem; }
   .stepper__num span { margin: 0 0 .3rem; font-size: 1.5rem; }
   .stepper__tabs { margin-top: .4rem; }
-  .stepper__tabs span { display: none; }
+  .stepper__tabs span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .stepper__panels { min-height: 27rem; }
   .stepper__panel { justify-content: flex-start; gap: .9rem; }
   .stepper__lede { font-size: 1rem; }

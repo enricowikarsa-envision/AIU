@@ -10,7 +10,7 @@ const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
 const C = {
   en: {
-    title: 'AIU · AI that works inside your business',
+    title: 'AIU · AI training and AI systems for Indonesian companies',
     desc: 'AI University & Agency trains your teams, builds the AI systems they run, and stays until it works in production. Forward-deployed AI for Indonesian companies.',
     h1: ['AI that works', 'inside your business.'],
     sub: 'We train your people, build the systems they run, and stay until it works in production. Forward-deployed AI for Indonesian companies.',
@@ -52,8 +52,8 @@ const C = {
     reasonMsg: 'Hi AIU, ',
   },
   id: {
-    title: 'AIU · AI yang benar-benar berjalan di bisnis Anda',
-    desc: 'AI University & Agency melatih tim Anda, membangun sistem AI yang mereka jalankan, dan mendampingi sampai benar-benar berjalan. AI forward-deployed untuk perusahaan Indonesia.',
+    title: 'AIU · Pelatihan AI dan sistem AI untuk perusahaan Indonesia',
+    desc: 'AI University & Agency melatih tim Anda, membangun sistem AI yang mereka jalankan, dan mendampingi sampai benar-benar berjalan di perusahaan Anda.',
     h1: ['AI yang bekerja', 'di dalam bisnis Anda.'],
     sub: 'Kami melatih tim Anda, membangun sistem yang mereka jalankan, dan mendampingi sampai benar-benar berjalan. AI forward-deployed untuk perusahaan Indonesia.',
     score: 'Cek skor AI Anda',
@@ -111,7 +111,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
       <div class="glass"></div>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="50,0.5 99.5,99.8 0.5,99.8" fill="none" stroke="rgb(255 255 255 / .95)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
     </div>
-    <h1 class="h-title d-xl"><span>{C.h1[0]}</span><span>{C.h1[1]}</span></h1>
+    <h1 class="h-title d-xl"><span>{C.h1[0]}</span> <span>{C.h1[1]}</span></h1>
     <Lit name="hero" lang={lang} class="h-subject" eager />
     <div class="h-fore" aria-hidden="true">
       {['a', 'b', 'c'].map((k) => <div class={`shard shard--${k}`}><div class="glass"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="50,0.5 99.5,99.5 0.5,99.5" fill="none" stroke="rgb(255 255 255 / .9)" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg></div>)}

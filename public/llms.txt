@@ -14,6 +14,7 @@ Results include: Top Coach Indonesia (up to 15x team productivity after training
 - [About](https://aiuna.vercel.app/about): why AIU exists, story, founding partners, beliefs, commitments
 - [Request a training proposal](https://aiuna.vercel.app/proposal)
 - [Blog](https://aiuna.vercel.app/blog)
+- [Why most AI pilots stall, and what makes them stick](https://aiuna.vercel.app/blog/why-ai-pilots-stall)
 
 ## Halaman (Bahasa Indonesia)
 - [Beranda](https://aiuna.vercel.app/id)
@@ -23,3 +24,4 @@ Results include: Top Coach Indonesia (up to 15x team productivity after training
 - [Tentang](https://aiuna.vercel.app/id/tentang)
 - [Minta proposal pelatihan](https://aiuna.vercel.app/id/proposal)
 - [Blog](https://aiuna.vercel.app/id/blog)
+- [Mengapa banyak pilot AI mandek, dan apa yang membuatnya bertahan](https://aiuna.vercel.app/id/blog/mengapa-pilot-ai-mandek)

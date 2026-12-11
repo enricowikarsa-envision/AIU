@@ -4,7 +4,8 @@ import '../styles/global.css';
 import '../styles/site.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { type Lang, type RouteKey, routes, WA } from '../i18n/ui';
+import { type Lang, type RouteKey, routes, WA, ui } from '../i18n/ui';
+import { team } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -18,8 +19,10 @@ interface Props {
   footer?: boolean;
   ogType?: string;
   noindex?: boolean;
+  ogImage?: string;          // path of a page-specific social image (blog covers)
+  crumb?: string;            // name of the current page when it sits below a section (blog posts)
 }
-const { lang, title, description, route, jsonld = [], solidNav = true, footer = true, ogType = 'website', noindex = false, ogImage } = Astro.props;
+const { lang, title, description, route, jsonld = [], solidNav = true, footer = true, ogType = 'website', noindex = false, ogImage, crumb } = Astro.props;
 const site = Astro.site!.origin;
 const enPath = Astro.props.enPath ?? (route ? routes[route].en : '/');
 const idPath = Astro.props.idPath ?? (route ? routes[route].id : '/id');
@@ -39,8 +42,22 @@ const org = {
   areaServed: { '@type': 'Country', name: 'Indonesia' },
   address: { '@type': 'PostalAddress', addressLocality: 'Jakarta', addressCountry: 'ID' },
   contactPoint: { '@type': 'ContactPoint', telephone: '+62-851-4728-0296', contactType: 'sales', availableLanguage: ['Indonesian', 'English'], url: WA },
+  email: 'aiuniversity2025@gmail.com',
+  foundingDate: '2025',
+  founder: team.map((m) => ({ '@type': 'Person', name: m.name, url: `${site}/about` })),
+  knowsAbout: ['Corporate AI training', 'Generative AI', 'AI agents', 'AI automation', 'Business process automation', 'AI chatbots', 'AI content production', 'AI strategy and governance', 'Generative engine optimization'],
   knowsLanguage: ['id', 'en'],
 };
+/* Breadcrumbs for every page below home: Home > section, and Home > Blog > article. */
+const u = ui[lang];
+const sectionName: Record<string, string> = { ...u.nav, proposal: u.proposal, privacy: u.footer.privacy, terms: u.footer.terms };
+const crumbs: { name: string; url: string }[] = [];
+if (route && route !== 'home' && !noindex) {
+  crumbs.push({ name: lang === 'en' ? 'Home' : 'Beranda', url: new URL(routes.home[lang], site).href });
+  crumbs.push({ name: sectionName[route], url: new URL(routes[route][lang], site).href });
+  if (crumb) crumbs.push({ name: crumb, url: canonical });
+}
+const breadcrumbLd = crumbs.length ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })) }] : [];
 const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site}/#website`, url: site, name: 'AIU', inLanguage: lang === 'en' ? 'en' : 'id-ID', publisher: { '@id': `${site}/#org` } };
 ---
 <!doctype html>
@@ -51,10 +68,12 @@ const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `
 <title>{title}</title>
 <meta name="description" content={description}>
 {noindex && <meta name="robots" content="noindex">}
+{!noindex && <>
 <link rel="canonical" href={canonical}>
 <link rel="alternate" hreflang="en" href={new URL(enPath, site).href}>
 <link rel="alternate" hreflang="id" href={new URL(idPath, site).href}>
 <link rel="alternate" hreflang="x-default" href={new URL(enPath, site).href}>
+</>}
 <link rel="alternate" type="application/rss+xml" title="AIU" href={lang === 'en' ? '/rss.xml' : '/id/rss.xml'}>
 <meta name="theme-color" content="#f4f3ef">
 <meta property="og:type" content={ogType}>
@@ -64,13 +83,14 @@ const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `
 <meta property="og:url" content={canonical}>
 <meta property="og:image" content={ogImage ? new URL(ogImage, site).href : `${site}/og.png`}>
 <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'id_ID'}>
+<meta property="og:locale:alternate" content={lang === 'en' ? 'id_ID' : 'en_US'}>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/Geist-Light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/sc/scrollcraft.css">
 <slot name="head" />
-<script type="application/ld+json" set:html={JSON.stringify([org, webSite, ...jsonld])}></script>
+<script type="application/ld+json" set:html={JSON.stringify([org, webSite, ...breadcrumbLd, ...jsonld])}></script>
 </head>
 <body>
 <Nav lang={lang} current={route} alt={altPath} solid={solidNav} />

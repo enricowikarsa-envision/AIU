@@ -15,7 +15,7 @@ const u = t(lang);
 const C = {
   en: {
     title: 'About AIU · AI University & Agency, Jakarta',
-    desc: 'AI University & Agency (AIU) is an end-to-end AI implementation partner based in Jakarta, founded by Edward Santoso, Enrico Wikarsa, Kristian Ekachandra and Rizki Malik.',
+    desc: 'AIU is a Jakarta-based AI training and implementation partner, founded by Edward Santoso, Enrico Wikarsa, Kristian Ekachandra and Rizki Malik.',
     label: 'About', h1: 'Built by operators, for businesses that need AI to actually work.',
     lede: 'AI University & Agency (AIU) is an end-to-end AI implementation partner based in Jakarta. We help Indonesian companies go from AI curiosity to AI in daily operations.',
     whyH: 'Why we exist',
@@ -32,7 +32,7 @@ const C = {
   },
   id: {
     title: 'Tentang AIU · AI University & Agency, Jakarta',
-    desc: 'AI University & Agency (AIU) adalah partner implementasi AI end-to-end yang berbasis di Jakarta, didirikan oleh Edward Santoso, Enrico Wikarsa, Kristian Ekachandra, dan Rizki Malik.',
+    desc: 'AIU adalah partner pelatihan dan implementasi AI di Jakarta, didirikan oleh Edward Santoso, Enrico Wikarsa, Kristian Ekachandra, dan Rizki Malik.',
     label: 'Tentang', h1: 'Dibangun oleh praktisi, untuk bisnis yang butuh AI benar-benar berjalan.',
     lede: 'AI University & Agency (AIU) adalah partner implementasi AI end-to-end yang berbasis di Jakarta. Kami membantu perusahaan Indonesia bergerak dari sekadar penasaran soal AI menjadi memakai AI dalam operasional sehari-hari.',
     whyH: 'Kenapa kami ada',
@@ -101,7 +101,9 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
               <h3>{m.name}</h3>
               <p class="role">{m.role[lang]}</p>
               {m.bio[lang].map((p) => <p>{p}</p>)}
-              <p class="links">{m.links.map((l) => <a href={l[1]} rel="noopener">{l[0]}</a>)}<span class="soc">{SOC.map(([k, label]) => <a href={m.social[k] || undefined} rel="noopener" aria-label={`${m.name} on ${label}`} title={label} set:html={icon(k, 1.5)} />)}</span></p>
+              <p class="links">{m.links.map((l) => <a href={l[1]} rel="noopener">{l[0]}</a>)}<span class="soc">{SOC.map(([k, label]) => m.social[k]
+                ? <a href={m.social[k]} rel="noopener" aria-label={`${m.name} on ${label}`} title={label} set:html={icon(k, 1.5)} />
+                : <span aria-hidden="true" set:html={icon(k, 1.5)} />)}</span></p>
             </div>
           </article>
         ))}

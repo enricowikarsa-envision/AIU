@@ -6,7 +6,7 @@ const { name, lang, class: cls = '', style = '', eager = false } = Astro.props a
 const s = statues[name];
 ---
 <div class={`lit ${cls}`} style={`--src: url('${s.src}');${style}`}>
-  <img src={s.src} width={s.w} height={s.h} alt={s.alt[lang]} loading={eager ? 'eager' : 'lazy'} decoding="async">
+  <img src={s.src} width={s.w} height={s.h} alt={s.alt[lang]} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding={eager ? undefined : 'async'}>
   <div class="sheen sheen--c" aria-hidden="true"></div>
   <div class="sheen sheen--h" aria-hidden="true"></div>
 </div>
