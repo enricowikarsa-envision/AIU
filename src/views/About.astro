@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import ClientStrip from '../components/ClientStrip.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
-import { team, teamLine, principles, stats, statsNote, story, beliefs, ecosystem, trust, COLORS } from '../data/site';
+import { team, teamLine, principles, stats, statsNote, story, beliefs, ecosystem, partners, trust, COLORS } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -24,6 +25,7 @@ const C = {
     prinH: 'How we build', prinP: 'Six principles behind every engagement.',
     commitH: 'Our commitments', commitMore: 'Read more about data and trust',
     ecoH: 'Ecosystem',
+    partnersH: 'Ecosystem partners',
   },
   id: {
     title: 'Tentang AIU · AI University & Agency, Jakarta',
@@ -41,6 +43,7 @@ const C = {
     prinH: 'Cara kami membangun', prinP: 'Enam prinsip di balik setiap kerja sama.',
     commitH: 'Komitmen kami', commitMore: 'Selengkapnya tentang data dan kepercayaan',
     ecoH: 'Ekosistem',
+    partnersH: 'Mitra ekosistem',
   },
 }[lang];
 const people = team.map((m) => ({ '@context': 'https://schema.org', '@type': 'Person', name: m.name, jobTitle: m.role.en, worksFor: { '@id': `${Astro.site!.origin}/#org` }, sameAs: m.links.map((l) => l[1]) }));
@@ -117,6 +120,13 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
     <div class="wrap">
       <div class="head2" data-sc-in><h2 class="d-lg">{C.commitH}</h2><p><a class="svc__more" style="display:inline;margin:0" href={`${r('services', lang)}#trust`}>{C.commitMore}</a></p></div>
       <div class="trust" data-sc-in data-sc-stagger="50">{trust.map((x) => <div><h3>{x.t[lang]}</h3><p>{x.d[lang]}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="sec sec--tight" id="partners">
+    <div class="wrap" data-sc-in>
+      <h2 class="d-md">{C.partnersH}</h2>
+      <ClientStrip items={partners} label={C.partnersH} />
     </div>
   </section>
 

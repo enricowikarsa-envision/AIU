@@ -375,8 +375,6 @@ export const clients: Client[] = [
   { name: 'Coursera', logo: 'coursera.png', w: 294, h: 42, height: 16, color: true },
   { name: 'Assegaf Hamzah & Partners', logo: 'ahp.png', w: 900, h: 289, height: 38, color: true },
   { name: 'Sweef Capital', logo: 'sweef-capital.png', w: 464, h: 358, height: 40, color: true },
-  { name: 'Exabytes', logo: 'exabytes.png', w: 752, h: 162, height: 24, color: true },
-  { name: 'Hostinger', logo: 'hostinger.png', w: 563, h: 316, height: 40, color: true },
   { name: 'Menara Santosa', logo: 'menara-santosa.png', w: 143, h: 340, height: 48, color: true },
   { name: 'Dokter Mobil', logo: 'dokter-mobil.png', w: 314, h: 148, height: 40, color: true },
   { name: 'Top Coach Indonesia', logo: 'top-coach-indonesia.png', w: 600, h: 116, height: 26, color: true },
@@ -391,6 +389,12 @@ export const clients: Client[] = [
   { name: 'CryptoGen', logo: 'cryptogen.png', w: 561, h: 137, height: 26, color: true },
   { name: 'IT’s Buah', logo: 'its-buah.png', w: 430, h: 458, height: 48, color: true },
   { name: 'One Vision' },
+];
+
+/* Ecosystem partners (About page), not clients. Same shape as Client. IDMC (powered by svo.ai) and Denka Robotics to be added once Enrico sends the files. */
+export const partners: Client[] = [
+  { name: 'Exabytes', logo: 'exabytes.png', w: 752, h: 162, height: 24, color: true },
+  { name: 'Hostinger', logo: 'hostinger.png', w: 563, h: 316, height: 40, color: true },
 ];
 
 /* Founding partners */
