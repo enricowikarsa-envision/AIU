@@ -388,7 +388,7 @@ export const clients: Client[] = [
   { name: 'InsurAktif', logo: 'insuraktif.png', w: 338, h: 73, height: 24, color: true },
   { name: 'CryptoGen', logo: 'cryptogen.png', w: 561, h: 137, height: 26, color: true },
   { name: 'IT’s Buah', logo: 'its-buah.png', w: 430, h: 458, height: 48, color: true },
-  { name: 'One Vision' },
+  { name: 'One Vision', logo: 'one-vision.png', w: 235, h: 256, height: 46, color: true },
 ];
 
 /* Ecosystem partners (About page), not clients. Same shape as Client. IDMC (powered by svo.ai) and Denka Robotics to be added once Enrico sends the files. */
