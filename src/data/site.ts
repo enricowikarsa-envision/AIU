@@ -362,27 +362,28 @@ export const alsoWorking: LL = {
   id: ['Investasi dan keuangan: Sweef Capital (10 perusahaan portofolio dilatih)', 'Coaching dan pendidikan: Top Coach Indonesia (produktivitas hingga 15x), Teras Consulting, Trihita Alam Eco School', 'Organisasi nirlaba: Yayasan Sisi Baik', 'Media dan komunitas: The Seven Percent, CryptoGen'],
 };
 
-/* Client strip: logos first (white PNGs in public/assets/clients, shown grey via CSS), then names without a logo yet.
-   shape: 'wide' wordmark, 'square' badge, 'tall' portrait mark. */
-export type Client = { name: string; logo?: string; w?: number; h?: number; shape?: 'wide' | 'square' | 'tall' };
+/* Client strip: logo files in public/assets/clients, then names that have no logo yet.
+   color: true = full-colour logo shown as is; otherwise a white file, shown grey via CSS until a colour version arrives.
+   shape: 'wide' wordmark, 'square' badge or stacked lockup, 'tall' portrait mark. */
+export type Client = { name: string; logo?: string; w?: number; h?: number; shape?: 'wide' | 'square' | 'tall'; color?: boolean };
 export const clients: Client[] = [
   { name: 'Pertamina International Shipping', logo: 'pertamina-international-shipping.png', w: 560, h: 113, shape: 'wide' },
   { name: 'MDS Retailing (Matahari)', logo: 'mds-retailing.png', w: 200, h: 132, shape: 'square' },
-  { name: 'Manulife', logo: 'manulife.png', w: 640, h: 119, shape: 'wide' },
+  { name: 'Manulife', logo: 'manulife.png', w: 600, h: 110, shape: 'wide', color: true },
+  { name: 'Allianz', logo: 'allianz.png', w: 600, h: 156, shape: 'wide', color: true },
   { name: 'Assegaf Hamzah & Partners', logo: 'ahp.png', w: 172, h: 172, shape: 'square' },
   { name: 'Sweef Capital', logo: 'sweef-capital.png', w: 418, h: 325, shape: 'square' },
   { name: 'Menara Santosa', logo: 'menara-santosa.png', w: 129, h: 295, shape: 'tall' },
-  { name: 'Dokter Mobil', logo: 'dokter-mobil.png', w: 271, h: 128, shape: 'square' },
-  { name: 'Top Coach Indonesia', logo: 'top-coach-indonesia.png', w: 420, h: 81, shape: 'wide' },
+  { name: 'Dokter Mobil', logo: 'dokter-mobil.png', w: 314, h: 148, shape: 'square', color: true },
+  { name: 'Top Coach Indonesia', logo: 'top-coach-indonesia.png', w: 600, h: 116, shape: 'wide', color: true },
   { name: 'Buteyko Indonesia', logo: 'buteyko-indonesia.png', w: 170, h: 172, shape: 'square' },
-  { name: 'Allianz' },
+  { name: 'Indevco', logo: 'indevco.png', w: 196, h: 58, shape: 'wide', color: true },
+  { name: 'Kayella Consumer Partners', logo: 'kayella.png', w: 299, h: 163, shape: 'square', color: true },
+  { name: 'PT Adimitra Prima Lestari', logo: 'adimitra.png', w: 600, h: 182, shape: 'square', color: true },
+  { name: 'InsurAktif', logo: 'insuraktif.png', w: 338, h: 73, shape: 'wide', color: true },
+  { name: 'CryptoGen', logo: 'cryptogen.png', w: 561, h: 137, shape: 'wide', color: true },
+  { name: 'IT’s Buah', logo: 'its-buah.png', w: 430, h: 458, shape: 'tall', color: true },
   { name: 'One Vision' },
-  { name: 'Indevco' },
-  { name: 'Kayella Consumer Partners' },
-  { name: 'PT Adimitra Prima Lestari' },
-  { name: 'InsurAktif' },
-  { name: 'CryptoGen' },
-  { name: 'IT’s Buah' },
 ];
 
 /* Founding partners */

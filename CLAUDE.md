@@ -68,12 +68,12 @@ Confirmed by Enrico (December 2026): headline numbers (300+, 1,000+, 59+, 7 citi
 
 Still Claude-written drafts: service line "typical start", "who it is for" and "how it is delivered" lines, the combos, the homepage gap and symptom copy. Privacy policy and terms are templates (they cite UU No. 27 Tahun 2022), not legal advice; the entity name should change once the PT is incorporated (January 2027).
 
-Placeholders still to replace: team initials instead of photos. Client strip (`src/components/ClientStrip.astro`, data in `clients` in `src/data/site.ts`): 9 logos from the enrico-website repo (`public/assets/clients`, white PNGs shown grey via CSS), then names as text for the 8 clients with no logo yet (Allianz, One Vision, Indevco, Kayella Consumer Partners, PT Adimitra Prima Lestari, InsurAktif, CryptoGen, IT's Buah). Menara Santosa was added as a client in December 2026.
+Placeholders still to replace: team initials instead of photos. Client strip (`src/components/ClientStrip.astro`, data in `clients` in `src/data/site.ts`, files in `public/assets/clients`, all from the enrico-website repo): 10 logos in full colour (`color: true`); 6 still white-only files shown grey (Pertamina International Shipping, MDS Retailing, AHP, Sweef Capital, Buteyko Indonesia, Menara Santosa) until Enrico sends colour versions, and the strip should not go to `main` before then; One Vision has no logo and shows as text. Menara Santosa was added as a client in December 2026.
 
 ## Open items
 
 - Custom domain: then update `site` in `astro.config.mjs`, `public/robots.txt` and `public/llms.txt`.
-- Real team photos and the 8 missing client logos.
+- Real team photos; colour logos for the 6 white-only clients and a logo for One Vision.
 - Optional: Vercel Analytics.
 
 ## Working with Enrico
