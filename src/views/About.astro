@@ -6,6 +6,7 @@ import Num from '../components/Num.astro';
 import TrustGrid from '../components/TrustGrid.astro';
 import ClientStrip from '../components/ClientStrip.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
+import { icon } from '../data/icons';
 import { team, teamLine, principles, stats, statsNote, story, beliefs, ecosystem, trust, COLORS } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
@@ -44,7 +45,8 @@ const C = {
     ecoH: 'Ekosistem',
   },
 }[lang];
-const people = team.map((m) => ({ '@context': 'https://schema.org', '@type': 'Person', name: m.name, jobTitle: m.role.en, worksFor: { '@id': `${Astro.site!.origin}/#org` }, sameAs: m.links.map((l) => l[1]) }));
+const people = team.map((m) => ({ '@context': 'https://schema.org', '@type': 'Person', name: m.name, jobTitle: m.role.en, worksFor: { '@id': `${Astro.site!.origin}/#org` }, sameAs: [...m.links.map((l) => l[1]), ...Object.values(m.social).filter(Boolean)] }));
+const SOC = [['instagram', 'Instagram'], ['linkedin', 'LinkedIn']] as const;
 const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
 ---
 <Base lang={lang} title={C.title} description={C.desc} route="about" jsonld={people}>
@@ -92,11 +94,11 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
         {team.map((m) => (
           <article class="bio" data-sc-in>
             <div class="person__tile person__tile--photo" style={`--pc:${m.color}`}><img src={m.photo} alt={m.name} width="720" height="960" loading="lazy" decoding="async" /></div>
-            <div>
+            <div class="bio__body">
               <h3>{m.name}</h3>
               <p class="role">{m.role[lang]}</p>
               {m.bio[lang].map((p) => <p>{p}</p>)}
-              <p class="links">{m.links.map((l) => <a href={l[1]} rel="noopener">{l[0]}</a>)}</p>
+              <p class="links">{m.links.map((l) => <a href={l[1]} rel="noopener">{l[0]}</a>)}<span class="soc">{SOC.map(([k, label]) => <a href={m.social[k] || undefined} rel="noopener" aria-label={`${m.name} on ${label}`} title={label} set:html={icon(k, 1.5)} />)}</span></p>
             </div>
           </article>
         ))}

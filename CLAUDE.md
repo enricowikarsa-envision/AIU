@@ -70,7 +70,7 @@ The Gap section has no texture by request. The principles section has a soft AIU
 
 - `public/sc/inner.js`: stacking cards (`[data-stack]`), the Training program builder (`form[data-mb]`, submits `?m=01&m=04&f=2` to the proposal form, which prefills modules and format), the Services stage stepper (`[data-stepper]`, a pinned act), the Industries selector (`[data-isel]`, deep links like `/industries#legal` still work), case study story tabs, and icons that draw in.
 - `TrustGrid.astro`: Data and trust, light prism, used on Services `#trust` and About commitments. `ClientStrip.astro`: client names drifting above the CTA band on Training, Services, Industries and About (swap in logos when the files arrive). `Num.astro`: count-up numbers. Line icons live in `src/data/icons.ts`.
-- About: the University and Agency words merge into the AIU wordmark (pinned, CSS driven by `--sc-p`), then the story timeline moves sideways (`data-sc-act="pan"`). The founding partner photos are unchanged.
+- About: the University and Agency words merge into the AIU wordmark (pinned, CSS driven by `--sc-p`), then the story timeline moves sideways (`data-sc-act="pan"`; starts at 2025, the 2023 entry was removed by request). Founding partners are four tall cards with the large photo on top (2 per row under 1100px, 1 under 600px); each shows Instagram and LinkedIn icons next to the website link, from `social` in `team` (empty URL = icon shown without a link).
 - Cases have a short headline figure `big` in `site.ts`, taken from each case's stated result.
 - Blog articles take an optional `cover` and `coverAlt` (see WRITING.md).
 - Reduced motion: stacking becomes a plain list, the merge and timeline lay out statically, the strip stops.
@@ -81,7 +81,7 @@ Confirmed by Enrico (December 2026): headline numbers (300+, 1,000+, 59+, 7 citi
 
 Still Claude-written drafts: service line "typical start", "who it is for" and "how it is delivered" lines, the combos, the homepage gap and symptom copy. Privacy policy and terms are templates (they cite UU No. 27 Tahun 2022), not legal advice; the entity name should change once the PT is incorporated (January 2027).
 
-Placeholders still to replace: client names as text instead of logos (logo files exist in the old draft but were not available here).
+Placeholders still to replace: client names as text instead of logos (logo files exist in the old draft but were not available here); founding partner Instagram and LinkedIn URLs (`social` in `team`, `src/data/site.ts`).
 
 ## Open items
 
