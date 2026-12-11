@@ -4,6 +4,8 @@ import PageHero from '../components/PageHero.astro';
 import Aura from '../components/Aura.astro';
 import Lit from '../components/Lit.astro';
 import CtaBand from '../components/CtaBand.astro';
+import TrustGrid from '../components/TrustGrid.astro';
+import ClientStrip from '../components/ClientStrip.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
 import { pillars, steps, COLORS, faqCore, stages, criteria, buildList, ownership, engage, paths, trust } from '../data/site';
 
@@ -30,6 +32,7 @@ const C = {
       adoption: 'A team that runs and improves its own AI systems, plus a roadmap for the next use case.',
     },
     seeTraining: 'See training programs',
+    critTitle: 'Six criteria we score every opportunity on', stagesLabel: 'Stages',
     ownH: 'Ownership by design', ownP: 'We start in the lead, build together with your team, then hand over the keys: systems, prompts and documentation. You’re never locked in.',
     pathsH: 'Built for how your organization actually runs.',
     linesH: 'Four service lines', linesP: 'The stages run across four lines of work. Every line is delivered in Bahasa Indonesia or English.',
@@ -69,6 +72,7 @@ const C = {
       adoption: 'Tim yang mampu menjalankan dan mengembangkan sistem AI-nya sendiri, plus roadmap untuk kebutuhan berikutnya.',
     },
     seeTraining: 'Lihat program pelatihan',
+    critTitle: 'Enam kriteria untuk menilai setiap peluang', stagesLabel: 'Tahap',
     ownH: 'Kepemilikan sejak awal', ownP: 'Kami memimpin di awal, membangun bersama tim Anda, lalu menyerahkan kuncinya: sistem, prompt, dan dokumentasi. Anda tidak pernah terkunci pada kami.',
     pathsH: 'Dirancang sesuai cara organisasi Anda berjalan.',
     linesH: 'Empat lini layanan', linesP: 'Keempat tahap berjalan di empat lini pekerjaan. Setiap lini dapat disampaikan dalam Bahasa Indonesia atau Inggris.',
@@ -94,7 +98,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 const colors = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
 ---
 <Base lang={lang} title={C.title} description={C.desc} route="services" jsonld={[...jsonld, faqLd]}>
-  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} light={0}>
+  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="automation" light={1} tex="fluted" seed={2}>
     <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
     <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>
   </PageHero>
@@ -108,27 +112,42 @@ const colors = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
     </div>
   </section>
 
-  <section class="sec" id="how-we-work" style="scroll-margin-top:4rem">
+  <section class="sec" id="how-we-work" style="scroll-margin-top:4rem;padding-bottom:0">
     <div class="wrap">
       <div class="head2" data-sc-in><h2 class="d-lg">{C.howH}</h2><p>{C.howP}</p></div>
-      <div class="stages">
-        {stages.map((st) => (
-          <article class="stage" data-sc-in>
-            <span class="stage__n" style={`color:${st.color}`}>{st.n}</span>
-            <h3>{st.t[lang]}</h3>
-            <p>{C.stageX[st.key]}</p>
-            {st.key === 'consultation' && (
-              <table class="tbl"><thead><tr><th>{C.critH}</th><th>{C.critQ}</th></tr></thead>
-                <tbody>{criteria.map((c) => <tr><td><b>{c.t[lang]}</b></td><td data-l={C.critQ}>{c.q[lang]}</td></tr>)}</tbody></table>
-            )}
-            {st.key === 'implementation' && (
-              <ul class="lines">{buildList.map((b) => <li><i style={`background:${st.color}`}></i><span><b>{b.t[lang]}:</b> {b.d[lang]}</span></li>)}</ul>
-            )}
-            {st.key === 'training' && <p><a class="svc__more" style="display:inline-block;margin:0" href={r('training', lang)}>{C.seeTraining}</a></p>}
-            <p class="get"><b>{C.get}:</b> {C.stageGet[st.key]}</p>
-          </article>
-        ))}
+    </div>
+  </section>
+  <section class="stepper" data-sc-act="pin" data-sc-span="3.6" data-stepper data-light="0" aria-label={C.howH}>
+    <div data-sc-stage class="stepper__stage">
+      <div class="wrap stepper__in">
+        <div class="stepper__left">
+          <div class="stepper__nums" aria-hidden="true">
+            {stages.map((st, i) => <div class:list={['stepper__num', { 'is-on': i === 0 }]} style={`--c:${st.color}`}><b>{st.n}</b><span>{st.t[lang]}</span></div>)}
+          </div>
+          <div class="stepper__tabs" role="tablist" aria-label={C.stagesLabel}>
+            {stages.map((st, i) => <button type="button" role="tab" id={`stg-${st.key}`} aria-controls={`stp-${st.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} style={`--c:${st.color};--k:${i}`}><i></i><span>{st.n} {st.t[lang]}</span></button>)}
+          </div>
+        </div>
+        <div class="stepper__panels">
+          {stages.map((st, i) => (
+            <article class:list={['stepper__panel', { 'is-on': i === 0 }]} id={`stp-${st.key}`} role="tabpanel" aria-labelledby={`stg-${st.key}`} style={`--c:${st.color}`}>
+              <h3 class="sr">{st.n} {st.t[lang]}</h3>
+              <p class="stepper__lede">{C.stageX[st.key]}</p>
+              {st.key === 'consultation' && <ul class="chiplist">{criteria.map((c) => <li>{c.t[lang]}</li>)}</ul>}
+              {st.key === 'implementation' && <ul class="stepper__list">{buildList.map((b) => <li><b>{b.t[lang]}</b><span>{b.d[lang]}</span></li>)}</ul>}
+              {st.key === 'training' && <p><a class="svc__more" style="display:inline-block;margin:0" href={r('training', lang)}>{C.seeTraining}</a></p>}
+              <div class="stepper__get"><span class="mono">{C.get}</span><p>{C.stageGet[st.key]}</p></div>
+            </article>
+          ))}
+        </div>
       </div>
+    </div>
+  </section>
+  <section class="sec sec--tight" style="padding-top:clamp(2rem,4vw,3rem)">
+    <div class="wrap split">
+      <h2 class="d-md" data-sc-in>{C.critTitle}</h2>
+      <table class="tbl" style="margin-top:0" data-sc-in><thead><tr><th>{C.critH}</th><th>{C.critQ}</th></tr></thead>
+        <tbody>{criteria.map((c) => <tr><td><b>{c.t[lang]}</b></td><td data-l={C.critQ}>{c.q[lang]}</td></tr>)}</tbody></table>
     </div>
   </section>
 
@@ -203,10 +222,7 @@ const colors = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
   </section>
 
   <section class="sec" id="trust" style="scroll-margin-top:4rem">
-    <div class="wrap">
-      <div class="head2" data-sc-in><h2 class="d-lg">{C.trustH}</h2><p>{C.trustP}</p></div>
-      <div class="trust" data-sc-in data-sc-stagger="50">{trust.map((x) => <div><h3>{x.t[lang]}</h3><p>{x.d[lang]}</p></div>)}</div>
-    </div>
+    <div class="wrap"><TrustGrid lang={lang} title={C.trustH} lede={C.trustP} /></div>
   </section>
 
   <section class="sec" style="padding-top:0">
@@ -216,5 +232,6 @@ const colors = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
     </div>
   </section>
 
+  <ClientStrip lang={lang} />
   <CtaBand lang={lang} />
 </Base>

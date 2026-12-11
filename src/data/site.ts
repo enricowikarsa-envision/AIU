@@ -240,7 +240,7 @@ export const results = [
 
 export const cases = [
   {
-    n: '01', color: COLORS.coral, h: { en: '80% of sales closings handled by AI', id: '80% closing penjualan ditangani AI' },
+    n: '01', big: { en: '80%', id: '80%' }, color: COLORS.coral, h: { en: '80% of sales closings handled by AI', id: '80% closing penjualan ditangani AI' },
     who: 'Chirobone Wellness', sector: { en: 'Healthcare and wellness', id: 'Kesehatan dan wellness' }, kind: { en: 'AI chatbot CRM', id: 'Chatbot CRM berbasis AI' },
     challenge: { en: 'More WhatsApp inquiries than the team could answer and follow up on quickly.', id: 'Chat WhatsApp yang masuk lebih banyak daripada yang bisa dijawab dan di-follow-up tim dengan cepat.' },
     built: { en: 'An AI chatbot CRM that handles inquiries, follows up and closes sales.', id: 'Chatbot CRM berbasis AI yang menangani pertanyaan, melakukan follow-up, dan membantu closing.' },
@@ -248,7 +248,7 @@ export const cases = [
     q: { en: '80% of our closings are now handled by the AI chatbot CRM that Edward and his team built.', id: '80% closing kami sekarang ditangani oleh chatbot CRM berbasis AI yang dibangun Edward dan timnya.' }, by: 'Reynold, Chirobone Wellness',
   },
   {
-    n: '02', color: COLORS.green, h: { en: '10x ROI with the first enterprise client', id: 'ROI 10x dari klien enterprise pertama' },
+    n: '02', big: { en: '10x', id: '10x' }, color: COLORS.green, h: { en: '10x ROI with the first enterprise client', id: 'ROI 10x dari klien enterprise pertama' },
     who: 'InsurAktif', sector: { en: 'Insurance', id: 'Asuransi' }, kind: { en: 'Agent activation and gamification platform', id: 'Platform aktivasi dan gamifikasi agen' },
     challenge: { en: 'Agency leaders struggle to keep agents active and track performance.', id: 'Pimpinan agensi kesulitan menjaga agen tetap aktif dan memantau kinerja.' },
     built: { en: 'A SaaS platform for agent activation, missions, leaderboards and performance management, based on research by Bain & Company.', id: 'Platform SaaS untuk aktivasi agen, misi, leaderboard, dan manajemen kinerja, berbasis riset Bain & Company.' },
@@ -256,7 +256,7 @@ export const cases = [
     q: null, by: '',
   },
   {
-    n: '03', color: COLORS.blue, h: { en: 'Production rescheduling, automated', id: 'Penjadwalan ulang produksi, otomatis' },
+    n: '03', big: { en: 'Automated', id: 'Otomatis' }, color: COLORS.blue, h: { en: 'Production rescheduling, automated', id: 'Penjadwalan ulang produksi, otomatis' },
     who: { en: 'B2B automotive and electronics manufacturer', id: 'Manufaktur B2B otomotif dan elektronik' }, sector: { en: 'Manufacturing', id: 'Manufaktur' }, kind: { en: 'PPIC rescheduling system', id: 'Sistem rescheduling PPIC' },
     challenge: { en: 'Rescheduling production took hours of manual spreadsheet work.', id: 'Penjadwalan ulang produksi memakan waktu berjam-jam di spreadsheet.' },
     built: { en: 'A rescheduling automation system for the PPIC team.', id: 'Sistem otomasi rescheduling untuk tim PPIC.' },
@@ -264,7 +264,7 @@ export const cases = [
     q: null, by: '',
   },
   {
-    n: '04', color: COLORS.amber, h: { en: 'Complex B2B pricing, answered in seconds', id: 'Harga B2B yang rumit, terjawab dalam hitungan detik' },
+    n: '04', big: { en: 'Seconds', id: 'Hitungan detik' }, color: COLORS.amber, h: { en: 'Complex B2B pricing, answered in seconds', id: 'Harga B2B yang rumit, terjawab dalam hitungan detik' },
     who: { en: 'Chemical trading and distribution company', id: 'Perusahaan distribusi dan perdagangan kimia' }, sector: { en: 'Trading and distribution', id: 'Perdagangan dan distribusi' }, kind: { en: 'AI sales pricing assistant', id: 'Asisten AI untuk penawaran harga' },
     challenge: { en: 'Sales teams waited on back-office checks to answer pricing questions.', id: 'Tim sales harus menunggu pengecekan back office untuk menjawab pertanyaan harga.' },
     built: { en: 'An AI assistant for complex B2B pricing inquiries, plus warehouse and inventory systems.', id: 'Asisten AI untuk pertanyaan harga B2B yang kompleks, plus sistem gudang dan inventaris.' },
@@ -272,7 +272,7 @@ export const cases = [
     q: null, by: '',
   },
   {
-    n: '05', color: COLORS.blue, h: { en: 'Gold trading management system', id: 'Sistem manajemen perdagangan emas' },
+    n: '05', big: { en: 'One system', id: 'Satu sistem' }, color: COLORS.blue, h: { en: 'Gold trading management system', id: 'Sistem manajemen perdagangan emas' },
     who: { en: 'Precious metals trading company', id: 'Perusahaan perdagangan logam mulia' }, sector: { en: 'Trading', id: 'Perdagangan' }, kind: { en: 'Operations platform', id: 'Platform operasional' },
     challenge: { en: 'Positions, trades and settlements were tracked across scattered spreadsheets.', id: 'Posisi, transaksi, dan settlement tercatat di banyak spreadsheet yang terpisah.' },
     built: { en: 'A system managing positions, trades, counterparties and settlements.', id: 'Sistem untuk mengelola posisi, transaksi, counterparty, dan settlement.' },
@@ -280,7 +280,7 @@ export const cases = [
     q: null, by: '',
   },
   {
-    n: '06', color: COLORS.coral, h: { en: 'Ongoing AI partnership', id: 'Kemitraan AI berkelanjutan' },
+    n: '06', big: { en: 'Every day', id: 'Setiap hari' }, color: COLORS.coral, h: { en: 'Ongoing AI partnership', id: 'Kemitraan AI berkelanjutan' },
     who: 'Dokter Mobil', sector: { en: 'Automotive services', id: 'Layanan otomotif' }, kind: { en: 'AI partnership and consulting', id: 'Kemitraan dan konsultasi AI' },
     challenge: { en: 'Sales data spread across daily exports, with no clear view of repeat customers.', id: 'Data penjualan tersebar di ekspor harian, tanpa gambaran jelas soal pelanggan yang kembali.' },
     built: { en: 'Continuous AI advisory and implementation across operations and sales.', id: 'Pendampingan dan implementasi AI berkelanjutan di operasional dan penjualan.' },
@@ -399,33 +399,36 @@ export const partners: Client[] = [
   { name: 'Denka Robotics', logo: 'denka-robotics.png', w: 147, h: 152, height: 46, color: true },
 ];
 
-/* Founding partners */
+/* Founding partners. social: personal Instagram and LinkedIn URLs; an empty string shows the icon without a link until the URL is filled in. */
 export const team = [
-  { i: 'ES', name: 'Edward Santoso', color: COLORS.blue,
+  { i: 'ES', photo: '/assets/team/edward-santoso.webp', name: 'Edward Santoso', color: COLORS.blue,
     role: { en: 'Founding Partner · Chief AI Officer', id: 'Founding Partner · Chief AI Officer' },
     short: { en: 'Founder of The Seven Percent (500K+ community) and host of the Game of Life podcast. Has trained and advised 300+ companies on bringing AI into their work.', id: 'Founder The Seven Percent (komunitas 500K+) dan host podcast Game of Life. Telah melatih dan mendampingi 300+ perusahaan dalam membawa AI ke pekerjaan sehari-hari.' },
     bio: { en: ['Founder of The Seven Percent (500K+ community) and host of the Game of Life podcast (586K+ YouTube views).', 'Edward has trained and advised 300+ companies on bringing AI into their work, and speaks at events such as Top Coach Indonesia and BrainBoost. He runs his own media business on a team of AI agents.'], id: ['Founder The Seven Percent (komunitas 500K+) dan host podcast Game of Life (586K+ views di YouTube).', 'Edward telah melatih dan mendampingi 300+ perusahaan dalam membawa AI ke pekerjaan sehari-hari, dan menjadi pembicara di berbagai acara seperti Top Coach Indonesia dan BrainBoost. Ia menjalankan bisnis medianya sendiri dengan tim AI agent.'] },
-    links: [['edvvardsantoso.com', 'https://edvvardsantoso.com'], ['@the7percent.co', 'https://www.instagram.com/the7percent.co/']] },
-  { i: 'KE', name: 'Kristian Ekachandra', color: COLORS.green,
-    role: { en: 'Founding Partner · AI Automation & Agents', id: 'Founding Partner · AI Automation & Agents' },
-    short: { en: 'AI solutions builder and creator of @aichandre (49K+ audience). Builds AI automations, WhatsApp chatbots and AI agents; founder of Sambungan.', id: 'AI solutions builder dan kreator @aichandre (audiens 49K+). Membangun otomasi AI, chatbot WhatsApp, dan AI agent; pendiri Sambungan.' },
-    bio: { en: ['AI solutions builder, trainer and creator of @aichandre (49K+ audience across YouTube, Instagram and TikTok; 105+ tutorial videos).', 'Kristian builds AI automations, WhatsApp chatbots, document assistants and AI agents, and founded Sambungan, a WhatsApp Business API and Instagram DM platform. As a Bangkit Academy mentor, he guided 50+ students to a graduation rate above 90%.'], id: ['AI solutions builder, trainer, dan kreator @aichandre (audiens 49K+ di YouTube, Instagram, dan TikTok; 105+ video tutorial).', 'Kristian membangun otomasi AI, chatbot WhatsApp, asisten dokumen, dan AI agent, serta mendirikan Sambungan, platform WhatsApp Business API dan Instagram DM. Sebagai mentor Bangkit Academy, ia membimbing 50+ mahasiswa dengan tingkat kelulusan di atas 90%.'] },
-    links: [['aichandre.com', 'https://aichandre.com']] },
-  { i: 'EW', name: 'Enrico Wikarsa', color: COLORS.amber,
+    links: [['edvvardsantoso.com', 'https://edvvardsantoso.com'], ['@the7percent.co', 'https://www.instagram.com/the7percent.co/']],
+    social: { instagram: '', linkedin: '' } },
+  { i: 'EW', photo: '/assets/team/enrico-wikarsa.webp', name: 'Enrico Wikarsa', color: COLORS.green,
     role: { en: 'Founding Partner · AI-Ready System Architect', id: 'Founding Partner · AI-Ready System Architect' },
     short: { en: 'Former tech investment banker ($115M+ in growth-stage deals). Builds AI systems, ERP integrations and SaaS for manufacturing, distribution and insurance. Holds Anthropic Academy certifications.', id: 'Mantan tech investment banker (transaksi growth-stage senilai $115M+). Membangun sistem AI, integrasi ERP, dan SaaS untuk manufaktur, distribusi, dan asuransi. Bersertifikasi Anthropic Academy.' },
     bio: { en: ['Former tech investment banker at Favour Capital ($115M+ in Series B and C transactions across Southeast Asia).', 'Enrico builds AI systems, ERP integrations and SaaS platforms for manufacturing, distribution and insurance, including InsurAktif. He holds Anthropic Academy certifications and studied Finance at The Chinese University of Hong Kong, Shenzhen.'], id: ['Mantan tech investment banker di Favour Capital (transaksi Series B dan C senilai $115M+ di Asia Tenggara).', 'Enrico membangun sistem AI, integrasi ERP, dan platform SaaS untuk manufaktur, distribusi, dan asuransi, termasuk InsurAktif. Bersertifikasi Anthropic Academy, lulusan Finance dari The Chinese University of Hong Kong, Shenzhen.'] },
-    links: [['enricowikarsa.web.id', 'https://enricowikarsa.web.id']] },
-  { i: 'RM', name: 'Rizki Malik', color: COLORS.coral,
+    links: [['enricowikarsa.com', 'https://enricowikarsa.com']],
+    social: { instagram: '', linkedin: '' } },
+  { i: 'KE', photo: '/assets/team/kristian-ekachandra.webp', name: 'Kristian Ekachandra', color: COLORS.amber,
+    role: { en: 'Founding Partner · AI Automation & Agents', id: 'Founding Partner · AI Automation & Agents' },
+    short: { en: 'AI solutions builder and creator of @aichandre (49K+ audience). Builds AI automations, WhatsApp chatbots and AI agents; founder of Sambungan.', id: 'AI solutions builder dan kreator @aichandre (audiens 49K+). Membangun otomasi AI, chatbot WhatsApp, dan AI agent; pendiri Sambungan.' },
+    bio: { en: ['AI solutions builder, trainer and creator of @aichandre (49K+ audience across YouTube, Instagram and TikTok; 105+ tutorial videos).', 'Kristian builds AI automations, WhatsApp chatbots, document assistants and AI agents, and founded Sambungan, a WhatsApp Business API and Instagram DM platform. As a Bangkit Academy mentor, he guided 50+ students to a graduation rate above 90%.'], id: ['AI solutions builder, trainer, dan kreator @aichandre (audiens 49K+ di YouTube, Instagram, dan TikTok; 105+ video tutorial).', 'Kristian membangun otomasi AI, chatbot WhatsApp, asisten dokumen, dan AI agent, serta mendirikan Sambungan, platform WhatsApp Business API dan Instagram DM. Sebagai mentor Bangkit Academy, ia membimbing 50+ mahasiswa dengan tingkat kelulusan di atas 90%.'] },
+    links: [['aichandre.com', 'https://aichandre.com']],
+    social: { instagram: '', linkedin: '' } },
+  { i: 'RM', photo: '/assets/team/rizki-malik.webp', name: 'Rizki Malik', color: COLORS.coral,
     role: { en: 'Founding Partner · AI Creative & Marketing Specialist', id: 'Founding Partner · AI Creative & Marketing Specialist' },
     short: { en: 'AI trainer and creator known as Malikustik. Has produced AI content and product videos for 21 clients and brands, and builds AI agents for business teams.', id: 'AI trainer dan kreator yang dikenal sebagai Malikustik. Telah memproduksi konten dan video produk berbasis AI untuk 21 klien dan brand, serta membangun AI agent untuk tim bisnis.' },
     bio: { en: ['AI trainer, coach and content creator known as Malikustik (14K+ Instagram followers).', 'Rizki has produced AI content and product videos for 21 clients and brands, including Top Coach Indonesia and IT’s Buah, and built a five-agent AI virtual office for MOC Group. He created an AI content e-course on Kuncie and was part of the AIU team for the Claude for Legal Professionals workshop at Assegaf Hamzah & Partners.'], id: ['AI trainer, coach, dan kreator konten yang dikenal sebagai Malikustik (14K+ followers Instagram).', 'Rizki telah memproduksi konten dan video produk berbasis AI untuk 21 klien dan brand, termasuk Top Coach Indonesia dan IT’s Buah, serta membangun AI virtual office berisi lima AI agent untuk MOC Group. Ia membuat e-course konten AI di Kuncie dan menjadi bagian dari tim AIU untuk workshop Claude untuk Profesional Hukum di Assegaf Hamzah & Partners.'] },
-    links: [['malikustik.id', 'https://malikustik.id']] },
+    links: [['malikustik.id', 'https://malikustik.id']],
+    social: { instagram: '', linkedin: '' } },
 ];
 export const teamLine: L = { en: 'Four partners, one job: make AI matter to your business, and make sure it works.', id: 'Empat mitra, satu tugas: memastikan AI berdampak bagi bisnis Anda, dan benar-benar berjalan.' };
 
 export const story = [
-  { y: '2023', t: { en: 'Edward Santoso’s first "hire" at The Seven Percent was a $20 ChatGPT subscription. It saved him four hours a day.', id: '"Karyawan" pertama Edward Santoso di The Seven Percent adalah langganan ChatGPT seharga $20, yang menghemat empat jam kerjanya setiap hari.' } },
   { y: '2025', t: { en: 'Edward Santoso, Kristian Ekachandra, Enrico Wikarsa and Rizki Malik found AI University & Agency.', id: 'Edward Santoso, Kristian Ekachandra, Enrico Wikarsa, dan Rizki Malik mendirikan AI University & Agency.' } },
   { y: '2025 to 2026', t: { en: 'AIU builds custom AI and ERP systems for manufacturing, chemical, insurance and automotive businesses.', id: 'AIU membangun sistem AI dan ERP khusus untuk bisnis manufaktur, kimia, asuransi, dan otomotif.' } },
   { y: '2026', t: { en: 'AIU’s training scales to 300+ companies, including Pertamina International Shipping, MDS Retailing (Matahari), Manulife and Allianz agencies, and Assegaf Hamzah & Partners.', id: 'Pelatihan AIU menjangkau 300+ perusahaan, termasuk Pertamina International Shipping, MDS Retailing (Matahari), agensi Manulife dan Allianz, serta Assegaf Hamzah & Partners.' } },

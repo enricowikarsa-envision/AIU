@@ -2,9 +2,11 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { t, r, wa, type Lang } from '../i18n/ui';
-import { industries, alsoWorking, cases, trainingResults, trainedAcross, ownProof, COLORS } from '../data/site';
+import Num from '../components/Num.astro';
 import ClientStrip from '../components/ClientStrip.astro';
+import { icon, INDUSTRY_ICONS } from '../data/icons';
+import { t, r, wa, type Lang } from '../i18n/ui';
+import { industries, alsoWorking, clients, cases, trainingResults, trainedAcross, ownProof, COLORS } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -22,7 +24,7 @@ const C = {
     challenge: 'Challenge', built: 'What we built', result: 'Result',
     trH: 'Training results', acrossH: 'Training across industries',
     ownH: 'Our own proof: an AI agent office',
-    clientsH: 'Trusted by teams at',
+    clientsH: 'Trusted by teams at', of: 'of', caseL: 'Case', story: 'Story',
   },
   id: {
     title: 'Industri dan studi kasus · AI untuk bisnis Indonesia | AIU',
@@ -37,7 +39,7 @@ const C = {
     challenge: 'Tantangan', built: 'Yang kami bangun', result: 'Hasil',
     trH: 'Hasil pelatihan', acrossH: 'Pelatihan lintas industri',
     ownH: 'Bukti dari bisnis kami sendiri: kantor AI agent',
-    clientsH: 'Dipercaya oleh tim di',
+    clientsH: 'Dipercaya oleh tim di', of: 'dari', caseL: 'Kasus', story: 'Cerita',
   },
 }[lang];
 const name = (w: any) => (typeof w === 'string' ? w : w[lang]);
@@ -45,25 +47,27 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
 const lightOf: Record<string, number> = { [COLORS.blue]: 0, [COLORS.green]: 1, [COLORS.amber]: 2, [COLORS.coral]: 3 };
 ---
 <Base lang={lang} title={C.title} description={C.desc} route="industries">
-  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} light={1} ph2="#d9533f">
+  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="content" light={2} ph2="#d9533f" tex="dotgrid" seed={1}>
     <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
     <a class="btn btn--ghost" href="#cases">{C.cases}</a>
   </PageHero>
 
-  <section class="sec sec--tight" style="border-bottom:1px solid var(--line)">
-    <div class="wrap jumpnav">
-      <span class="mono" style="margin-right:.6rem">{C.jump}</span>
-      {industries.map((ind) => <a class="btn btn--ghost" href={`#${ind.key}`}><span class="dot" style={`background:${ind.color}`}></span>{ind.name[lang]}</a>)}
-      <a class="btn btn--ghost" href="#cases">{C.cases}</a>
-    </div>
-  </section>
-
-  <section class="sec" style="padding-top:clamp(1rem,3vw,2rem)">
+  <section class="sec" id="sectors" style="scroll-margin-top:4.5rem">
     <div class="wrap">
+      <div class="isel" data-isel data-sc-in>
+        <div class="isel__list" role="tablist" aria-label={C.label} aria-orientation="vertical">
+          {industries.map((ind, i) => (
+            <button type="button" role="tab" id={`it-${ind.key}`} aria-controls={ind.key} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} style={`--c:${ind.color}`}>
+              <Fragment set:html={icon(INDUSTRY_ICONS[ind.key])} /><span>{ind.name[lang]}</span>
+            </button>
+          ))}
+        </div>
+        <div class="isel__panels">
       {industries.map((ind, i) => (
-        <article class="iblock2" id={ind.key} data-light={lightOf[ind.color]} data-sc-in>
-          <div>
-            <span class="mono"><span class="dot" style={`background:${ind.color}`}></span>0{i + 1}</span>
+        <article class="isel__panel iblock2" id={ind.key} role="tabpanel" aria-labelledby={`it-${ind.key}`} data-light={lightOf[ind.color]} hidden={i !== 0} style={`--c:${ind.color}`}>
+          <div class="isel__top">
+            <div class="isel__icon" set:html={icon(INDUSTRY_ICONS[ind.key], 0.8)}></div>
+            <span class="mono">0{i + 1} {C.of} 08</span>
             <h2 class="d-lg">{ind.name[lang]}</h2>
             <p class="tagline">{ind.tag[lang]}</p>
           </div>
@@ -77,6 +81,8 @@ const lightOf: Record<string, number> = { [COLORS.blue]: 0, [COLORS.green]: 1, [
           </div>
         </article>
       ))}
+        </div>
+      </div>
     </div>
   </section>
 
@@ -95,22 +101,21 @@ const lightOf: Record<string, number> = { [COLORS.blue]: 0, [COLORS.green]: 1, [
   <section class="sec" id="cases" style="scroll-margin-top:4rem">
     <div class="wrap">
       <div class="head2" data-sc-in><h2 class="d-lg">{C.casesH}</h2><p>{C.casesP}</p></div>
-      <div style="margin-top:2.5rem">
-        {cases.map((c) => (
-          <article class="case2" data-light={lightOf[c.color]} data-sc-in>
-            <div>
-              <div class="case__n" style={`color:${c.color}`}>{c.n}</div>
-              <p class="mono" style="margin-top:1rem">{c.sector[lang]}</p>
+      <div class="cstack" data-stack>
+        {cases.map((c, i) => (
+          <article class="ccard" data-light={lightOf[c.color]} style={`--i:${i};--c:${c.color}`} data-ccard>
+            <div class:list={['ccard__big', { 'ccard__big--dark': c.color === COLORS.amber, 'ccard__big--long': c.big[lang].length > 4 }]}>
+              <span class="mono">{C.caseL} {c.n}</span>
+              <div><b>{c.big[lang]}</b><h3>{c.h[lang]}</h3></div>
             </div>
-            <div>
-              <h3 class="d-md">{c.h[lang]}</h3>
+            <div class="ccard__body">
+              <p class="mono">{c.sector[lang]}</p>
               <p class="meta"><span>{name(c.who)}</span><span>{c.kind[lang]}</span></p>
-              <div class="case__grid">
-                <div><h4 class="mono" style="margin:0 0 .5rem">{C.challenge}</h4><p>{c.challenge[lang]}</p></div>
-                <div><h4 class="mono" style="margin:0 0 .5rem">{C.built}</h4><p>{c.built[lang]}</p></div>
-                <div><h4 class="mono" style="margin:0 0 .5rem">{C.result}</h4><p>{c.result[lang]}</p></div>
+              <div class="ccard__flip" role="tablist" aria-label={C.story}>
+                {[C.challenge, C.built, C.result].map((l, k) => <button type="button" role="tab" id={`cs${i}-${k}`} aria-controls={`cp${i}-${k}`} aria-selected={k === 0 ? 'true' : 'false'} tabindex={k === 0 ? 0 : -1}>{l}</button>)}
               </div>
-              {c.q && <blockquote class="quote" style="margin-top:1.6rem"><p>"{c.q[lang]}"</p><cite>{c.by}</cite></blockquote>}
+              {[c.challenge, c.built, c.result].map((x, k) => <p class="ccard__txt" id={`cp${i}-${k}`} role="tabpanel" aria-labelledby={`cs${i}-${k}`} hidden={k !== 0}>{x[lang]}</p>)}
+              {c.q && <blockquote class="quote"><p>"{c.q[lang]}"</p><cite>{c.by}</cite></blockquote>}
             </div>
           </article>
         ))}
@@ -136,19 +141,14 @@ const lightOf: Record<string, number> = { [COLORS.blue]: 0, [COLORS.green]: 1, [
     <div class="wrap split">
       <h2 class="d-lg" data-sc-in>{C.ownH}</h2>
       <div data-sc-in>
-        <div class="statrow" style="--cols:3">{ownProof.stats.map((s) => <div><b>{s.n}</b><span>{s.l[lang]}</span></div>)}</div>
+        <div class="statrow" style="--cols:3">{ownProof.stats.map((s) => <div><b><Num v={s.n} /></b><span>{s.l[lang]}</span></div>)}</div>
         <p class="lede" style="margin-top:1.6rem">{ownProof.text[lang]}</p>
         <a class="svc__more" style="display:inline-block" href="https://www.instagram.com/the7percent.co/" rel="noopener">@the7percent.co</a>
       </div>
     </div>
   </section>
 
-  <section class="sec sec--tight" style="border-top:1px solid var(--line)">
-    <div class="wrap" data-sc-in>
-      <span class="mono">{C.clientsH}</span>
-      <ClientStrip label={C.clientsH} style="border-top:0;padding-top:.8rem;margin-top:0" />
-    </div>
-  </section>
+  <ClientStrip lang={lang} />
 
   <CtaBand lang={lang} />
 </Base>

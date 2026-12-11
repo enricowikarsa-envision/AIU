@@ -1,11 +1,22 @@
 ---
-// Logo strip (clients by default, or any list such as partners): colour logos as they are, white-only logos rendered grey, then names that have no logo yet.
-import { clients, type Client } from '../data/site';
-interface Props { label: string; style?: string; items?: Client[] }
-const { label, style, items = clients } = Astro.props;
+// Client logos drifting slowly above the footer (static and wrapped under reduced motion).
+// Colour logos show as they are, white-only files are rendered grey, names without a logo show as text.
+import { clients } from '../data/site';
+import type { Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const label = { en: 'Trusted by teams at', id: 'Dipercaya oleh tim di' }[lang];
+const cls = (color?: boolean) => `logos__img${color ? ' logos__img--color' : ''}`;
 ---
-<ul class="logos" aria-label={label} style={style}>
-  {items.map((c) => c.logo
-    ? <li class={`logos__img${c.color ? ' logos__img--color' : ''}`} style={`--h:${c.height ?? 24}px`}><img src={`/assets/clients/${c.logo}`} width={c.w} height={c.h} alt={c.name} loading="lazy" decoding="async" /></li>
-    : <li>{c.name}</li>)}
-</ul>
+<section class="strip" aria-label={label}>
+  <div class="wrap"><span class="mono">{label}</span></div>
+  <div class="strip__win">
+    <div class="strip__row">
+      <ul>{clients.map((c) => c.logo
+        ? <li class={cls(c.color)} style={`--h:${c.height ?? 24}px`}><img src={`/assets/clients/${c.logo}`} width={c.w} height={c.h} alt={c.name} decoding="async" /></li>
+        : <li>{c.name}</li>)}</ul>
+      <ul aria-hidden="true">{clients.map((c) => c.logo
+        ? <li class={cls(c.color)} style={`--h:${c.height ?? 24}px`}><img src={`/assets/clients/${c.logo}`} width={c.w} height={c.h} alt="" decoding="async" /></li>
+        : <li>{c.name}</li>)}</ul>
+    </div>
+  </div>
+</section>

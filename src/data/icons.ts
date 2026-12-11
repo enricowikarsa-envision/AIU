@@ -1,0 +1,22 @@
+// Line icons (24x24, stroke). Each path carries pathLength="1" so CSS can draw it in.
+export const ICONS: Record<string, string> = {
+  person: '<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c0-4 3.3-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/>',
+  doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 15.5h6"/>',
+  ban: '<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',
+  shield: '<path d="M12 3l8 3v6c0 4.8-3.4 8-8 9-4.6-1-8-4.2-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  lock: '<rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 017 0v3"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6.5l2.5 2.5M14 8.5l2 2"/>',
+  scale: '<path d="M12 4v16M6 20h12M5 7h14M7.5 7L4.5 13a3 3 0 006 0zM16.5 7l-3 6a3 3 0 006 0z"/>',
+  ship: '<path d="M3 16l2 4h14l2-4zM6 16V10h12v6M12 10V4M9 6.5h6"/>',
+  bag: '<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/>',
+  factory: '<path d="M3 20V10l5.5 3.5V10l5.5 3.5V5h6.5v15z"/><path d="M3 20h18"/>',
+  truck: '<path d="M2 6.5h11v9.5H2zM13 10h4.5l3.5 3.5V16h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+  heart: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.3a4.3 4.3 0 017.5 2.5C19.5 15.4 12 20 12 20z"/>',
+  instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>',
+  linkedin: '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16.5M8 7.6h.01M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6v3.5"/>',
+  car: '<path d="M3.5 16v-4l2.2-5h12.6l2.2 5v4z"/><path d="M3.5 16v2.5h3V16M17.5 16v2.5h3V16M7 12.5h.01M17 12.5h.01"/>',
+};
+export const icon = (k: string, sw = 1.4) =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${(ICONS[k] || '').replace(/<(path|circle|rect)/g, '<$1 pathLength="1"')}</svg>`;
+export const TRUST_ICONS = ['person', 'doc', 'ban', 'shield', 'lock', 'key'];
+export const INDUSTRY_ICONS: Record<string, string> = { insurance: 'shield', legal: 'scale', energy: 'ship', retail: 'bag', manufacturing: 'factory', trading: 'truck', healthcare: 'heart', automotive: 'car' };

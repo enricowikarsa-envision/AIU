@@ -33,7 +33,7 @@ npm run build    # must finish with no errors before any push
 - `src/styles/global.css`: homepage (scroll-craft) styles and the live texture rules; `site.css`: inner pages (nav, drawer, footer, page hero, FAQ accordion, blog, legal); `fonts.css`: self-hosted Geist (OFL, `public/fonts`).
 - `public/sc/scrollcraft.js|css`: scroll engine. Do not edit; drive it with data attributes (`data-sc-act="pin|pan|flow"`, `data-sc-span`, `data-sc-cue`, `data-sc-kinetic`, `data-sc-pan`, `data-sc-reveal`, `data-sc-parallax`, `data-sc-count`, `data-sc-in`, `data-sc-stagger`, `data-sc-magnet`, `data-sc-drift`). It publishes `--sc-p` (0 to 1) per act.
 - `public/sc/bgfx.js`: live WebGL background textures (see below).
-- `public/assets`: transparent marble statue WebPs (hero, training, automation, content, advisory) and the logo SVG.
+- `public/assets`: transparent marble statue WebPs (hero, training, automation, content, advisory) and the logo SVG; `public/assets/team`: transparent founding partner cutouts (720x960 WebP), referenced by `photo` in `team`.
 
 ## Design rules (AIU Design System)
 
@@ -58,9 +58,22 @@ Attributes: `data-bg="#hex"` base colour, `data-night` dark mode, `data-seed="n"
 | `smear` | soft corrupted gradient (torn horizontal bands, faint scanlines) | Hero (heals on scroll), AI opportunity score (stays softly corrupted) |
 | `stipple` | stippled gradient, light | Method cards 01 to 06 (frosted panel behind "You leave with") |
 | `prism` | prism light, light version | Capability block (`.night.night--light`) |
-| `fluteprism` | fluted glass with prism edges | not used now (tried on The gap and the method cards, reverted) |
+| `fluteprism` | fluted glass with prism edges | Blog hero and article header |
+| `fluted` | fluted glass | Services hero |
+| `dotgrid` | square dot grid | Industries hero |
+
+Inner pages: every `PageHero` takes `tex` (stipple on Training, fluted on Services, dotgrid on Industries, prism on About, fluteprism on Blog) with `data-layout="hero"`, which keeps the colour behind the statue; `.ph__veil` keeps the headline and buttons readable. `data-layout="panel"` puts colour in the corners (the light Data and trust section).
 
 The Gap section has no texture by request. The principles section has a soft AIU wordmark silhouette (`.prin__marks .m1`): two thirds of the section height, anchored bottom right, about 6.5% opacity.
+
+## Inner page components (December 2026, branch inner-pages-v2)
+
+- `public/sc/inner.js`: stacking cards (`[data-stack]`), the Training program builder (`form[data-mb]`, submits `?m=01&m=04&f=2` to the proposal form, which prefills modules and format), the Services stage stepper (`[data-stepper]`, a pinned act), the Industries selector (`[data-isel]`, deep links like `/industries#legal` still work), case study story tabs, and icons that draw in.
+- `TrustGrid.astro`: Data and trust, light prism, used on Services `#trust` and About commitments. `ClientStrip.astro`: client names drifting above the CTA band on Training, Services, Industries and About (swap in logos when the files arrive). `Num.astro`: count-up numbers. Line icons live in `src/data/icons.ts`.
+- About: the University and Agency words merge into the AIU wordmark (pinned, CSS driven by `--sc-p`), then the story timeline moves sideways (`data-sc-act="pan"`; starts at 2025, the 2023 entry was removed by request). Founding partners are four tall cards with the large photo on top (2 per row under 1100px, 1 under 600px); each shows Instagram and LinkedIn icons next to the website link, from `social` in `team` (empty URL = icon shown without a link).
+- Cases have a short headline figure `big` in `site.ts`, taken from each case's stated result.
+- Blog articles take an optional `cover` and `coverAlt` (see WRITING.md).
+- Reduced motion: stacking becomes a plain list, the merge and timeline lay out statically, the strip stops.
 
 ## Content status
 
@@ -68,12 +81,13 @@ Confirmed by Enrico (December 2026): headline numbers (300+, 1,000+, 59+, 7 citi
 
 Still Claude-written drafts: service line "typical start", "who it is for" and "how it is delivered" lines, the combos, the homepage gap and symptom copy. Privacy policy and terms are templates (they cite UU No. 27 Tahun 2022), not legal advice; the entity name should change once the PT is incorporated (January 2027).
 
-Placeholders still to replace: team initials instead of photos. Client strip (`src/components/ClientStrip.astro`, data in `clients` in `src/data/site.ts`, files in `public/assets/clients`, from the enrico-website repo and Enrico's uploads): 22 logos with a per-logo display `height` so they look even, all in full colour (`color: true`; the CSS grey treatment for white-only files stays available). One Vision's silver-on-black logo is shown dark on a transparent background. Added as clients in December 2026, confirmed by Enrico: Menara Santosa, Pertamina, Coursera, PT Sagateknindo Sejati, PT Istana Karang Laut, Folago. Ecosystem partners (not clients) are a separate `partners` list, shown only on the About page (`#partners`, same component with `items`): Exabytes, Hostinger, IDMC (powered by svo.ai; its white logo is shown with dark letters and the colour svo.ai mark) and Denka Robotics.
+Placeholders still to replace: founding partner Instagram and LinkedIn URLs (`social` in `team`, `src/data/site.ts`).
+
+Client logos: data in `clients` in `src/data/site.ts`, rendered by `src/components/ClientStrip.astro` (the drifting strip above the footer on About, Industries, Services and Training) and `src/components/LogoRow.astro` (static row on Home, and the partners row on About); files in `public/assets/clients`, files in `public/assets/clients`, from the enrico-website repo and Enrico's uploads. 22 logos with a per-logo display `height` so they look even, all in full colour (`color: true`; the CSS grey treatment for white-only files stays available). One Vision's silver-on-black logo is shown dark on a transparent background. Added as clients in December 2026, confirmed by Enrico: Menara Santosa, Pertamina, Coursera, PT Sagateknindo Sejati, PT Istana Karang Laut, Folago. Ecosystem partners (not clients) are a separate `partners` list, shown only on the About page (`#partners`, same component with `items`): Exabytes, Hostinger, IDMC (powered by svo.ai; its white logo is shown with dark letters and the colour svo.ai mark) and Denka Robotics.
 
 ## Open items
 
 - Custom domain: then update `site` in `astro.config.mjs`, `public/robots.txt` and `public/llms.txt`.
-- Real team photos.
 - Optional: Vercel Analytics.
 
 ## Working with Enrico

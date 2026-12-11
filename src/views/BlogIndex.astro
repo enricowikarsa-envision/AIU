@@ -14,17 +14,20 @@ const C = {
 }[lang];
 ---
 <Base lang={lang} title={C.title} description={C.desc} route="blog">
-  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} light={2} ph2="#2f56d9" />
+  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} light={2} ph2="#2f56d9" tex="fluteprism" seed={5} />
   <section class="sec">
     <div class="wrap">
       {list.length === 0 ? <p class="empty">{C.empty}</p> : (
         <div class="posts">
           {list.map((p, i) => (
-            <a class:list={['post-card', { 'post-card--lead': i === 0 }]} href={postUrl(p)} data-sc-in>
+            <a class:list={['post-card', { 'post-card--lead': i === 0, 'post-card--img': p.data.cover }]} href={postUrl(p)} data-sc-in>
+              {p.data.cover && <span class="post-card__img"><img src={p.data.cover} alt={p.data.coverAlt ?? ''} width="1600" height="900" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /></span>}
+              <span class="post-card__body">
               <span class="meta"><span>{fmtDate(p.data.date, lang)}</span><span>{readMinutes(p)} {u.minRead}</span>{p.data.tags.slice(0, 2).map((tg) => <span>{tg}</span>)}</span>
               <h2>{p.data.title}</h2>
               <p>{p.data.description}</p>
               <span class="meta" style="color:var(--blue)">{u.readMore} →</span>
+              </span>
             </a>
           ))}
         </div>

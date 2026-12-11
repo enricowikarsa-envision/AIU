@@ -1,0 +1,12 @@
+---
+// Static row of logos (clients by default, or any list such as partners): colour logos as they are,
+// white-only logos rendered grey, then names that have no logo yet. The drifting version is ClientStrip.
+import { clients, type Client } from '../data/site';
+interface Props { label: string; style?: string; items?: Client[] }
+const { label, style, items = clients } = Astro.props;
+---
+<ul class="logos" aria-label={label} style={style}>
+  {items.map((c) => c.logo
+    ? <li class={`logos__img${c.color ? ' logos__img--color' : ''}`} style={`--h:${c.height ?? 24}px`}><img src={`/assets/clients/${c.logo}`} width={c.w} height={c.h} alt={c.name} loading="lazy" decoding="async" /></li>
+    : <li>{c.name}</li>)}
+</ul>

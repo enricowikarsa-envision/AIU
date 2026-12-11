@@ -4,7 +4,7 @@ import Lit from '../components/Lit.astro';
 import Logo from '../components/Logo.astro';
 import { t, r, wa, WA, WA_DISPLAY, type Lang } from '../i18n/ui';
 import { pillars, stages, levels, industries, principles, team, faqCore, stats, statsNote, results, ownership } from '../data/site';
-import ClientStrip from '../components/ClientStrip.astro';
+import LogoRow from '../components/LogoRow.astro';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -145,7 +145,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
       {stats.map((st) => { const m = st.n[lang].match(/^([\d.,]+)(.*)$/); return <div class="proof__item"><span class="proof__n">{m && !m[1].includes('.') ? <span data-sc-count={`0 ${m[1]}`}>{m[1]}</span> : <span>{m ? m[1] : st.n[lang]}</span>}{m ? m[2] : ''}</span><span class="proof__l">{st.l[lang]}</span></div>; })}
     </div>
     <p class="proof__note">{statsNote[lang]}</p>
-    <ClientStrip label={C.clientsLabel} />
+    <LogoRow label={C.clientsLabel} />
   </div>
 </section>
 
@@ -293,7 +293,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
   <div class="wrap">
     <div class="head2" data-sc-in><h2 class="d-lg" style="max-width:50rem">{C.teamH}</h2><p><a class="btn btn--ghost" href={r('about', lang)}>{C.teamMore}</a></p></div>
     <div class="team__grid" data-sc-in data-sc-stagger="60">
-      {team.map((m) => <div class="person"><div class="person__tile" style={`--pc:${m.color}`} aria-hidden="true">{m.i}</div><h3>{m.name}</h3><p>{m.role[lang]}</p><p class="person__bio">{m.short[lang]}</p></div>)}
+      {team.map((m) => <div class="person"><div class="person__tile person__tile--photo" style={`--pc:${m.color}`}><img src={m.photo} alt={m.name} width="720" height="960" loading="lazy" decoding="async" /></div><h3>{m.name}</h3><p>{m.role[lang]}</p><p class="person__bio">{m.short[lang]}</p></div>)}
     </div>
   </div>
 </section>
