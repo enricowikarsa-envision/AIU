@@ -5,19 +5,43 @@ import CtaBand from '../components/CtaBand.astro';
 import { render } from 'astro:content';
 import { t, r, type Lang } from '../i18n/ui';
 import { postUrl, readMinutes, fmtDate, translationOf, type Post } from '../lib';
+import { team } from '../data/site';
 
 const { post } = Astro.props as { post: Post };
 const lang: Lang = post.id.startsWith('id/') ? 'id' : 'en';
 const u = t(lang);
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const tr = await translationOf(post);
 const self = postUrl(post);
 const enPath = lang === 'en' ? self : tr ? postUrl(tr) : r('blog', 'en');
 const idPath = lang === 'id' ? self : tr ? postUrl(tr) : r('blog', 'id');
 const site = Astro.site!.origin;
-const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), dateModified: (post.data.updated ?? post.data.date).toISOString(), inLanguage: lang === 'en' ? 'en' : 'id-ID', author: { '@type': 'Organization', name: post.data.author === 'AIU' ? 'AI University & Agency' : post.data.author }, publisher: { '@id': `${site}/#org` }, mainEntityOfPage: new URL(self, site).href, image: post.data.cover ? new URL(post.data.cover, site).href : `${site}/og.png`, keywords: post.data.tags.join(', ') };
+const member = team.find((m) => m.name === post.data.author);
+const aboutTeam = `${r('about', lang)}#team`;
+const author = member
+  ? { '@type': 'Person', '@id': `${site}/about#${member.name.toLowerCase().replace(/ /g, '-')}`, name: member.name, jobTitle: member.role.en, url: new URL(aboutTeam, site).href, image: new URL(member.photo, site).href, sameAs: member.links.map((l) => l[1]), worksFor: { '@id': `${site}/#org` } }
+  : { '@type': 'Organization', name: post.data.author === 'AIU' ? 'AI University & Agency' : post.data.author };
+const url = new URL(self, site).href;
+const words = (post.body ?? '').split(/\s+/).filter(Boolean).length;
+const faq = post.data.faq;
+// section tracker: the opening, every H2, then the FAQ
+const opens = /^\s*\*\*(Short answer|Jawaban singkat):\*\*/.test(post.body ?? '');
+const toc = [
+  { id: 'intro', text: opens ? u.shortAnswer : u.intro },
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text })),
+  ...(faq.length ? [{ id: 'faq', text: u.faqH }] : []),
+];
+const ld: object[] = [
+  { '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': `${url}#article`, headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), dateModified: (post.data.updated ?? post.data.date).toISOString(), inLanguage: lang === 'en' ? 'en' : 'id-ID', author, publisher: { '@id': `${site}/#org` }, mainEntityOfPage: url, isPartOf: { '@type': 'Blog', name: 'AIU Blog', url: new URL(r('blog', lang), site).href }, image: post.data.cover ? new URL(post.data.cover, site).href : `${site}/og.png`, keywords: post.data.tags.join(', '), articleSection: post.data.tags[0], wordCount: words },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: u.home, item: new URL(lang === 'en' ? '/' : '/id', site).href },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: new URL(r('blog', lang), site).href },
+    { '@type': 'ListItem', position: 3, name: post.data.title, item: url },
+  ] },
+];
+if (faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 ---
-<Base lang={lang} title={`${post.data.title} | AIU`} description={post.data.description} route="blog" enPath={enPath} idPath={idPath} jsonld={[ld]} ogType="article" ogImage={post.data.cover}>
+<Base lang={lang} title={`${post.data.title} | AIU`} description={post.data.description} route="blog" enPath={enPath} idPath={idPath} jsonld={ld} ogType="article" ogImage={post.data.cover}>
   <section class="ph ph--tex" data-light="0" style="min-height:0">
     <div class="ph__bg"><Aura n={3} /><canvas class="bgfx" data-bgfx="fluteprism" data-layout="hero" data-bg="#f1f0ec" data-seed="5" aria-hidden="true"></canvas></div>
     <div class="ph__veil" aria-hidden="true"></div>
@@ -26,17 +50,63 @@ const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline:
         <a class="mono" href={r('blog', lang)} style="color:#3b3a35">← {u.allPosts}</a>
         <h1 class="d-lg">{post.data.title}</h1>
         <p class="desc">{post.data.description}</p>
-        <p class="meta" style="margin-top:1.4rem"><span>{fmtDate(post.data.date, lang)}</span><span>{readMinutes(post)} {u.minRead}</span><span>{post.data.author}</span></p>
+        <p class="meta" style="margin-top:1.4rem"><span><time datetime={post.data.date.toISOString().slice(0, 10)}>{fmtDate(post.data.date, lang)}</time></span>{post.data.updated && <span>{u.updated} <time datetime={post.data.updated.toISOString().slice(0, 10)}>{fmtDate(post.data.updated, lang)}</time></span>}<span>{readMinutes(post)} {u.minRead}</span><span>{member ? <a href={aboutTeam} rel="author">{member.name}</a> : post.data.author}</span></p>
         {tr && <p style="margin-top:1rem"><a class="btn btn--ghost" href={postUrl(tr)} lang={lang === 'en' ? 'id' : 'en'}>{u.otherLang}</a></p>}
       </div>
     </div>
   </section>
   {post.data.cover && <figure class="post-cover wrap"><img src={post.data.cover} alt={post.data.coverAlt ?? ''} width="1600" height="900" decoding="async" /></figure>}
   <section class="sec">
-    <div class="wrap">
-      <article class="prose"><Content /></article>
+    <div class="wrap article-layout">
+      <div class="article-main">
+      <article class="prose" id="intro"><Content />
+        {faq.length > 0 && (
+          <section class="article-faq" aria-labelledby="faq">
+            <h2 id="faq">{u.faqH}</h2>
+            <div class="faq">{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+          </section>
+        )}
+      </article>
       {post.data.tags.length > 0 && <div class="tags">{post.data.tags.map((tg) => <span>{tg}</span>)}</div>}
+      </div>
+      {toc.length > 2 && (
+        <nav class="toc" aria-label={u.onPage}>
+          <ol>{toc.map((s) => <li><a href={`#${s.id}`} data-toc={s.id}><i aria-hidden="true"></i><span>{s.text}</span></a></li>)}</ol>
+        </nav>
+      )}
     </div>
   </section>
   <CtaBand lang={lang} />
+  <script>
+    // section tracker: highlight the section whose heading last crossed 30% of the viewport
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a[data-toc]')];
+    const targets = links.map((a) => document.getElementById(a.dataset.toc!)).filter(Boolean) as HTMLElement[];
+    if (links.length && targets.length === links.length) {
+      let current = -1;
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const line = window.innerHeight * 0.3;
+        let i = 0;
+        for (let k = 1; k < targets.length; k++) if (targets[k].getBoundingClientRect().top <= line) i = k;
+        // at the very bottom of the page, the last section wins
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+          const last = targets[targets.length - 1].getBoundingClientRect().top;
+          if (last < window.innerHeight) i = targets.length - 1;
+        }
+        if (i === current) return;
+        current = i;
+        links.forEach((a, k) => {
+          a.classList.toggle('is-active', k === i);
+          a.classList.toggle('is-past', k < i);
+          if (k === i) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      };
+      const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', onScroll);
+      update();
+    }
+  </script>
 </Base>

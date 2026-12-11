@@ -19,6 +19,8 @@ const blog = defineCollection({
     // optional cover image in public/blog/, e.g. "/blog/why-ai-pilots-stall.webp" (1600x900 recommended)
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
+    // optional FAQ shown at the end of the article and published as FAQPage structured data
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
   }),
 });
 

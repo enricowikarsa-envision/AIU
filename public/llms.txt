@@ -15,6 +15,11 @@ Results include: Top Coach Indonesia (up to 15x team productivity after training
 - [Request a training proposal](https://aiuna.vercel.app/proposal)
 - [Blog](https://aiuna.vercel.app/blog)
 
+## Articles (English)
+- [How to choose an AI training format for your company](https://aiuna.vercel.app/blog/choosing-an-ai-training-format): keynote vs half-day workshop vs 1-day vs 2-day intensive, with real program examples
+- [What to prepare before your company's AI training](https://aiuna.vercel.app/blog/before-ai-training-starts): a 7-point checklist for HR, L&D and department heads
+- [Why most AI pilots stall, and what makes them stick](https://aiuna.vercel.app/blog/why-ai-pilots-stall): three things that decide whether an AI pilot survives
+
 ## Halaman (Bahasa Indonesia)
 - [Beranda](https://aiuna.vercel.app/id)
 - [Pelatihan](https://aiuna.vercel.app/id/pelatihan)
@@ -23,3 +28,8 @@ Results include: Top Coach Indonesia (up to 15x team productivity after training
 - [Tentang](https://aiuna.vercel.app/id/tentang)
 - [Minta proposal pelatihan](https://aiuna.vercel.app/id/proposal)
 - [Blog](https://aiuna.vercel.app/id/blog)
+
+## Artikel (Bahasa Indonesia)
+- [Cara memilih format pelatihan AI untuk perusahaan Anda](https://aiuna.vercel.app/id/blog/memilih-format-pelatihan-ai)
+- [Apa yang perlu disiapkan sebelum pelatihan AI di perusahaan Anda](https://aiuna.vercel.app/id/blog/persiapan-sebelum-pelatihan-ai)
+- [Mengapa banyak pilot AI mandek, dan apa yang membuatnya bertahan](https://aiuna.vercel.app/id/blog/mengapa-pilot-ai-mandek)
