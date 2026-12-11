@@ -110,12 +110,10 @@ a { text-decoration: none; }
 .logos li { margin: 0; }
 .logos__img { display: flex; align-items: center; }
 /* White-only logo files: brightness(0) makes them ink, opacity brings them to the grey of the names. Colour logos show as they are. */
-.logos__img img { display: block; width: auto; height: 24px; filter: brightness(0); opacity: .5; transition: opacity 200ms var(--sc-ease-out); }
-.logos__img--square img { height: 40px; }
-.logos__img--tall img { height: 48px; }
+.logos__img img { display: block; width: auto; height: var(--h, 24px); filter: brightness(0); opacity: .5; transition: opacity 200ms var(--sc-ease-out); }
 .logos__img:hover img { opacity: .8; }
 .logos__img--color img { filter: none; opacity: 1; }
-@media (max-width: 640px) { .logos__img img { height: 20px; } .logos__img--square img { height: 34px; } .logos__img--tall img { height: 40px; } }
+@media (max-width: 640px) { .logos__img img { height: calc(var(--h, 24px) * .85); } }
 
 /* ================= ACT 3 · SERVICES ================= */
 .svc__stage { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: center; padding: 5.5rem var(--sc-gutter) 2.5rem; background: #eeede7; }

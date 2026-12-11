@@ -363,26 +363,33 @@ export const alsoWorking: LL = {
 };
 
 /* Client strip: logo files in public/assets/clients, then names that have no logo yet.
-   color: true = full-colour logo shown as is; otherwise a white file, shown grey via CSS until a colour version arrives.
-   shape: 'wide' wordmark, 'square' badge or stacked lockup, 'tall' portrait mark. */
-export type Client = { name: string; logo?: string; w?: number; h?: number; shape?: 'wide' | 'square' | 'tall'; color?: boolean };
+   height: display height in px on desktop (about 85% on mobile), tuned so logos look even.
+   color: true = full-colour logo shown as is; otherwise a white file, shown grey via CSS until a colour version arrives. */
+export type Client = { name: string; logo?: string; w?: number; h?: number; height?: number; color?: boolean };
 export const clients: Client[] = [
-  { name: 'Pertamina International Shipping', logo: 'pertamina-international-shipping.png', w: 560, h: 113, shape: 'wide' },
-  { name: 'MDS Retailing (Matahari)', logo: 'mds-retailing.png', w: 200, h: 132, shape: 'square' },
-  { name: 'Manulife', logo: 'manulife.png', w: 600, h: 110, shape: 'wide', color: true },
-  { name: 'Allianz', logo: 'allianz.png', w: 600, h: 156, shape: 'wide', color: true },
-  { name: 'Assegaf Hamzah & Partners', logo: 'ahp.png', w: 172, h: 172, shape: 'square' },
-  { name: 'Sweef Capital', logo: 'sweef-capital.png', w: 418, h: 325, shape: 'square' },
-  { name: 'Menara Santosa', logo: 'menara-santosa.png', w: 129, h: 295, shape: 'tall' },
-  { name: 'Dokter Mobil', logo: 'dokter-mobil.png', w: 314, h: 148, shape: 'square', color: true },
-  { name: 'Top Coach Indonesia', logo: 'top-coach-indonesia.png', w: 600, h: 116, shape: 'wide', color: true },
-  { name: 'Buteyko Indonesia', logo: 'buteyko-indonesia.png', w: 170, h: 172, shape: 'square' },
-  { name: 'Indevco', logo: 'indevco.png', w: 196, h: 58, shape: 'wide', color: true },
-  { name: 'Kayella Consumer Partners', logo: 'kayella.png', w: 299, h: 163, shape: 'square', color: true },
-  { name: 'PT Adimitra Prima Lestari', logo: 'adimitra.png', w: 600, h: 182, shape: 'square', color: true },
-  { name: 'InsurAktif', logo: 'insuraktif.png', w: 338, h: 73, shape: 'wide', color: true },
-  { name: 'CryptoGen', logo: 'cryptogen.png', w: 561, h: 137, shape: 'wide', color: true },
-  { name: 'IT’s Buah', logo: 'its-buah.png', w: 430, h: 458, shape: 'tall', color: true },
+  { name: 'Pertamina', logo: 'pertamina.png', w: 900, h: 210, height: 24, color: true },
+  { name: 'Pertamina International Shipping', logo: 'pertamina-international-shipping.png', w: 560, h: 113, height: 22 },
+  { name: 'MDS Retailing (Matahari)', logo: 'mds-retailing.png', w: 281, h: 185, height: 32, color: true },
+  { name: 'Manulife', logo: 'manulife.png', w: 600, h: 110, height: 22, color: true },
+  { name: 'Allianz', logo: 'allianz.png', w: 600, h: 156, height: 26, color: true },
+  { name: 'Coursera', logo: 'coursera.png', w: 294, h: 42, height: 16, color: true },
+  { name: 'Assegaf Hamzah & Partners', logo: 'ahp.png', w: 900, h: 289, height: 38, color: true },
+  { name: 'Sweef Capital', logo: 'sweef-capital.png', w: 464, h: 358, height: 40, color: true },
+  { name: 'Exabytes', logo: 'exabytes.png', w: 752, h: 162, height: 24, color: true },
+  { name: 'Hostinger', logo: 'hostinger.png', w: 563, h: 316, height: 40, color: true },
+  { name: 'Menara Santosa', logo: 'menara-santosa.png', w: 143, h: 340, height: 48, color: true },
+  { name: 'Dokter Mobil', logo: 'dokter-mobil.png', w: 314, h: 148, height: 40, color: true },
+  { name: 'Top Coach Indonesia', logo: 'top-coach-indonesia.png', w: 600, h: 116, height: 26, color: true },
+  { name: 'Buteyko Indonesia', logo: 'buteyko-indonesia.png', w: 327, h: 346, height: 46, color: true },
+  { name: 'Indevco', logo: 'indevco.png', w: 196, h: 58, height: 24, color: true },
+  { name: 'Kayella Consumer Partners', logo: 'kayella.png', w: 299, h: 163, height: 40, color: true },
+  { name: 'PT Adimitra Prima Lestari', logo: 'adimitra.png', w: 600, h: 182, height: 38, color: true },
+  { name: 'PT Sagateknindo Sejati', logo: 'sagateknindo.png', w: 600, h: 595, height: 48, color: true },
+  { name: 'PT Istana Karang Laut', logo: 'istana-karang-laut.png', w: 200, h: 93, height: 40, color: true },
+  { name: 'Folago', logo: 'folago.png', w: 900, h: 226, height: 28, color: true },
+  { name: 'InsurAktif', logo: 'insuraktif.png', w: 338, h: 73, height: 24, color: true },
+  { name: 'CryptoGen', logo: 'cryptogen.png', w: 561, h: 137, height: 26, color: true },
+  { name: 'IT’s Buah', logo: 'its-buah.png', w: 430, h: 458, height: 48, color: true },
   { name: 'One Vision' },
 ];
 

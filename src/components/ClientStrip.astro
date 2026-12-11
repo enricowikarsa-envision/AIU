@@ -6,6 +6,6 @@ const { label, style } = Astro.props;
 ---
 <ul class="logos" aria-label={label} style={style}>
   {clients.map((c) => c.logo
-    ? <li class={`logos__img logos__img--${c.shape ?? 'wide'}${c.color ? ' logos__img--color' : ''}`}><img src={`/assets/clients/${c.logo}`} width={c.w} height={c.h} alt={c.name} loading="lazy" decoding="async" /></li>
+    ? <li class={`logos__img${c.color ? ' logos__img--color' : ''}`} style={`--h:${c.height ?? 24}px`}><img src={`/assets/clients/${c.logo}`} width={c.w} height={c.h} alt={c.name} loading="lazy" decoding="async" /></li>
     : <li>{c.name}</li>)}
 </ul>
