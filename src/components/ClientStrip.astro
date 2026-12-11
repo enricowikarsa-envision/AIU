@@ -1,0 +1,11 @@
+---
+// Client strip: logos (rendered grey on light backgrounds) followed by names that have no logo yet.
+import { clients } from '../data/site';
+interface Props { label: string; style?: string }
+const { label, style } = Astro.props;
+---
+<ul class="logos" aria-label={label} style={style}>
+  {clients.map((c) => c.logo
+    ? <li class={`logos__img logos__img--${c.shape ?? 'wide'}`}><img src={`/assets/clients/${c.logo}`} width={c.w} height={c.h} alt={c.name} loading="lazy" decoding="async" /></li>
+    : <li>{c.name}</li>)}
+</ul>

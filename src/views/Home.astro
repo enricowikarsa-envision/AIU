@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import Lit from '../components/Lit.astro';
 import Logo from '../components/Logo.astro';
 import { t, r, wa, WA, WA_DISPLAY, type Lang } from '../i18n/ui';
-import { pillars, stages, levels, industries, principles, team, clients, faqCore, stats, statsNote, results, ownership } from '../data/site';
+import { pillars, stages, levels, industries, principles, team, faqCore, stats, statsNote, results, ownership } from '../data/site';
+import ClientStrip from '../components/ClientStrip.astro';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -144,7 +145,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
       {stats.map((st) => { const m = st.n[lang].match(/^([\d.,]+)(.*)$/); return <div class="proof__item"><span class="proof__n">{m && !m[1].includes('.') ? <span data-sc-count={`0 ${m[1]}`}>{m[1]}</span> : <span>{m ? m[1] : st.n[lang]}</span>}{m ? m[2] : ''}</span><span class="proof__l">{st.l[lang]}</span></div>; })}
     </div>
     <p class="proof__note">{statsNote[lang]}</p>
-    <div class="logos" aria-label={C.clientsLabel}>{clients.map((c) => <span>{c}</span>)}</div>
+    <ClientStrip label={C.clientsLabel} />
   </div>
 </section>
 

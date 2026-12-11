@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
-import { industries, alsoWorking, clients, cases, trainingResults, trainedAcross, ownProof, COLORS } from '../data/site';
+import { industries, alsoWorking, cases, trainingResults, trainedAcross, ownProof, COLORS } from '../data/site';
+import ClientStrip from '../components/ClientStrip.astro';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -145,7 +146,7 @@ const lightOf: Record<string, number> = { [COLORS.blue]: 0, [COLORS.green]: 1, [
   <section class="sec sec--tight" style="border-top:1px solid var(--line)">
     <div class="wrap" data-sc-in>
       <span class="mono">{C.clientsH}</span>
-      <div class="logos" style="border-top:0;padding-top:.8rem;margin-top:0">{clients.map((c) => <span>{c}</span>)}</div>
+      <ClientStrip label={C.clientsH} style="border-top:0;padding-top:.8rem;margin-top:0" />
     </div>
   </section>
 

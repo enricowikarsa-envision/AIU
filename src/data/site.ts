@@ -362,7 +362,28 @@ export const alsoWorking: LL = {
   id: ['Investasi dan keuangan: Sweef Capital (10 perusahaan portofolio dilatih)', 'Coaching dan pendidikan: Top Coach Indonesia (produktivitas hingga 15x), Teras Consulting, Trihita Alam Eco School', 'Organisasi nirlaba: Yayasan Sisi Baik', 'Media dan komunitas: The Seven Percent, CryptoGen'],
 };
 
-export const clients = ['Pertamina International Shipping', 'MDS Retailing (Matahari)', 'Manulife', 'Allianz', 'Assegaf Hamzah & Partners', 'Sweef Capital', 'Dokter Mobil', 'Top Coach Indonesia', 'Buteyko Indonesia', 'One Vision', 'Indevco', 'Kayella Consumer Partners', 'PT Adimitra Prima Lestari', 'InsurAktif', 'CryptoGen', 'IT’s Buah'];
+/* Client strip: logos first (white PNGs in public/assets/clients, shown grey via CSS), then names without a logo yet.
+   shape: 'wide' wordmark, 'square' badge, 'tall' portrait mark. */
+export type Client = { name: string; logo?: string; w?: number; h?: number; shape?: 'wide' | 'square' | 'tall' };
+export const clients: Client[] = [
+  { name: 'Pertamina International Shipping', logo: 'pertamina-international-shipping.png', w: 560, h: 113, shape: 'wide' },
+  { name: 'MDS Retailing (Matahari)', logo: 'mds-retailing.png', w: 200, h: 132, shape: 'square' },
+  { name: 'Manulife', logo: 'manulife.png', w: 640, h: 119, shape: 'wide' },
+  { name: 'Assegaf Hamzah & Partners', logo: 'ahp.png', w: 172, h: 172, shape: 'square' },
+  { name: 'Sweef Capital', logo: 'sweef-capital.png', w: 418, h: 325, shape: 'square' },
+  { name: 'Menara Santosa', logo: 'menara-santosa.png', w: 129, h: 295, shape: 'tall' },
+  { name: 'Dokter Mobil', logo: 'dokter-mobil.png', w: 271, h: 128, shape: 'square' },
+  { name: 'Top Coach Indonesia', logo: 'top-coach-indonesia.png', w: 420, h: 81, shape: 'wide' },
+  { name: 'Buteyko Indonesia', logo: 'buteyko-indonesia.png', w: 170, h: 172, shape: 'square' },
+  { name: 'Allianz' },
+  { name: 'One Vision' },
+  { name: 'Indevco' },
+  { name: 'Kayella Consumer Partners' },
+  { name: 'PT Adimitra Prima Lestari' },
+  { name: 'InsurAktif' },
+  { name: 'CryptoGen' },
+  { name: 'IT’s Buah' },
+];
 
 /* Founding partners */
 export const team = [
