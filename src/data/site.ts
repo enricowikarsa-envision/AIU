@@ -368,7 +368,7 @@ export const alsoWorking: LL = {
 export type Client = { name: string; logo?: string; w?: number; h?: number; height?: number; color?: boolean };
 export const clients: Client[] = [
   { name: 'Pertamina', logo: 'pertamina.png', w: 900, h: 210, height: 24, color: true },
-  { name: 'Pertamina International Shipping', logo: 'pertamina-international-shipping.png', w: 560, h: 113, height: 22 },
+  { name: 'Pertamina International Shipping', logo: 'pertamina-international-shipping.png', w: 672, h: 134, height: 26, color: true },
   { name: 'MDS Retailing (Matahari)', logo: 'mds-retailing.png', w: 281, h: 185, height: 32, color: true },
   { name: 'Manulife', logo: 'manulife.png', w: 600, h: 110, height: 22, color: true },
   { name: 'Allianz', logo: 'allianz.png', w: 600, h: 156, height: 26, color: true },
@@ -391,10 +391,12 @@ export const clients: Client[] = [
   { name: 'One Vision', logo: 'one-vision.png', w: 235, h: 256, height: 46, color: true },
 ];
 
-/* Ecosystem partners (About page), not clients. Same shape as Client. IDMC (powered by svo.ai) and Denka Robotics to be added once Enrico sends the files. */
+/* Ecosystem partners (About page), not clients. Same shape as Client. IDMC's white-on-black logo is shown with dark letters and the colour svo.ai mark. */
 export const partners: Client[] = [
   { name: 'Exabytes', logo: 'exabytes.png', w: 752, h: 162, height: 24, color: true },
   { name: 'Hostinger', logo: 'hostinger.png', w: 563, h: 316, height: 40, color: true },
+  { name: 'IDMC (powered by svo.ai)', logo: 'idmc.png', w: 650, h: 292, height: 36, color: true },
+  { name: 'Denka Robotics', logo: 'denka-robotics.png', w: 147, h: 152, height: 46, color: true },
 ];
 
 /* Founding partners */
