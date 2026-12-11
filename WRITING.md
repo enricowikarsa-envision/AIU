@@ -22,6 +22,8 @@ author: "Enrico Wikarsa"
 tags: ["AI adoption", "Operations"]
 translationKey: "ai-for-ppic-teams"
 draft: false
+cover: "/blog/ai-for-ppic-teams.webp"
+coverAlt: "Production planner reviewing a schedule on a laptop on the factory floor"
 ---
 
 Your article starts here.
@@ -29,6 +31,7 @@ Your article starts here.
 
 - `translationKey`: give the EN and ID versions of the same article the same value. The two pages then link to each other and tell Google they are translations. Leave it out if there is only one language.
 - `draft: true` keeps the article off the site until you change it to `false`.
+- `cover` (optional): an image in `public/blog/`, 16:9, about 1600x900, WebP or JPG. It shows on the blog list, at the top of the article, and as the share image. Use the same file for the EN and ID versions. `coverAlt` describes it in one plain sentence. Without a cover the card stays text only.
 - `updated: 2026-12-20` (optional) shows Google the article was revised.
 
 ## 3. Write in Markdown

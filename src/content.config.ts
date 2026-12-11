@@ -16,6 +16,9 @@ const blog = defineCollection({
     // same value on the EN and ID version of one article, so they link to each other
     translationKey: z.string().optional(),
     draft: z.boolean().default(false),
+    // optional cover image in public/blog/, e.g. "/blog/why-ai-pilots-stall.webp" (1600x900 recommended)
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
   }),
 });
 

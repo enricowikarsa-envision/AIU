@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { t, WA, WA_DISPLAY, type Lang } from '../i18n/ui';
-import { EMAIL } from '../data/site';
+import { EMAIL, modules } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -16,7 +16,7 @@ const C = {
     next: [['You submit the form', '(2 minutes).'], ['Short call:', 'we learn about your team, goals and timing (15 to 30 minutes).'], ['Tailored proposal:', 'program design, format, agenda and investment, within 2 working days.'], ['Pre-session briefing:', 'we customize the materials to your industry and use cases.']],
     f: {
       name: 'Full name', company: 'Company', job: 'Job title', wa: 'WhatsApp number', email: 'Work email', industry: 'Industry', size: 'Number of participants',
-      who: 'Who will attend?', format: 'Preferred format', delivery: 'Delivery', loc: 'Location (if on-site)', timing: 'Preferred timing', goal: 'What do you want AI to help your team with?', impl: 'Interested in implementation after training?',
+      who: 'Who will attend?', format: 'Preferred format', delivery: 'Delivery', loc: 'Location (if on-site)', timing: 'Preferred timing', goal: 'What do you want AI to help your team with?', mods: 'Modules of interest', impl: 'Interested in implementation after training?',
     },
     industries: ['Insurance', 'Legal and professional services', 'Energy, shipping and industrial', 'Retail and consumer', 'Manufacturing', 'Trading and distribution', 'Healthcare and wellness', 'Automotive services', 'Finance', 'Education', 'Other'],
     sizes: ['1 to 10', '11 to 30', '31 to 100', '100+'],
@@ -43,7 +43,7 @@ const C = {
     next: [['Isi formulir', '(2 menit).'], ['Diskusi singkat:', 'kami pelajari tim, tujuan, dan jadwal Anda (15 sampai 30 menit).'], ['Proposal khusus:', 'desain program, format, agenda, dan investasi, dalam 2 hari kerja.'], ['Briefing sebelum sesi:', 'materi kami sesuaikan dengan industri dan kebutuhan Anda.']],
     f: {
       name: 'Nama lengkap', company: 'Perusahaan', job: 'Jabatan', wa: 'Nomor WhatsApp', email: 'Email kantor', industry: 'Industri', size: 'Jumlah peserta',
-      who: 'Siapa yang akan ikut?', format: 'Format yang diinginkan', delivery: 'Pelaksanaan', loc: 'Lokasi (jika on-site)', timing: 'Waktu yang diinginkan', goal: 'Apa yang ingin dibantu AI untuk tim Anda?', impl: 'Tertarik lanjut ke implementasi setelah pelatihan?',
+      who: 'Siapa yang akan ikut?', format: 'Format yang diinginkan', delivery: 'Pelaksanaan', loc: 'Lokasi (jika on-site)', timing: 'Waktu yang diinginkan', goal: 'Apa yang ingin dibantu AI untuk tim Anda?', mods: 'Modul yang diminati', impl: 'Tertarik lanjut ke implementasi setelah pelatihan?',
     },
     industries: ['Asuransi', 'Hukum dan jasa profesional', 'Energi, pelayaran, dan industri', 'Ritel dan consumer', 'Manufaktur', 'Perdagangan dan distribusi', 'Kesehatan dan wellness', 'Layanan otomotif', 'Keuangan', 'Pendidikan', 'Lainnya'],
     sizes: ['1 sampai 10', '11 sampai 30', '31 sampai 100', '100+'],
@@ -63,7 +63,7 @@ const C = {
   },
 }[lang];
 const F = C.f;
-const cfg = JSON.stringify({ wa: WA, head: C.msgHead, copied: C.copied });
+const cfg = JSON.stringify({ wa: WA, head: C.msgHead, copied: C.copied, fmtName: C.f.format });
 ---
 <Base lang={lang} title={C.title} description={C.desc} route="proposal">
   <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} light={0} />
@@ -88,6 +88,7 @@ const cfg = JSON.stringify({ wa: WA, head: C.msgHead, copied: C.copied });
         <div><label for="f-time">{F.timing}</label><select id="f-time" name={F.timing}><option value=""></option>{C.timings.map((x) => <option>{x}</option>)}</select></div>
         <fieldset class="wide" style="border:0;margin:0;padding:0"><legend class="flabel">{F.who}</legend><div class="opts">{C.whos.map((x) => <label class="opt"><input type="checkbox" name={F.who} value={x}><span>{x}</span></label>)}</div></fieldset>
         <fieldset class="wide" style="border:0;margin:0;padding:0"><legend class="flabel">{F.format}</legend><div class="opts">{C.formats.map((x) => <label class="opt"><input type="radio" name={F.format} value={x}><span>{x}</span></label>)}</div></fieldset>
+        <fieldset class="wide" style="border:0;margin:0;padding:0"><legend class="flabel">{F.mods}</legend><div class="opts">{modules.map((m) => <label class="opt"><input type="checkbox" name={F.mods} value={`${m.n} ${m.t[lang]}`} data-m={m.n}><span>{m.n} {m.t[lang]}</span></label>)}</div></fieldset>
         <fieldset style="border:0;margin:0;padding:0"><legend class="flabel">{F.delivery}</legend><div class="opts">{C.deliveries.map((x) => <label class="opt"><input type="radio" name={F.delivery} value={x}><span>{x}</span></label>)}</div></fieldset>
         <div><label for="f-loc">{F.loc}</label><input id="f-loc" name={F.loc} type="text"></div>
         <div class="wide"><label for="f-goal">{F.goal}<span class="req" aria-hidden="true">*</span></label><textarea id="f-goal" name={F.goal} rows="4" required></textarea></div>
@@ -124,6 +125,13 @@ const cfg = JSON.stringify({ wa: WA, head: C.msgHead, copied: C.copied });
   var form = document.getElementById('pform'); if (!form) return;
   var cfg = JSON.parse(form.getAttribute('data-cfg'));
   var err = form.querySelector('.err'), thanks = document.getElementById('thanks');
+  // prefill from the Training page's program builder: ?m=01&m=04&f=2
+  try {
+    var q = new URLSearchParams(location.search), ms = q.getAll('m'), f = q.get('f');
+    ms.forEach(function (n) { var b = form.querySelector('[data-m="' + n + '"]'); if (b) b.checked = true; });
+    var fmts = form.querySelectorAll('input[name="' + cfg.fmtName + '"]');
+    if (f !== null && f !== '' && fmts[+f]) fmts[+f].checked = true;
+  } catch (e) {}
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var bad = [].filter.call(form.querySelectorAll('[required]'), function (el) { return !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value)); });

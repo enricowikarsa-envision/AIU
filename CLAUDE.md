@@ -58,9 +58,22 @@ Attributes: `data-bg="#hex"` base colour, `data-night` dark mode, `data-seed="n"
 | `smear` | soft corrupted gradient (torn horizontal bands, faint scanlines) | Hero (heals on scroll), AI opportunity score (stays softly corrupted) |
 | `stipple` | stippled gradient, light | Method cards 01 to 06 (frosted panel behind "You leave with") |
 | `prism` | prism light, light version | Capability block (`.night.night--light`) |
-| `fluteprism` | fluted glass with prism edges | not used now (tried on The gap and the method cards, reverted) |
+| `fluteprism` | fluted glass with prism edges | Blog hero and article header |
+| `fluted` | fluted glass | Services hero |
+| `dotgrid` | square dot grid | Industries hero |
+
+Inner pages: every `PageHero` takes `tex` (stipple on Training, fluted on Services, dotgrid on Industries, prism on About, fluteprism on Blog) with `data-layout="hero"`, which keeps the colour behind the statue; `.ph__veil` keeps the headline and buttons readable. `data-layout="panel"` puts colour in the corners (the light Data and trust section).
 
 The Gap section has no texture by request. The principles section has a soft AIU wordmark silhouette (`.prin__marks .m1`): two thirds of the section height, anchored bottom right, about 6.5% opacity.
+
+## Inner page components (December 2026, branch inner-pages-v2)
+
+- `public/sc/inner.js`: stacking cards (`[data-stack]`), the Training program builder (`form[data-mb]`, submits `?m=01&m=04&f=2` to the proposal form, which prefills modules and format), the Services stage stepper (`[data-stepper]`, a pinned act), the Industries selector (`[data-isel]`, deep links like `/industries#legal` still work), case study story tabs, and icons that draw in.
+- `TrustGrid.astro`: Data and trust, light prism, used on Services `#trust` and About commitments. `ClientStrip.astro`: client names drifting above the CTA band on Training, Services, Industries and About (swap in logos when the files arrive). `Num.astro`: count-up numbers. Line icons live in `src/data/icons.ts`.
+- About: the University and Agency words merge into the AIU wordmark (pinned, CSS driven by `--sc-p`), then the story timeline moves sideways (`data-sc-act="pan"`). The founding partner photos are unchanged.
+- Cases have a short headline figure `big` in `site.ts`, taken from each case's stated result.
+- Blog articles take an optional `cover` and `coverAlt` (see WRITING.md).
+- Reduced motion: stacking becomes a plain list, the merge and timeline lay out statically, the strip stops.
 
 ## Content status
 

@@ -240,7 +240,7 @@ export const results = [
 
 export const cases = [
   {
-    n: '01', color: COLORS.coral, h: { en: '80% of sales closings handled by AI', id: '80% closing penjualan ditangani AI' },
+    n: '01', big: { en: '80%', id: '80%' }, color: COLORS.coral, h: { en: '80% of sales closings handled by AI', id: '80% closing penjualan ditangani AI' },
     who: 'Chirobone Wellness', sector: { en: 'Healthcare and wellness', id: 'Kesehatan dan wellness' }, kind: { en: 'AI chatbot CRM', id: 'Chatbot CRM berbasis AI' },
     challenge: { en: 'More WhatsApp inquiries than the team could answer and follow up on quickly.', id: 'Chat WhatsApp yang masuk lebih banyak daripada yang bisa dijawab dan di-follow-up tim dengan cepat.' },
     built: { en: 'An AI chatbot CRM that handles inquiries, follows up and closes sales.', id: 'Chatbot CRM berbasis AI yang menangani pertanyaan, melakukan follow-up, dan membantu closing.' },
@@ -248,7 +248,7 @@ export const cases = [
     q: { en: '80% of our closings are now handled by the AI chatbot CRM that Edward and his team built.', id: '80% closing kami sekarang ditangani oleh chatbot CRM berbasis AI yang dibangun Edward dan timnya.' }, by: 'Reynold, Chirobone Wellness',
   },
   {
-    n: '02', color: COLORS.green, h: { en: '10x ROI with the first enterprise client', id: 'ROI 10x dari klien enterprise pertama' },
+    n: '02', big: { en: '10x', id: '10x' }, color: COLORS.green, h: { en: '10x ROI with the first enterprise client', id: 'ROI 10x dari klien enterprise pertama' },
     who: 'InsurAktif', sector: { en: 'Insurance', id: 'Asuransi' }, kind: { en: 'Agent activation and gamification platform', id: 'Platform aktivasi dan gamifikasi agen' },
     challenge: { en: 'Agency leaders struggle to keep agents active and track performance.', id: 'Pimpinan agensi kesulitan menjaga agen tetap aktif dan memantau kinerja.' },
     built: { en: 'A SaaS platform for agent activation, missions, leaderboards and performance management, based on research by Bain & Company.', id: 'Platform SaaS untuk aktivasi agen, misi, leaderboard, dan manajemen kinerja, berbasis riset Bain & Company.' },
@@ -256,7 +256,7 @@ export const cases = [
     q: null, by: '',
   },
   {
-    n: '03', color: COLORS.blue, h: { en: 'Production rescheduling, automated', id: 'Penjadwalan ulang produksi, otomatis' },
+    n: '03', big: { en: 'Automated', id: 'Otomatis' }, color: COLORS.blue, h: { en: 'Production rescheduling, automated', id: 'Penjadwalan ulang produksi, otomatis' },
     who: { en: 'B2B automotive and electronics manufacturer', id: 'Manufaktur B2B otomotif dan elektronik' }, sector: { en: 'Manufacturing', id: 'Manufaktur' }, kind: { en: 'PPIC rescheduling system', id: 'Sistem rescheduling PPIC' },
     challenge: { en: 'Rescheduling production took hours of manual spreadsheet work.', id: 'Penjadwalan ulang produksi memakan waktu berjam-jam di spreadsheet.' },
     built: { en: 'A rescheduling automation system for the PPIC team.', id: 'Sistem otomasi rescheduling untuk tim PPIC.' },
@@ -264,7 +264,7 @@ export const cases = [
     q: null, by: '',
   },
   {
-    n: '04', color: COLORS.amber, h: { en: 'Complex B2B pricing, answered in seconds', id: 'Harga B2B yang rumit, terjawab dalam hitungan detik' },
+    n: '04', big: { en: 'Seconds', id: 'Hitungan detik' }, color: COLORS.amber, h: { en: 'Complex B2B pricing, answered in seconds', id: 'Harga B2B yang rumit, terjawab dalam hitungan detik' },
     who: { en: 'Chemical trading and distribution company', id: 'Perusahaan distribusi dan perdagangan kimia' }, sector: { en: 'Trading and distribution', id: 'Perdagangan dan distribusi' }, kind: { en: 'AI sales pricing assistant', id: 'Asisten AI untuk penawaran harga' },
     challenge: { en: 'Sales teams waited on back-office checks to answer pricing questions.', id: 'Tim sales harus menunggu pengecekan back office untuk menjawab pertanyaan harga.' },
     built: { en: 'An AI assistant for complex B2B pricing inquiries, plus warehouse and inventory systems.', id: 'Asisten AI untuk pertanyaan harga B2B yang kompleks, plus sistem gudang dan inventaris.' },
@@ -272,7 +272,7 @@ export const cases = [
     q: null, by: '',
   },
   {
-    n: '05', color: COLORS.blue, h: { en: 'Gold trading management system', id: 'Sistem manajemen perdagangan emas' },
+    n: '05', big: { en: 'One system', id: 'Satu sistem' }, color: COLORS.blue, h: { en: 'Gold trading management system', id: 'Sistem manajemen perdagangan emas' },
     who: { en: 'Precious metals trading company', id: 'Perusahaan perdagangan logam mulia' }, sector: { en: 'Trading', id: 'Perdagangan' }, kind: { en: 'Operations platform', id: 'Platform operasional' },
     challenge: { en: 'Positions, trades and settlements were tracked across scattered spreadsheets.', id: 'Posisi, transaksi, dan settlement tercatat di banyak spreadsheet yang terpisah.' },
     built: { en: 'A system managing positions, trades, counterparties and settlements.', id: 'Sistem untuk mengelola posisi, transaksi, counterparty, dan settlement.' },
@@ -280,7 +280,7 @@ export const cases = [
     q: null, by: '',
   },
   {
-    n: '06', color: COLORS.coral, h: { en: 'Ongoing AI partnership', id: 'Kemitraan AI berkelanjutan' },
+    n: '06', big: { en: 'Every day', id: 'Setiap hari' }, color: COLORS.coral, h: { en: 'Ongoing AI partnership', id: 'Kemitraan AI berkelanjutan' },
     who: 'Dokter Mobil', sector: { en: 'Automotive services', id: 'Layanan otomotif' }, kind: { en: 'AI partnership and consulting', id: 'Kemitraan dan konsultasi AI' },
     challenge: { en: 'Sales data spread across daily exports, with no clear view of repeat customers.', id: 'Data penjualan tersebar di ekspor harian, tanpa gambaran jelas soal pelanggan yang kembali.' },
     built: { en: 'Continuous AI advisory and implementation across operations and sales.', id: 'Pendampingan dan implementasi AI berkelanjutan di operasional dan penjualan.' },

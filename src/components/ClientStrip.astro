@@ -1,0 +1,16 @@
+---
+// Client names drifting slowly above the footer. Text for now; swap in logos when the files arrive.
+import { clients } from '../data/site';
+import type { Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const label = { en: 'Trusted by teams at', id: 'Dipercaya oleh tim di' }[lang];
+---
+<section class="strip" aria-label={label}>
+  <div class="wrap"><span class="mono">{label}</span></div>
+  <div class="strip__win">
+    <div class="strip__row">
+      <ul>{clients.map((c) => <li>{c}</li>)}</ul>
+      <ul aria-hidden="true">{clients.map((c) => <li>{c}</li>)}</ul>
+    </div>
+  </div>
+</section>

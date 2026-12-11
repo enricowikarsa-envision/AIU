@@ -1,5 +1,5 @@
 /* AIU background textures (website-only aura exception).
-   <canvas data-bgfx="smear|fluteprism|prism" data-night>: a live WebGL texture in the
+   <canvas data-bgfx="smear|fluteprism|prism|stipple|fluted|dotgrid" data-night data-layout>: a live WebGL texture in the
    pillar colours. Draws only while on screen; one still frame under reduced motion.
    smear: soft corrupted texture that heals as the visitor scrolls through its section. */
 (function () {
@@ -22,9 +22,10 @@
     '  vec4 d=vec4(dot(p-b1,p-b1),dot(p-b2,p-b2),dot(p-b3,p-b3),dot(p-b4,p-b4));',
     '  return exp(-d/(vec4(.13,.08,.07,.06)*s));',
     '}',
-    'vec3 aura(vec2 uv,float s){ vec4 g=blobs(uv,s); float k=mix(.8,1.,N); vec3 c=BG;',
+    'vec3 mixb(vec4 g,float k){ vec3 c=BG;',
     '  c=mix(c,C4,clamp(g.w*.8*k,0.,1.)); c=mix(c,C3,clamp(g.z*.85*k,0.,1.));',
     '  c=mix(c,C2,clamp(g.y*.9*k,0.,1.)); c=mix(c,C1,clamp(g.x*.92*k,0.,1.)); return c; }',
+    'vec3 aura(vec2 uv,float s){ return mixb(blobs(uv,s),mix(.8,1.,N)); }',
     'float grain(){ return h21(gl_FragCoord.xy+fract(T*7.)*vec2(91.,37.))-.5; }',
     'vec3 spec(float h){ return clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.); }'
   ].join('\n');
@@ -65,6 +66,27 @@
       'vec3 c=BG; if(r<dens) c=mix(BG,col,dt);',
       'gl_FragColor=vec4(c,1.);'
     ].join('\n'),
+    /* Fluted glass: vertical reeds that refract the colour field (lab option 2). */
+    fluted: [
+      'float fw=30.*D; float l=fract(gl_FragCoord.x/fw); float cx=(floor(gl_FragCoord.x/fw)+.5)*fw/R.x;',
+      'vec2 s=vec2(cx+(l-.5)*fw/R.x*-3.2,uv.y);',
+      'vec3 c=vec3(0.); for(int i=-2;i<=2;i++){ c+=aura(s+vec2(0.,float(i)*.014),1.1); } c/=5.;',
+      'c*=.9+.13*sin(l*3.14159);',
+      'c+=vec3(1.)*mix(.12,.07,N)*smoothstep(.82,.99,l);',
+      'c-=vec3(.05)*smoothstep(.1,0.,l);',
+      'c+=grain()*mix(.075,.09,N); gl_FragColor=vec4(c,1.);'
+    ].join('\n'),
+    /* Square dot grid: squares grow with the colour (lab option 6). */
+    dotgrid: [
+      'float cs=15.*D; vec2 cell=floor(gl_FragCoord.xy/cs); vec2 f=fract(gl_FragCoord.xy/cs)-.5;',
+      'vec2 cuv=(cell+.5)*cs/R; vec4 g=blobs(cuv,1.); vec3 col=mixb(g,1.);',
+      'float m=clamp(max(max(g.x,g.y),max(g.z,g.w)),0.,1.);',
+      'float sz=.07+.38*m; float edge=(sz-max(abs(f.x),abs(f.y)))*cs;',
+      'float sq=smoothstep(-.6,.6,edge);',
+      'vec3 dotc=mix(BG,mix(vec3(0.),vec3(1.),N),.09);',
+      'vec3 c=mix(BG,mix(dotc,col,smoothstep(.02,.35,m)),sq);',
+      'c+=grain()*.04; gl_FragColor=vec4(c,1.);'
+    ].join('\n'),
     prism: [
       'float a=R.x/R.y; float ang=.62+.12*sin(T*.07);',
       'vec2 dir=vec2(cos(ang),sin(ang)); vec2 p=vec2(uv.x*a,uv.y);',
@@ -84,7 +106,13 @@
     smear:      [[.80, .80, .52, .40], [.94, .12, .06, .06]],
     fluteprism: [[.18, .78, .62, .62], [.86, .22, .40, .12]],
     prism:      [[.10, .85, .60, .55], [.92, .12, .34, .10]],
-    stipple:    [[.85, .30, .20, .08], [.95, .02, .55, -.05]]
+    stipple:    [[.85, .30, .20, .08], [.95, .02, .55, -.05]],
+    fluted:     [[.80, .72, .60, .25], [.96, .15, .40, .95]],
+    dotgrid:    [[.80, .72, .60, .25], [.96, .15, .40, .95]],
+    /* inner-page heroes (data-layout="hero"): colour sits right, behind the statue, away from the headline */
+    hero:       [[.80, .72, .60, .25], [.96, .15, .42, .98]],
+    /* cards and panels (data-layout="panel"): colour in the corners */
+    panel:      [[.92, .88, .08, .10], [.96, .08, .10, .95]]
   };
   var hex = function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16) / 255; }); };
   var C = [hex('#2f56d9'), hex('#e2a72e'), hex('#d9533f'), hex('#2e8a57')];
@@ -110,7 +138,8 @@
     gl.uniform3fv(u.C1, C[0]); gl.uniform3fv(u.C2, C[1]); gl.uniform3fv(u.C3, C[2]); gl.uniform3fv(u.C4, C[3]);
     gl.uniform3fv(u.BG, hex(c.getAttribute('data-bg') || (night ? '#0a0c10' : '#f1f0ec')));
     gl.uniform1f(u.N, night ? 1 : 0);
-    gl.uniform4fv(u.P1, LAYOUT[kind][0]); gl.uniform4fv(u.P2, LAYOUT[kind][1]);
+    var lay = LAYOUT[c.getAttribute('data-layout')] || LAYOUT[kind];
+    gl.uniform4fv(u.P1, lay[0]); gl.uniform4fv(u.P2, lay[1]);
     c.classList.add('is-live'); c.parentElement.classList.add('has-bgfx');
     items.push({ c: c, gl: gl, u: u, kind: kind, vis: false, dirty: true, heal: c.closest('[data-bgfx-heal]'), seed: +(c.getAttribute('data-seed') || 0) });
   });
