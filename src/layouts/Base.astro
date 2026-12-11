@@ -19,7 +19,7 @@ interface Props {
   ogType?: string;
   noindex?: boolean;
 }
-const { lang, title, description, route, jsonld = [], solidNav = true, footer = true, ogType = 'website', noindex = false } = Astro.props;
+const { lang, title, description, route, jsonld = [], solidNav = true, footer = true, ogType = 'website', noindex = false, ogImage } = Astro.props;
 const site = Astro.site!.origin;
 const enPath = Astro.props.enPath ?? (route ? routes[route].en : '/');
 const idPath = Astro.props.idPath ?? (route ? routes[route].id : '/id');
@@ -62,7 +62,7 @@ const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:url" content={canonical}>
-<meta property="og:image" content={`${site}/og.png`}>
+<meta property="og:image" content={ogImage ? new URL(ogImage, site).href : `${site}/og.png`}>
 <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'id_ID'}>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -80,6 +80,7 @@ const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `
 {footer && <Footer lang={lang} />}
 <script is:inline src="/sc/scrollcraft.js"></script>
 <script is:inline src="/sc/bgfx.js" defer></script>
+<script is:inline src="/sc/inner.js" defer></script>
 <script is:inline>
 ScrollCraft.mount(document.body);
 /* Nav: drawer and scrolled state */

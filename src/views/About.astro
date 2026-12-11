@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Num from '../components/Num.astro';
+import TrustGrid from '../components/TrustGrid.astro';
+import ClientStrip from '../components/ClientStrip.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
 import { team, teamLine, principles, stats, statsNote, story, beliefs, ecosystem, trust, COLORS } from '../data/site';
 
@@ -45,7 +48,7 @@ const people = team.map((m) => ({ '@context': 'https://schema.org', '@type': 'Pe
 const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
 ---
 <Base lang={lang} title={C.title} description={C.desc} route="about" jsonld={people}>
-  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="advisory" light={3}>
+  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="advisory" light={3} tex="prism" seed={4}>
     <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
     <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>
   </PageHero>
@@ -55,20 +58,30 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
       <h2 class="d-lg" data-sc-in>{C.whyH}</h2>
       <div class="story__text" data-sc-in data-sc-stagger="70">
         {C.why.map((p) => <p>{p}</p>)}
-        <p><b style="font-weight:500">{C.nameH}</b></p>
-        <ul class="lines">{C.name.map((x, i) => <li><i style={`background:${fc[i]}`}></i><span><b>{x[0]}</b> {x[1]}</span></li>)}</ul>
       </div>
     </div>
     <div class="wrap">
-      <div class="statrow" style="--cols:4;margin-top:3.5rem" data-sc-in data-sc-stagger="60">{stats.map((s) => <div><b>{s.n[lang]}</b><span>{s.l[lang]}</span></div>)}</div>
+      <div class="statrow" style="--cols:4;margin-top:3.5rem" data-sc-in data-sc-stagger="60">{stats.map((s) => <div><b><Num v={s.n[lang]} /></b><span>{s.l[lang]}</span></div>)}</div>
       <p class="note">{statsNote[lang]}</p>
     </div>
   </section>
 
-  <section class="sec sec--stone">
-    <div class="wrap split">
-      <h2 class="d-lg" data-sc-in>{C.storyH}</h2>
-      <ol class="timeline" data-sc-in data-sc-stagger="60">{story.map((s) => <li><span class="mono">{s.y}</span><span>{s.t[lang]}</span></li>)}</ol>
+  <section class="merge" data-sc-act="pin" data-sc-span="2.2" aria-label={C.nameH}>
+    <div data-sc-stage class="merge__stage">
+      <p class="merge__h">{C.nameH}</p>
+      <div class="merge__w merge__w--u"><b>University</b><span>{C.name[0][1]}</span></div>
+      <div class="merge__w merge__w--a"><b>Agency</b><span>{C.name[1][1]}</span></div>
+      <svg class="merge__logo" viewBox="0 0 487 172" role="img" aria-label="AIU"><g fill="currentColor"><path d="M64 0h31l62 168h-35L79 46 36 168H0Z"/><path d="M234 0h35v168h-35Z"/><path d="M358 0h35v116c0 19 8 28 29 28s30-10 30-28V0h35v118c0 35-24 53-64 54-40 0-65-21-65-54Z"/></g></svg>
+    </div>
+  </section>
+
+  <section class="tline" data-sc-act="pan" data-sc-span="2.6" aria-label={C.storyH}>
+    <div data-sc-stage class="tline__stage">
+      <div class="wrap"><h2 class="d-lg">{C.storyH}</h2></div>
+      <ol class="tline__rail" data-sc-pan="0">
+        {story.map((s, i) => <li style={`--c:${fc[i % 4]}`}><span class:list={['tline__y', { 'tline__y--long': s.y.length > 4 }]}>{lang === 'id' ? s.y.replace(' to ', ' sampai ') : s.y}</span><p>{s.t[lang]}</p></li>)}
+      </ol>
+      <div class="wrap"><div class="tline__bar" aria-hidden="true"><i></i></div></div>
     </div>
   </section>
 
@@ -111,11 +124,8 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
     </div>
   </section>
 
-  <section class="sec sec--stone">
-    <div class="wrap">
-      <div class="head2" data-sc-in><h2 class="d-lg">{C.commitH}</h2><p><a class="svc__more" style="display:inline;margin:0" href={`${r('services', lang)}#trust`}>{C.commitMore}</a></p></div>
-      <div class="trust" data-sc-in data-sc-stagger="50">{trust.map((x) => <div><h3>{x.t[lang]}</h3><p>{x.d[lang]}</p></div>)}</div>
-    </div>
+  <section class="sec">
+    <div class="wrap"><TrustGrid lang={lang} title={C.commitH} more={{ href: `${r('services', lang)}#trust`, text: C.commitMore }} /></div>
   </section>
 
   <section class="sec sec--tight">
@@ -125,5 +135,6 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
     </div>
   </section>
 
+  <ClientStrip lang={lang} />
   <CtaBand lang={lang} />
 </Base>

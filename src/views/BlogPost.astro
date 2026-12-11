@@ -15,11 +15,12 @@ const self = postUrl(post);
 const enPath = lang === 'en' ? self : tr ? postUrl(tr) : r('blog', 'en');
 const idPath = lang === 'id' ? self : tr ? postUrl(tr) : r('blog', 'id');
 const site = Astro.site!.origin;
-const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), dateModified: (post.data.updated ?? post.data.date).toISOString(), inLanguage: lang === 'en' ? 'en' : 'id-ID', author: { '@type': 'Organization', name: post.data.author === 'AIU' ? 'AI University & Agency' : post.data.author }, publisher: { '@id': `${site}/#org` }, mainEntityOfPage: new URL(self, site).href, image: `${site}/og.png`, keywords: post.data.tags.join(', ') };
+const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), dateModified: (post.data.updated ?? post.data.date).toISOString(), inLanguage: lang === 'en' ? 'en' : 'id-ID', author: { '@type': 'Organization', name: post.data.author === 'AIU' ? 'AI University & Agency' : post.data.author }, publisher: { '@id': `${site}/#org` }, mainEntityOfPage: new URL(self, site).href, image: post.data.cover ? new URL(post.data.cover, site).href : `${site}/og.png`, keywords: post.data.tags.join(', ') };
 ---
-<Base lang={lang} title={`${post.data.title} | AIU`} description={post.data.description} route="blog" enPath={enPath} idPath={idPath} jsonld={[ld]} ogType="article">
-  <section class="ph" data-light="0" style="min-height:0">
-    <Aura n={3} />
+<Base lang={lang} title={`${post.data.title} | AIU`} description={post.data.description} route="blog" enPath={enPath} idPath={idPath} jsonld={[ld]} ogType="article" ogImage={post.data.cover}>
+  <section class="ph ph--tex" data-light="0" style="min-height:0">
+    <div class="ph__bg"><Aura n={3} /><canvas class="bgfx" data-bgfx="fluteprism" data-layout="hero" data-bg="#f1f0ec" data-seed="5" aria-hidden="true"></canvas></div>
+    <div class="ph__veil" aria-hidden="true"></div>
     <div class="ph__in ph__in--text" style="padding-top:clamp(8rem,13vw,10rem)">
       <div class="article-head">
         <a class="mono" href={r('blog', lang)} style="color:#3b3a35">← {u.allPosts}</a>
@@ -30,6 +31,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline:
       </div>
     </div>
   </section>
+  {post.data.cover && <figure class="post-cover wrap"><img src={post.data.cover} alt={post.data.coverAlt ?? ''} width="1600" height="900" decoding="async" /></figure>}
   <section class="sec">
     <div class="wrap">
       <article class="prose"><Content /></article>

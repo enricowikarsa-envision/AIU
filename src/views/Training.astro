@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Num from '../components/Num.astro';
+import ClientStrip from '../components/ClientStrip.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
 import { stats, formats, modules, tracks, includes, programs, beyond, trainingFaq, trainingResults, COLORS } from '../data/site';
 
@@ -26,6 +28,8 @@ const C = {
     resH: 'Training results',
     beyondH: 'Beyond corporate programs',
     faqH: 'Training FAQ',
+    fmt: 'Format', day1: '1 day', day2: '2 days',
+    mb: { yours: 'Your program', hours: 'hours', pick: 'Pick at least one module', sug: 'Suggested format', note: 'Each module runs 1 to 2 hours. We confirm the final agenda in your proposal.', to: 'to', btn: 'Request a proposal with these modules' },
   },
   id: {
     title: 'Pelatihan AI korporat untuk tim di Indonesia | AIU',
@@ -45,22 +49,28 @@ const C = {
     resH: 'Hasil pelatihan',
     beyondH: 'Selain program korporat',
     faqH: 'FAQ pelatihan',
+    fmt: 'Format', day1: '1 hari', day2: '2 hari',
+    mb: { yours: 'Program Anda', hours: 'jam', pick: 'Pilih minimal satu modul', sug: 'Format yang disarankan', note: 'Setiap modul berdurasi 1 sampai 2 jam. Agenda final kami konfirmasi di proposal.', to: 'sampai', btn: 'Minta proposal dengan modul ini' },
   },
 }[lang];
 const faq = trainingFaq[lang];
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) };
 const courseLd = { '@context': 'https://schema.org', '@type': 'Service', name: C.label, serviceType: 'Corporate AI training', description: C.desc, provider: { '@id': `${Astro.site!.origin}/#org` }, areaServed: 'ID' };
 const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
+// share of a 2-day (about 14 hour) program each format covers
+const share = [14, 29, 50, 100];
+const mbCfg = JSON.stringify({ ...C.mb, formats: formats.map((f) => f.t[lang]) });
+const tick = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
 <Base lang={lang} title={C.title} description={C.desc} route="training" jsonld={[courseLd, faqLd]}>
-  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="training" light={0}>
+  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="training" light={0} tex="stipple">
     <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
     <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>
   </PageHero>
 
   <section class="sec sec--tight">
     <div class="wrap">
-      <div class="statrow" style="--cols:4" data-sc-in data-sc-stagger="60">{stats.map((s) => <div><b>{s.n[lang]}</b><span>{s.l[lang]}</span></div>)}</div>
+      <div class="statrow" style="--cols:4" data-sc-in data-sc-stagger="60">{stats.map((s) => <div><b><Num v={s.n[lang]} /></b><span>{s.l[lang]}</span></div>)}</div>
       <p class="note">{C.fast}</p>
     </div>
   </section>
@@ -78,21 +88,45 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
   <section class="sec sec--stone" data-light="0">
     <div class="wrap">
       <div class="head2" data-sc-in><h2 class="d-lg">{C.fmtH}</h2><p>{C.fmtP}</p></div>
-      <div class="cards" data-sc-in data-sc-stagger="60">
-        {formats.map((f, i) => <div class="card"><i class="bar-top" style={`background:${fc[i]}`}></i><span class="mono">{f.t[lang]}</span><span class="big">{f.dur[lang]}</span><p>{f.d[lang]}</p></div>)}
+      <div class="fstack" data-stack>
+        {formats.map((f, i) => (
+          <article class="fcard" style={`--i:${i};--c:${fc[i]}`}>
+            <div class="fcard__txt"><span class="mono">0{i + 1} · {C.fmt}</span><h3>{f.t[lang]}</h3><p>{f.d[lang]}</p></div>
+            <div class="fcard__dur">{f.dur[lang]}</div>
+            <div class="fcard__bar"><i style={`width:${share[i]}%`}></i></div>
+            <div class="fcard__scale mono" aria-hidden="true"><span>0</span><span>{C.day1}</span><span>{C.day2}</span></div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
   <section class="sec">
-    <div class="wrap split">
-      <div data-sc-in><h2 class="d-lg">{C.modH}</h2><p class="lede" style="margin-top:1.2rem">{C.modP}</p></div>
-      <div data-sc-in>
-        <table class="tbl" style="margin-top:0">
-          <thead><tr><th>{C.thN}</th><th>{C.thM}</th><th>{C.thL}</th></tr></thead>
-          <tbody>{modules.map((m) => <tr><td class="n">{m.n}</td><td data-l={C.thM}><b>{m.t[lang]}</b>{m.d[lang] && <small>{m.d[lang]}</small>}</td><td data-l={C.thL}>{m.lv[lang]}</td></tr>)}</tbody>
-        </table>
-        <h3 class="mono" style="margin:2.2rem 0 .8rem">{C.tracksH}</h3>
+    <div class="wrap">
+      <div class="head2" data-sc-in><h2 class="d-lg">{C.modH}</h2><p>{C.modP}</p></div>
+      <form class="mb" action={r('proposal', lang)} method="get" data-mb={mbCfg} data-sc-in>
+        <fieldset class="mb__list">
+          <legend class="sr">{C.modH}</legend>
+          {modules.map((m) => (
+            <label class="mb__mod">
+              <input type="checkbox" name="m" value={m.n} />
+              <span class="mb__ck" set:html={tick}></span>
+              <span class="mb__t"><b>{m.t[lang]}</b><small>{C.thM} {m.n}{m.d[lang] ? ` · ${m.d[lang]}` : ''}</small></span>
+              <span class="mono mb__lv">{m.lv[lang]}</span>
+            </label>
+          ))}
+        </fieldset>
+        <div class="mb__sum" aria-live="polite">
+          <span class="mono">{C.mb.yours}</span>
+          <div class="mb__h"><span class="mb__hrs">0</span> <span class="mono">{C.mb.hours}</span></div>
+          <div class="mb__fmt">{C.mb.pick}</div>
+          <p class="mb__note">{C.mb.note}</p>
+          <input type="hidden" name="f" value="" />
+          <button class="btn btn--light" type="submit">{C.mb.btn}</button>
+        </div>
+      </form>
+      <div class="mb__tracks" data-sc-in>
+        <h3 class="mono">{C.tracksH}</h3>
         <ul class="chiplist">{tracks[lang].map((x) => <li>{x}</li>)}</ul>
       </div>
     </div>
@@ -144,5 +178,6 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
     </div>
   </section>
 
+  <ClientStrip lang={lang} />
   <CtaBand lang={lang} />
 </Base>

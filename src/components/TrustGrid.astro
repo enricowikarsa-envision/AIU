@@ -1,0 +1,25 @@
+---
+// Data and trust: light prism texture, frosted panels, line icons that draw themselves on entry.
+import { trust } from '../data/site';
+import { icon, TRUST_ICONS } from '../data/icons';
+import type { Lang } from '../i18n/ui';
+const { lang, title, lede, more } = Astro.props as { lang: Lang; title: string; lede?: string; more?: { href: string; text: string } };
+---
+<div class="vault">
+  <canvas class="bgfx" data-bgfx="prism" data-bg="#f7f6f2" data-layout="panel" data-seed="3" aria-hidden="true"></canvas>
+  <div class="aura" aria-hidden="true"><i style="background:var(--blue)"></i><i style="background:var(--amber)"></i><i style="background:var(--green)"></i></div>
+  <div class="vault__head" data-sc-in>
+    <h2 class="d-lg">{title}</h2>
+    {lede && <p>{lede}</p>}
+    {more && <p><a class="svc__more" style="display:inline;margin:0" href={more.href}>{more.text}</a></p>}
+  </div>
+  <div class="vault__grid" data-sc-in data-sc-stagger="70">
+    {trust.map((x, i) => (
+      <div class="vault__item">
+        <Fragment set:html={icon(TRUST_ICONS[i])} />
+        <h3>{x.t[lang]}</h3>
+        <p>{x.d[lang]}</p>
+      </div>
+    ))}
+  </div>
+</div>
