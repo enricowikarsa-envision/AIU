@@ -1,22 +1,11 @@
 ---
-// Client logos drifting slowly above the footer (static and wrapped under reduced motion).
-// Colour logos show as they are, white-only files are rendered grey, names without a logo show as text.
-import { clients } from '../data/site';
+// Client logos above the footer: a label, then the two-row marquee (LogoMarquee).
+import LogoMarquee from './LogoMarquee.astro';
 import type { Lang } from '../i18n/ui';
 const { lang } = Astro.props as { lang: Lang };
 const label = { en: 'Trusted by teams at', id: 'Dipercaya oleh tim di' }[lang];
-const cls = (color?: boolean) => `logos__img${color ? ' logos__img--color' : ''}`;
 ---
 <section class="strip" aria-label={label}>
   <div class="wrap"><span class="mono">{label}</span></div>
-  <div class="strip__win">
-    <div class="strip__row">
-      <ul>{clients.map((c) => c.logo
-        ? <li class={cls(c.color)} style={`--h:${c.height ?? 24}px`}><img src={`/assets/clients/${c.logo}`} width={c.w} height={c.h} alt={c.name} decoding="async" /></li>
-        : <li>{c.name}</li>)}</ul>
-      <ul aria-hidden="true">{clients.map((c) => c.logo
-        ? <li class={cls(c.color)} style={`--h:${c.height ?? 24}px`}><img src={`/assets/clients/${c.logo}`} width={c.w} height={c.h} alt="" decoding="async" /></li>
-        : <li>{c.name}</li>)}</ul>
-    </div>
-  </div>
+  <LogoMarquee label={label} />
 </section>

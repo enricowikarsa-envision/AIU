@@ -363,32 +363,34 @@ export const alsoWorking: LL = {
 };
 
 /* Client strip: logo files in public/assets/clients, then names that have no logo yet.
-   height: display height in px on desktop (about 85% on mobile), tuned so logos look even.
+   height: display height in px on desktop (smaller on mobile). Clients are sized so every logo covers about the same
+   visual area: height = 58 / sqrt(width / height), nudged by ink density (thin wordmarks a little taller, solid ones
+   a little shorter), clamped to 18 to 52 (Menara Santosa, a narrow mark, 58). Recompute with the same rule when a logo is added or replaced.
    color: true = full-colour logo shown as is; otherwise a white file, shown grey via CSS until a colour version arrives. */
 export type Client = { name: string; logo?: string; w?: number; h?: number; height?: number; color?: boolean };
 export const clients: Client[] = [
-  { name: 'Pertamina', logo: 'pertamina.png', w: 900, h: 210, height: 24, color: true },
-  { name: 'Pertamina International Shipping', logo: 'pertamina-international-shipping.png', w: 672, h: 134, height: 26, color: true },
-  { name: 'MDS Retailing (Matahari)', logo: 'mds-retailing.png', w: 281, h: 185, height: 32, color: true },
-  { name: 'Manulife', logo: 'manulife.png', w: 600, h: 110, height: 22, color: true },
-  { name: 'Allianz', logo: 'allianz.png', w: 600, h: 156, height: 26, color: true },
-  { name: 'Coursera', logo: 'coursera.png', w: 294, h: 42, height: 16, color: true },
-  { name: 'Assegaf Hamzah & Partners', logo: 'ahp.png', w: 900, h: 289, height: 38, color: true },
-  { name: 'Sweef Capital', logo: 'sweef-capital.png', w: 464, h: 358, height: 40, color: true },
-  { name: 'Menara Santosa', logo: 'menara-santosa.png', w: 143, h: 340, height: 48, color: true },
+  { name: 'Pertamina', logo: 'pertamina.png', w: 900, h: 210, height: 30, color: true },
+  { name: 'Pertamina International Shipping', logo: 'pertamina-international-shipping.png', w: 672, h: 134, height: 29, color: true },
+  { name: 'MDS Retailing (Matahari)', logo: 'mds-retailing.png', w: 281, h: 185, height: 44, color: true },
+  { name: 'Manulife', logo: 'manulife.png', w: 600, h: 110, height: 25, color: true },
+  { name: 'Allianz', logo: 'allianz.png', w: 600, h: 156, height: 29, color: true },
+  { name: 'Coursera', logo: 'coursera.png', w: 294, h: 42, height: 18, color: true },
+  { name: 'Assegaf Hamzah & Partners', logo: 'ahp.png', w: 900, h: 289, height: 36, color: true },
+  { name: 'Sweef Capital', logo: 'sweef-capital.png', w: 464, h: 358, height: 50, color: true },
+  { name: 'Menara Santosa', logo: 'menara-santosa.png', w: 143, h: 340, height: 58, color: true },
   { name: 'Dokter Mobil', logo: 'dokter-mobil.png', w: 314, h: 148, height: 40, color: true },
-  { name: 'Top Coach Indonesia', logo: 'top-coach-indonesia.png', w: 600, h: 116, height: 26, color: true },
-  { name: 'Buteyko Indonesia', logo: 'buteyko-indonesia.png', w: 327, h: 346, height: 46, color: true },
-  { name: 'Indevco', logo: 'indevco.png', w: 196, h: 58, height: 24, color: true },
-  { name: 'Kayella Consumer Partners', logo: 'kayella.png', w: 299, h: 163, height: 40, color: true },
-  { name: 'PT Adimitra Prima Lestari', logo: 'adimitra.png', w: 600, h: 182, height: 38, color: true },
-  { name: 'PT Sagateknindo Sejati', logo: 'sagateknindo.png', w: 600, h: 595, height: 48, color: true },
+  { name: 'Top Coach Indonesia', logo: 'top-coach-indonesia.png', w: 600, h: 116, height: 23, color: true },
+  { name: 'Buteyko Indonesia', logo: 'buteyko-indonesia.png', w: 327, h: 346, height: 52, color: true },
+  { name: 'Indevco', logo: 'indevco.png', w: 196, h: 58, height: 34, color: true },
+  { name: 'Kayella Consumer Partners', logo: 'kayella.png', w: 299, h: 163, height: 51, color: true },
+  { name: 'PT Adimitra Prima Lestari', logo: 'adimitra.png', w: 600, h: 182, height: 31, color: true },
+  { name: 'PT Sagateknindo Sejati', logo: 'sagateknindo.png', w: 600, h: 595, height: 52, color: true },
   { name: 'PT Istana Karang Laut', logo: 'istana-karang-laut.png', w: 200, h: 93, height: 40, color: true },
   { name: 'Folago', logo: 'folago.png', w: 900, h: 226, height: 28, color: true },
-  { name: 'InsurAktif', logo: 'insuraktif.png', w: 338, h: 73, height: 24, color: true },
-  { name: 'CryptoGen', logo: 'cryptogen.png', w: 561, h: 137, height: 26, color: true },
-  { name: 'IT’s Buah', logo: 'its-buah.png', w: 430, h: 458, height: 48, color: true },
-  { name: 'One Vision', logo: 'one-vision.png', w: 235, h: 256, height: 46, color: true },
+  { name: 'InsurAktif', logo: 'insuraktif.png', w: 338, h: 73, height: 28, color: true },
+  { name: 'CryptoGen', logo: 'cryptogen.png', w: 561, h: 137, height: 32, color: true },
+  { name: 'IT’s Buah', logo: 'its-buah.png', w: 430, h: 458, height: 52, color: true },
+  { name: 'One Vision', logo: 'one-vision.png', w: 235, h: 256, height: 52, color: true },
 ];
 
 /* Ecosystem partners (About page), not clients. Same shape as Client. IDMC's white-on-black logo is shown with dark letters and the colour svo.ai mark. */
