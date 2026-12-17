@@ -14,9 +14,12 @@ export const ICONS: Record<string, string> = {
   heart: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.3a4.3 4.3 0 017.5 2.5C19.5 15.4 12 20 12 20z"/>',
   instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>',
   linkedin: '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16.5M8 7.6h.01M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6v3.5"/>',
+  chart: '<path d="M3.5 20h17"/><path d="M6.5 17v-5M10.5 17V8M14.5 17v-7M18.5 17V5"/>',
+  building: '<path d="M2.5 20.5h19M4.5 20.5V10l5.5-3.5v14M10 20.5V3.5h9.5v17"/><path d="M13 7.5h3.5M13 11h3.5M13 14.5h3.5M6.8 13h1.4M6.8 16.5h1.4"/>',
+  megaphone: '<path d="M3.5 10v4h3l8.5 4.5v-13L6.5 10z"/><path d="M6.5 14l1.5 5.5h2.5L9.2 14.9M18 9.2a3.5 3.5 0 010 5.6"/>',
   car: '<path d="M3.5 16v-4l2.2-5h12.6l2.2 5v4z"/><path d="M3.5 16v2.5h3V16M17.5 16v2.5h3V16M7 12.5h.01M17 12.5h.01"/>',
 };
 export const icon = (k: string, sw = 1.4) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${(ICONS[k] || '').replace(/<(path|circle|rect)/g, '<$1 pathLength="1"')}</svg>`;
 export const TRUST_ICONS = ['person', 'doc', 'ban', 'shield', 'lock', 'key'];
-export const INDUSTRY_ICONS: Record<string, string> = { insurance: 'shield', legal: 'scale', energy: 'ship', retail: 'bag', manufacturing: 'factory', trading: 'truck', healthcare: 'heart', automotive: 'car' };
+export const INDUSTRY_ICONS: Record<string, string> = { insurance: 'shield', legal: 'scale', energy: 'ship', retail: 'bag', manufacturing: 'factory', trading: 'truck', healthcare: 'heart', finance: 'chart', 'real-estate': 'building', media: 'megaphone', automotive: 'car' };
