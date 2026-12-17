@@ -1,20 +1,23 @@
 ---
-// Client logos as a two-row marquee: the top row drifts left, the bottom row right, both pause on hover.
-// Logos alternate between the rows so each mixes wide and tall marks. Sizes come from `height` in site.ts
+// Logo marquee: by default two rows (top drifts left, bottom right), pausing on hover. `rows={1}` gives one row
+// (About partners). Logos alternate between the rows so each mixes wide and tall marks. A short list is repeated
+// so a row is always wider than the screen. Sizes come from `height` in site.ts
 // (balanced so every logo covers about the same area). Under reduced motion both rows stand still and wrap.
 import { clients, type Client } from '../data/site';
-interface Props { label: string; items?: Client[]; class?: string }
-const { label, items = clients, class: cls } = Astro.props;
-const rows = [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)];
+interface Props { label: string; items?: Client[]; rows?: 1 | 2; class?: string }
+const { label, items = clients, rows: n = 2, class: cls } = Astro.props;
+const rows = n === 1 ? [items] : [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)];
+// Copies per half of the track: enough that one half is at least ~10 logos wide. The track holds two halves.
+const reps = (row: Client[]) => Math.max(1, Math.ceil(10 / row.length));
 ---
 <div class:list={['mq', cls]} role="group" aria-label={label}>
   {rows.map((row, r) => (
     <div class={`mq__row mq__row--${r ? 'right' : 'left'}`}>
       <div class="mq__track">
-        {[0, 1].map((copy) => (
+        {Array.from({ length: reps(row) * 2 }, (_, copy) => (
           <ul aria-hidden={copy ? 'true' : undefined}>
             {row.map((c) => c.logo
-              ? <li style={`--h:${c.height ?? 28}px`}><img src={`/assets/clients/${c.logo}`} width={c.w} height={c.h} alt={copy ? '' : c.name} loading="lazy" decoding="async" /></li>
+              ? <li class={c.color ? undefined : 'mq__mono'} style={`--h:${c.height ?? 28}px`}><img src={`/assets/clients/${c.logo}`} width={c.w} height={c.h} alt={copy ? '' : c.name} loading="lazy" decoding="async" /></li>
               : <li class="mq__name">{c.name}</li>)}
           </ul>
         ))}
