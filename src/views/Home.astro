@@ -24,8 +24,8 @@ const C = {
     svcLabel: 'What we do', svcA: 'Training is where we start.', svcB: 'Systems are what we leave behind.',
     typical: 'Typical start', allServices: 'All services in detail',
     methodH: 'From the first training to everyday use.',
-    methodP: 'Most providers do one piece. Some only train, some only build. AIU covers all four stages, so nothing is lost between them. Tap a stage to see what you leave with.',
-    leaveWith: 'You leave with', tap: 'Tap to see the outcome', again: 'We build it with you, hand you the keys, and move to your next use case.', howMore: 'See how we work',
+    methodP: 'Most providers do one piece. Some only train, some only build. AIU covers all four stages, so nothing is lost between them.',
+    leaveWith: 'You leave with', again: 'We build it with you, hand you the keys, and move to your next use case.', howMore: 'See how we work',
     capLabel: 'Capability building', capA: 'The objective is not tool familiarity.', capB: 'It is operational competency.',
     capFoot: '1 to 2 day intensives · Real business use cases · Automation and creative AI · Post-training advisory',
     indH: 'The AI may be similar. The workflow never is.', indP: 'Every industry runs on different rules, data and people. We design training and systems around how yours actually works.', indMore: 'See industries and case studies',
@@ -66,8 +66,8 @@ const C = {
     svcLabel: 'Layanan kami', svcA: 'Pelatihan adalah titik awal kami.', svcB: 'Sistem adalah yang kami tinggalkan.',
     typical: 'Biasanya dimulai dari', allServices: 'Lihat detail semua layanan',
     methodH: 'Dari pelatihan pertama sampai dipakai setiap hari.',
-    methodP: 'Kebanyakan penyedia hanya mengerjakan satu bagian: ada yang hanya melatih, ada yang hanya membangun. AIU mengerjakan keempat tahap, jadi tidak ada yang hilang di tengah jalan. Ketuk tiap tahap untuk melihat hasilnya.',
-    leaveWith: 'Hasil untuk Anda', tap: 'Ketuk untuk melihat hasil', again: 'Kami bangun bersama Anda, serahkan kuncinya, lalu lanjut ke kebutuhan Anda berikutnya.', howMore: 'Lihat cara kerja kami',
+    methodP: 'Kebanyakan penyedia hanya mengerjakan satu bagian: ada yang hanya melatih, ada yang hanya membangun. AIU mengerjakan keempat tahap, jadi tidak ada yang hilang di tengah jalan.',
+    leaveWith: 'Hasil untuk Anda', again: 'Kami bangun bersama Anda, serahkan kuncinya, lalu lanjut ke kebutuhan Anda berikutnya.', howMore: 'Lihat cara kerja kami',
     capLabel: 'Pengembangan kapabilitas', capA: 'Tujuannya bukan sekadar mengenal alat.', capB: 'Tujuannya kompetensi operasional.',
     capFoot: 'Program intensif 1 sampai 2 hari · Kasus bisnis nyata · AI untuk otomasi dan kreatif · Pendampingan pascapelatihan',
     indH: 'AI-nya mungkin mirip. Alur kerjanya tidak pernah sama.', indP: 'Setiap industri punya aturan, data, dan orang yang berbeda. Kami merancang pelatihan dan sistem sesuai cara kerja industri Anda.', indMore: 'Lihat industri dan studi kasus',
@@ -188,7 +188,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
         <p>{C.methodP}</p>
       </div>
       {stages.map((s, i) => (
-        <button class="step step--fx" aria-expanded="false"><canvas class="bgfx" data-bgfx="stipple" data-bg="#fcfcfa" data-seed={i} aria-hidden="true"></canvas><span class="step__n">{s.n}</span><span class="step__t">{s.t[lang]}</span><p class="step__d">{s.d[lang]}</p><span class="step__out"><span class="mono">{C.leaveWith}</span><span>{s.out[lang]}</span></span><span class="step__hint">{C.tap}</span></button>
+        <article class="step step--fx"><canvas class="bgfx" data-bgfx="stipple" data-bg="#fcfcfa" data-seed={i} aria-hidden="true"></canvas><span class="step__n">{s.n}</span><span class="step__t">{s.t[lang]}</span><p class="step__d">{s.d[lang]}</p><span class="step__out"><span class="mono">{C.leaveWith}</span><span>{s.out[lang]}</span></span></article>
       ))}
       <div class="rail__note">
         <p class="arcline">{ownership[lang].join(' → ')}</p>
@@ -357,9 +357,6 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
       var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
       if (!d) return; e.preventDefault(); var n = (k + d + 4) % 4; tabs[n].focus(); tabs[n].click();
     });
-  });
-  [].forEach.call(document.querySelectorAll('.step'), function (b) {
-    b.addEventListener('click', function () { b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); });
   });
   // AI opportunity score
   var form = document.getElementById('scoreForm'), D = JSON.parse(form.getAttribute('data-score'));
