@@ -5,7 +5,7 @@ import CtaBand from '../components/CtaBand.astro';
 import Num from '../components/Num.astro';
 import TrustGrid from '../components/TrustGrid.astro';
 import ClientStrip from '../components/ClientStrip.astro';
-import LogoRow from '../components/LogoRow.astro';
+import LogoMarquee from '../components/LogoMarquee.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
 import { icon } from '../data/icons';
 import { team, teamLine, principles, stats, statsNote, story, beliefs, ecosystem, partners, trust, COLORS } from '../data/site';
@@ -134,16 +134,21 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
   </section>
 
   <section class="sec sec--tight" id="partners">
-    <div class="wrap" data-sc-in>
+    <div class="wrap partners" data-sc-in>
       <h2 class="d-md">{C.partnersH}</h2>
-      <LogoRow items={partners} label={C.partnersH} />
+      <LogoMarquee items={partners} rows={1} label={C.partnersH} class="mq--partners" />
     </div>
   </section>
 
   <section class="sec sec--tight">
-    <div class="wrap jumpnav" data-sc-in>
-      <span class="mono" style="margin-right:.6rem">{C.ecoH}</span>
-      {ecosystem.map((e, i) => e.url ? <a class="btn btn--ghost" href={e.url} rel="noopener"><span class="dot" style={`background:${fc[i]}`}></span>{e.t}</a> : <span class="btn btn--ghost" style="cursor:default"><span class="dot" style={`background:${fc[i]}`}></span>{e.t}</span>)}
+    <div class="wrap eco" data-sc-in>
+      <span class="mono">{C.ecoH}</span>
+      <ul class="eco__row" aria-label={C.ecoH}>
+        {ecosystem.map((e) => {
+          const mark = e.logo ? <img src={e.logo} width={e.w} height={e.h} alt={e.t} loading="lazy" decoding="async" style={`--h:${e.height ?? 28}px`} /> : <span class="eco__name">{e.t}</span>;
+          return <li>{e.url ? <a href={e.url} rel="noopener" target="_blank">{mark}</a> : mark}</li>;
+        })}
+      </ul>
     </div>
   </section>
 

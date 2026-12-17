@@ -393,12 +393,12 @@ export const clients: Client[] = [
   { name: 'One Vision', logo: 'one-vision.png', w: 235, h: 256, height: 52, color: true },
 ];
 
-/* Ecosystem partners (About page), not clients. Same shape as Client. IDMC's white-on-black logo is shown with dark letters and the colour svo.ai mark. */
+/* Ecosystem partners (About page), not clients. Same shape and sizing rule as Client. IDMC's white-on-black logo is shown with dark letters and the colour svo.ai mark. */
 export const partners: Client[] = [
-  { name: 'Exabytes', logo: 'exabytes.png', w: 752, h: 162, height: 24, color: true },
-  { name: 'Hostinger', logo: 'hostinger.png', w: 563, h: 316, height: 40, color: true },
+  { name: 'Exabytes', logo: 'exabytes.png', w: 752, h: 162, height: 28, color: true },
+  { name: 'Hostinger', logo: 'hostinger.png', w: 563, h: 316, height: 48, color: true },
   { name: 'IDMC (powered by svo.ai)', logo: 'idmc.png', w: 650, h: 292, height: 36, color: true },
-  { name: 'Denka Robotics', logo: 'denka-robotics.png', w: 147, h: 152, height: 46, color: true },
+  { name: 'Denka Robotics', logo: 'denka-robotics.png', w: 147, h: 152, height: 52, color: true },
 ];
 
 /* Founding partners. social: personal Instagram and LinkedIn URLs; an empty string shows the icon without a link until the URL is filled in. */
@@ -441,11 +441,15 @@ export const beliefs: LL = {
   id: ['Strategi bukan implementasi. Prototipe bukan produksi.', 'Tujuannya bukan sekadar kenal tool, tapi mampu menjalankan operasional dengan AI.', 'AI-nya mungkin mirip. Alur kerjanya tidak pernah sama.', 'Manusia tetap memegang kendali. Setiap sistem punya titik review manusia di keputusan penting.'],
 };
 
-export const ecosystem = [
+/* AIU's own products and ventures (About, Ecosystem row). logo: path under /public; height uses the same sizing rule
+   as Client. Without a logo the name shows as text. */
+export type Eco = { t: string; url: string; logo?: string; w?: number; h?: number; height?: number };
+export const ecosystem: Eco[] = [
   { t: 'AIU Masterclass', url: 'https://aiumasterclass.web.id' },
   { t: 'AI Boss Camp', url: 'https://aibosscamp.com' },
-  { t: 'KidsPreneur', url: '' },
-  { t: 'InsurAktif', url: '' },
+  { t: 'KidsPreneur', url: 'https://www.kidspreneur.id', logo: '/assets/ecosystem/kidspreneur.png', w: 900, h: 229, height: 32 },
+  { t: 'InsurAktif', url: '', logo: '/assets/clients/insuraktif.png', w: 338, h: 73, height: 28 },
+  { t: 'Sambungan', url: 'https://sambungan.com', logo: '/assets/ecosystem/sambungan.png', w: 177, h: 40, height: 30 },
 ];
 
 export const EMAIL = 'aiuniversity2025@gmail.com';
