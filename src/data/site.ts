@@ -445,8 +445,8 @@ export const beliefs: LL = {
    as Client. Without a logo the name shows as text. */
 export type Eco = { t: string; url: string; logo?: string; w?: number; h?: number; height?: number };
 export const ecosystem: Eco[] = [
-  { t: 'AIU Masterclass', url: 'https://aiumasterclass.web.id' },
-  { t: 'AI Boss Camp', url: 'https://aibosscamp.com' },
+  { t: 'AIU Masterclass', url: 'https://aiumasterclass.web.id', logo: '/assets/ecosystem/aiu-masterclass.png', w: 900, h: 98, height: 17 },
+  { t: 'AI Boss Camp', url: 'https://aibosscamp.com', logo: '/assets/ecosystem/ai-boss-camp.png', w: 704, h: 208, height: 37 },
   { t: 'KidsPreneur', url: 'https://www.kidspreneur.id', logo: '/assets/ecosystem/kidspreneur.png', w: 900, h: 229, height: 32 },
   { t: 'InsurAktif', url: '', logo: '/assets/clients/insuraktif.png', w: 338, h: 73, height: 28 },
   { t: 'Sambungan', url: 'https://sambungan.com', logo: '/assets/ecosystem/sambungan.png', w: 177, h: 40, height: 30 },
