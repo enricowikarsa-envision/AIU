@@ -110,7 +110,7 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
             <div class="bio__body">
               <h3>{m.name}</h3>
               <p class="role">{m.role[lang]}</p>
-              {m.bio[lang].map((p) => <p>{p}</p>)}
+              {m.bio[lang].map((p) => <p set:html={p}></p>)}
               <p class="links">{m.links.map((l) => <a href={l[1]} rel="noopener">{l[0]}</a>)}<span class="soc">{SOC.map(([k, label]) => <a href={m.social[k] || undefined} rel="noopener" target={m.social[k] ? "_blank" : undefined} aria-label={`${m.name} on ${label}`} title={label} set:html={icon(k, 1.5)} />)}</span></p>
             </div>
           </article>

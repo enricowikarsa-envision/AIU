@@ -351,6 +351,12 @@ a { text-decoration: none; }
 .person .person__bio { margin-top: .6rem; color: #3b3a35; font-size: .9rem; line-height: 1.5; }
 .person .person__bio a { color: var(--sc-ink); text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--blue); }
 .person .person__bio a:hover { color: var(--blue); }
+.team__grid .person { display: flex; flex-direction: column; }
+.person .person__soc { display: flex; gap: .35rem; margin-top: auto; padding-top: .9rem; }
+.person .person__soc a { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1px solid var(--line); color: var(--sc-ink); text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
+.person .person__soc a:hover { background: var(--sc-ink); border-color: var(--sc-ink); color: #fcfcfa; }
+.person .person__soc svg { width: 1rem; height: 1rem; }
+@media (max-width: 860px) { .person .person__soc { gap: .5rem; } .person .person__soc a { width: 2.75rem; height: 2.75rem; } .person .person__soc svg { width: 1.15rem; height: 1.15rem; } }
 @media (max-width: 860px) { .ind__rows > a.ind__row { grid-template-columns: minmax(0, 1fr); gap: .5rem; } }
 .proof--4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; }
 .proof--4 .proof__item { min-width: 0; flex-direction: column; align-items: flex-start; gap: .5rem; }
