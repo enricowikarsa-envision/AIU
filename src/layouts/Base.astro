@@ -5,6 +5,7 @@ import '../styles/site.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { type Lang, type RouteKey, routes, WA } from '../i18n/ui';
+import { SOCIAL } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -34,6 +35,7 @@ const org = {
   slogan: 'AI for You',
   url: site,
   logo: `${site}/assets/aiu-logo.svg`,
+  sameAs: [SOCIAL.instagram, SOCIAL.linkedin],
   image: `${site}/og.png`,
   description: 'AI training, automation and systems, content and digital IP, and AI advisory for Indonesian companies.',
   areaServed: { '@type': 'Country', name: 'Indonesia' },

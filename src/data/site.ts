@@ -527,3 +527,9 @@ export const faqCore: Record<'en' | 'id', [string, string][]> = {
     ['Bagaimana kerja sama dimulai?', 'Dengan proposal pelatihan atau konsultasi gratis. Ceritakan tentang tim Anda dan kami kirimkan proposal yang disesuaikan dalam 2 hari kerja, atau kami petakan satu alur kerja bersama Anda terlebih dulu.'],
   ],
 };
+
+// AIU company social accounts (confirmed by Enrico, December 2026)
+export const SOCIAL = {
+  instagram: 'https://www.instagram.com/aiuna.co/',
+  linkedin: 'https://www.linkedin.com/company/aiuniversity-agency/',
+};

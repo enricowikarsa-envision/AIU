@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { t, WA, WA_DISPLAY, type Lang } from '../i18n/ui';
-import { EMAIL, modules } from '../data/site';
+import { EMAIL, modules, SOCIAL } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -118,6 +118,8 @@ const cfg = JSON.stringify({ wa: WA, head: C.msgHead, copied: C.copied, fmtName:
       <ul class="lines" data-sc-in>
         <li><i style="background:#2e8a57"></i><span><b><a href={WA}>{WA_DISPLAY}</a></b> · WhatsApp</span></li>
         <li><i style="background:#2f56d9"></i><span><b><a href={`mailto:${EMAIL}`}>{EMAIL}</a></b> · Email</span></li>
+        <li><i style="background:#e2a72e"></i><span><b><a href={SOCIAL.instagram} rel="noopener" target="_blank">@aiuna.co</a></b> · Instagram</span></li>
+        <li><i style="background:#d9533f"></i><span><b><a href={SOCIAL.linkedin} rel="noopener" target="_blank">AIU</a></b> · LinkedIn</span></li>
       </ul>
     </div>
   </section>
