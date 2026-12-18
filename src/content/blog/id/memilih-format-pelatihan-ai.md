@@ -1,6 +1,6 @@
 ---
 title: "Cara memilih format pelatihan AI untuk perusahaan Anda"
-description: "Keynote, workshop setengah hari, intensif 1 hari, atau 2 hari? Pilih berdasarkan hasil yang Anda butuhkan, bukan jam yang tersedia. Panduan dengan contoh nyata dari program AIU."
+description: "Keynote, workshop setengah hari, atau intensif 1 sampai 2 hari? Pilih berdasarkan hasil yang Anda butuhkan, dengan contoh nyata dari program AIU."
 date: 2026-12-11
 author: "Enrico Wikarsa"
 tags: ["Pelatihan AI", "L&D", "Adopsi AI"]

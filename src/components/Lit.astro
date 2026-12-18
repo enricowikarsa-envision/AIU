@@ -4,9 +4,15 @@ import { statues } from '../data/site';
 import type { Lang } from '../i18n/ui';
 const { name, lang, class: cls = '', style = '', eager = false } = Astro.props as { name: keyof typeof statues; lang: Lang; class?: string; style?: string; eager?: boolean };
 const s = statues[name];
+// Phones get an 800px-wide copy (public/assets/*-800.webp) for the image and the
+// light mask alike, so a phone downloads one small file per statue, not the full one.
+const sm = s.src.replace(/\.webp$/, '-800.webp');
 ---
-<div class={`lit ${cls}`} style={`--src: url('${s.src}');${style}`}>
-  <img src={s.src} width={s.w} height={s.h} alt={s.alt[lang]} loading={eager ? 'eager' : 'lazy'} decoding="async">
+<div class={`lit ${cls}`} style={`--src: url('${s.src}'); --src-sm: url('${sm}');${style}`}>
+  <picture>
+    <source media="(max-width: 860px)" srcset={sm}>
+    <img src={s.src} width={s.w} height={s.h} alt={s.alt[lang]} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async">
+  </picture>
   <div class="sheen sheen--c" aria-hidden="true"></div>
   <div class="sheen sheen--h" aria-hidden="true"></div>
 </div>

@@ -1,5 +1,5 @@
 ---
-title: "Apa yang perlu disiapkan sebelum pelatihan AI di perusahaan Anda"
+title: "Persiapan sebelum pelatihan AI di perusahaan Anda"
 description: "Checklist 7 poin untuk HR, L&D, dan kepala departemen: target hasil, tugas nyata, aturan data, akses tools, dan penanggung jawab setelah sesi."
 date: 2026-12-11
 author: "Enrico Wikarsa"

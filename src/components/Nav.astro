@@ -26,7 +26,6 @@ const links = ['training', 'services', 'industries', 'blog', 'about'] as const;
   </div>
   <nav aria-label="Mobile">
     {links.map((k) => <a href={r(k, lang)} aria-current={current === k ? 'page' : undefined}>{u.nav[k]}</a>)}
-    <a href={alt} lang={lang === 'en' ? 'id' : 'en'}>{u.switchTo}</a>
   </nav>
   <div class="drawer__cta"><a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a><a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a></div>
 </div>

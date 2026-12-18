@@ -14,7 +14,7 @@ const u = t(lang);
 const C = {
   en: {
     title: 'Industries and case studies · AI for Indonesian businesses | AIU',
-    desc: 'How AIU applies AI training and systems across insurance, finance and investment, legal, energy and shipping, real estate and construction, retail, media and agencies, manufacturing, trading, healthcare and automotive services, with case studies and results.',
+    desc: 'How AIU applies AI training and systems across 11 industries, from insurance and finance to manufacturing and healthcare, with case studies and results.',
     label: 'Industries', h1: 'The AI may be similar. The workflow never is.',
     lede: 'Every industry runs on different rules, data and people. AIU designs training and systems around how your sector actually works, with proof from teams like yours.',
     jump: 'Jump to', cases: 'Client results',
@@ -29,8 +29,8 @@ const C = {
   },
   id: {
     title: 'Industri dan studi kasus · AI untuk bisnis Indonesia | AIU',
-    desc: 'Bagaimana AIU menerapkan pelatihan dan sistem AI di asuransi, keuangan dan investasi, hukum, energi dan pelayaran, real estate dan konstruksi, ritel, media dan agensi, manufaktur, perdagangan, kesehatan, dan layanan otomotif, lengkap dengan studi kasus dan hasilnya.',
-    label: 'Industri', h1: 'AI-nya mungkin mirip. Alur kerjanya tidak pernah sama.',
+    desc: 'Penerapan pelatihan dan sistem AI oleh AIU di 11 industri, dari asuransi dan keuangan hingga manufaktur dan kesehatan, lengkap dengan studi kasus.',
+    label: 'Industri', h1: 'AI-nya mirip. Alur kerjanya selalu berbeda.',
     lede: 'Setiap industri punya aturan, data, dan orang yang berbeda. AIU merancang pelatihan dan sistem sesuai cara kerja industri Anda, dengan bukti dari tim yang mirip dengan tim Anda.',
     jump: 'Langsung ke', cases: 'Hasil klien',
     challenges: 'Tantangan umum', uses: 'Di mana AI membantu', proof: 'Bukti', start: 'Rekomendasi awal', talk: 'Diskusikan',
@@ -93,7 +93,7 @@ const lightOf: Record<string, number> = { [COLORS.blue]: 0, [COLORS.green]: 1, [
     <div class="wrap split">
       <h2 class="d-lg" data-sc-in>{C.alsoH}</h2>
       <div data-sc-in>
-        <ul class="lines">{alsoWorking[lang].map((x, i) => <li><i style={`background:${fc[i % 4]}`}></i><span>{x}</span></li>)}</ul>
+        <ul class="lines lines--contact">{alsoWorking[lang].map((x, i) => <li><span class="lines__ic" style={`color:${fc[i % 4]}`} set:html={icon(['cap', 'heart'][i] || 'doc', 1.5)}></span><span>{x}</span></li>)}</ul>
         <h3 class="d-sm" style="margin:2.4rem 0 .6rem">{C.noneH}</h3>
         <p style="margin:0 0 1.2rem;color:var(--sc-ink-soft);line-height:1.55;max-width:36rem">{C.noneP}</p>
         <div class="ph__row" style="margin-top:0"><a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a><a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a></div>

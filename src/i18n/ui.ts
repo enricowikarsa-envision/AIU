@@ -40,7 +40,7 @@ export const ui = {
       contact: 'Contact',
       privacy: 'Privacy policy',
       terms: 'Terms of use',
-      rights: '© 2026 AIU',
+      rights: '© 2026 AIU (formerly AI University & Agency)',
     },
     band: {
       title: "Let's build AI your team actually uses.",
@@ -77,7 +77,7 @@ export const ui = {
       contact: 'Kontak',
       privacy: 'Kebijakan privasi',
       terms: 'Ketentuan penggunaan',
-      rights: '© 2026 AIU',
+      rights: '© 2026 AIU (sebelumnya AI University & Agency)',
     },
     band: {
       title: 'Mari bangun AI yang benar-benar dipakai tim Anda.',

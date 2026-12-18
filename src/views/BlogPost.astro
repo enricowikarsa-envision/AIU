@@ -32,7 +32,7 @@ const toc = [
   ...(faq.length ? [{ id: 'faq', text: u.faqH }] : []),
 ];
 const ld: object[] = [
-  { '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': `${url}#article`, headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), dateModified: (post.data.updated ?? post.data.date).toISOString(), inLanguage: lang === 'en' ? 'en' : 'id-ID', author, publisher: { '@id': `${site}/#org` }, mainEntityOfPage: url, isPartOf: { '@type': 'Blog', name: 'AIU Blog', url: new URL(r('blog', lang), site).href }, image: post.data.cover ? new URL(post.data.cover, site).href : `${site}/og.png`, keywords: post.data.tags.join(', '), articleSection: post.data.tags[0], wordCount: words },
+  { '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': `${url}#article`, headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), dateModified: (post.data.updated ?? post.data.date).toISOString(), inLanguage: lang === 'en' ? 'en' : 'id-ID', author, publisher: { '@id': `${site}/#org` }, mainEntityOfPage: url, isPartOf: { '@type': 'Blog', name: 'AIU Blog', url: new URL(r('blog', lang), site).href }, image: post.data.cover ? new URL(post.data.cover, site).href : `${site}/og.jpg`, keywords: post.data.tags.join(', '), articleSection: post.data.tags[0], wordCount: words },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: u.home, item: new URL(lang === 'en' ? '/' : '/id', site).href },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: new URL(r('blog', lang), site).href },

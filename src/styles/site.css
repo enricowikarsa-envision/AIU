@@ -10,8 +10,11 @@
 .lang { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 .7rem; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--sc-ink) 22%, transparent); font-family: "Geist Mono", monospace; font-size: .78rem; letter-spacing: .06em; color: var(--sc-ink); }
 .lang:hover { border-color: var(--sc-ink); }
 .menu-btn { display: none; min-height: 44px; padding: 0 1rem; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--sc-ink) 22%, transparent); background: transparent; cursor: pointer; font-size: .9rem; }
-.drawer { position: fixed; inset: 0; z-index: 80; background: #f4f3ef; display: none; flex-direction: column; padding: 1.1rem var(--sc-gutter) 2rem; }
-.drawer.is-open { display: flex; }
+/* Menu drawer: slides in from the right. Only transform and visibility change, so it stays cheap to render. */
+.drawer { position: fixed; inset: 0; z-index: 80; background: #f4f3ef; display: flex; flex-direction: column; padding: 1.1rem var(--sc-gutter) 2rem;
+  transform: translate3d(100%, 0, 0); visibility: hidden; transition: transform 300ms cubic-bezier(.22, .61, .36, 1), visibility 0s 300ms; }
+.drawer.is-open { transform: none; visibility: visible; transition: transform 300ms cubic-bezier(.22, .61, .36, 1), visibility 0s; }
+@media (prefers-reduced-motion: reduce) { .drawer, .drawer.is-open { transition: none; } }
 .drawer__top { display: flex; justify-content: space-between; align-items: center; }
 .drawer nav { margin-top: 2.5rem; display: flex; flex-direction: column; }
 .drawer nav a { font-size: 1.9rem; font-weight: 300; letter-spacing: -.035em; padding: .55rem 0; border-bottom: 1px solid var(--line); }
@@ -315,7 +318,8 @@
 .bio h3 { margin: 0; font-weight: 400; font-size: 1.35rem; letter-spacing: -.025em; }
 .bio .role { margin: .3rem 0 .9rem; font-family: "Geist Mono", monospace; font-size: .7rem; letter-spacing: .05em; text-transform: uppercase; color: var(--sc-ink-soft); }
 .bio p { margin: 0 0 .7rem; color: #2b2b27; line-height: 1.55; font-size: .97rem; }
-.bio .links { margin-top: auto; padding-top: .3rem; display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem; font-size: .9rem; }
+.bio .links { margin-top: auto; padding-top: .3rem; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: .4rem 1rem; font-size: .9rem; }
+@media (max-width: 860px) { .bio .soc { gap: .5rem; } .bio .soc a { width: 2.6rem; height: 2.6rem; } .bio .soc svg { width: 1.15rem; height: 1.15rem; } }
 .bio .links a { color: var(--sc-ink); text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--blue); }
 .bio .soc { display: inline-flex; gap: .35rem; align-items: center; }
 .bio .soc a { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1px solid var(--line); color: var(--sc-ink); text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
@@ -405,7 +409,7 @@
 .mb__hrs { font-size: clamp(2.8rem, 5vw, 4.2rem); font-weight: 300; letter-spacing: -.06em; line-height: .9; }
 .mb__fmt { font-size: 1.35rem; letter-spacing: -.02em; line-height: 1.25; }
 .mb__note { margin: 0; color: #bdbab2; font-size: .92rem; line-height: 1.5; }
-.mb__sum .btn { margin-top: auto; align-self: flex-start; }
+.mb__sum .btn { margin-top: auto; align-self: center; max-width: 100%; white-space: normal; justify-content: center; text-align: center; }
 @media (max-width: 860px) { .mb { grid-template-columns: minmax(0, 1fr); } .mb__mod { grid-template-columns: auto minmax(0, 1fr); } .mb__lv { grid-column: 2; text-align: left; } }
 
 /* D. pinned stage stepper */
@@ -641,3 +645,72 @@
 .brandtag { display: inline-flex; align-items: center; gap: .45rem; flex: none; padding: .28rem .62rem .28rem .5rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 38%, transparent); background: color-mix(in srgb, var(--c) 9%, #fcfcfa); color: var(--sc-ink); font-family: "Geist Mono", ui-monospace, monospace; font-size: .64rem; letter-spacing: .06em; text-transform: uppercase; line-height: 1.2; white-space: nowrap; }
 .brandtag i { display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
 .tagrow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; }
+
+/* ================= CTA pairs: equal width (December 2026) =================
+   Kept last in site.css so it wins over the flex rules for .ph__row and .band__cta above.
+   Every pair of buttons (hero, page heroes, closing bands, FAQ) gets two equal
+   columns sized to the longer label; they stack at the same width on phones. */
+.h-sub .row, .ph__row, .band__cta { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: fit-content; max-width: 100%; gap: .75rem; align-items: stretch; }
+.h-sub .row > .btn, .ph__row > .btn, .band__cta > .btn { justify-content: center; text-align: center; }
+@media (max-width: 640px) {
+  .h-sub .row, .ph__row, .band__cta { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Long button labels wrap inside their card instead of running past it
+   (e.g. "Talk about: Media, marketing and creative agencies" on Industries). */
+.iblock2 .full > .btn { white-space: normal; max-width: 100%; text-align: center; line-height: 1.3; }
+@media (max-width: 640px) {
+  .btn { white-space: normal; max-width: 100%; text-align: center; line-height: 1.3; }
+  .iblock2 .full > .btn { width: 100%; justify-content: center; }
+}
+
+/* Proposal form: free-text field under Modules of interest when Others is ticked */
+.pform .mods-other { margin-top: .9rem; }
+.pform .mods-other label { font-weight: 400; font-size: .9rem; color: var(--sc-ink-soft); }
+
+/* Dropdowns: a clear down arrow in a dark circle, with room so the text never runs under it */
+select, .pform select { -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23171716'/%3E%3Cpath d='M7.5 10l4.5 4.5 4.5-4.5' fill='none' stroke='%23fcfcfa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right .85rem center; background-size: 1.6rem 1.6rem; }
+.pform select { padding-right: 3.3rem; cursor: pointer; }
+select::-ms-expand { display: none; }
+
+/* Contact icons (phone, mail, Instagram, LinkedIn) in round frames, matching the founding partner icons */
+.lines--contact li { align-items: center; }
+.lines__ic, .footer__ic > span:first-child { display: grid; place-items: center; flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--line); color: var(--sc-ink); }
+.lines__ic svg, .footer__ic > span:first-child svg { width: 1.05rem; height: 1.05rem; }
+.footer__cols a.footer__ic { display: inline-flex; align-items: center; gap: .65rem; min-height: 2.4rem; }
+.footer__ic > span:first-child { width: 2rem; height: 2rem; border-color: #3a3a36; color: #f3f1ec; }
+
+/* Footer links on phones: rows at least 44px tall */
+@media (max-width: 860px) {
+  .footer__cols div { gap: 0; }
+  .footer__cols div > a, .footer__cols a.footer__ic { display: flex; align-items: center; min-height: 44px; }
+  .footer__cols .mono { margin-bottom: .3rem; }
+}
+
+/* FAQ head (home): the column is narrow on desktop, so its two buttons stack at one
+   equal width instead of squeezing side by side. Any pair that still runs out of room
+   wraps its label inside the button rather than spilling past it. */
+.faqs__head .band__cta { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); max-width: 100%; }
+.h-sub .row > .btn, .ph__row > .btn, .band__cta > .btn { white-space: normal; line-height: 1.3; min-width: 0; }
+
+/* Footer on desktop: brand on its own row, then the five link groups spread evenly
+   from the left edge to the right edge. Phones keep the stacked 44px rows above. */
+@media (min-width: 861px) {
+  .footer__brand { flex: 1 1 100%; max-width: none; }
+  .footer__brand p { max-width: 26rem; }
+  .footer__cols { flex: 1 1 100%; justify-content: space-between; gap: 2.5rem 2rem; }
+}
+@media (min-width: 1024px) { .footer__cols { flex-wrap: nowrap; } }
+
+/* Training modules card: a soft lift on hover so the proposal button reads as clickable */
+.mb__sum .btn { transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease; }
+.mb__sum .btn:hover, .mb__sum .btn:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 20px rgb(0 0 0 / .28); }
+@media (prefers-reduced-motion: reduce) { .mb__sum .btn:hover, .mb__sum .btn:focus-visible { transform: none; } }
+
+/* Every main button: the same soft lift on hover (mouse only, so touch screens don't stick) */
+@media (hover: hover) {
+  .btn:hover, .btn:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 18px rgb(0 0 0 / .12); }
+}
+@media (prefers-reduced-motion: reduce) { .btn:hover, .btn:focus-visible { transform: none; } }

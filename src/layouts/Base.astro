@@ -5,6 +5,7 @@ import '../styles/site.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { type Lang, type RouteKey, routes, WA } from '../i18n/ui';
+import { SOCIAL } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -34,7 +35,8 @@ const org = {
   slogan: 'AI for You',
   url: site,
   logo: `${site}/assets/aiu-logo.svg`,
-  image: `${site}/og.png`,
+  sameAs: [SOCIAL.instagram, SOCIAL.linkedin],
+  image: `${site}/og.jpg`,
   description: 'AI training, automation and systems, content and digital IP, and AI advisory for Indonesian companies.',
   areaServed: { '@type': 'Country', name: 'Indonesia' },
   address: { '@type': 'PostalAddress', addressLocality: 'Jakarta', addressCountry: 'ID' },
@@ -62,10 +64,13 @@ const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:url" content={canonical}>
-<meta property="og:image" content={ogImage ? new URL(ogImage, site).href : `${site}/og.png`}>
+<meta property="og:image" content={ogImage ? new URL(ogImage, site).href : `${site}/og.jpg`}>
 <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'id_ID'}>
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/Geist-Light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/sc/scrollcraft.css">
@@ -82,6 +87,20 @@ const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `
 <script is:inline src="/sc/bgfx.js" defer></script>
 <script is:inline src="/sc/inner.js" defer></script>
 <script is:inline>
+/* Phones (860px and narrower), before the scroll engine mounts:
+   data-sc-span-sm replaces data-sc-span, so pinned acts hold the page for fewer screens;
+   data-sc-act-sm replaces data-sc-act (a pan becomes a plain flow and its rail stacks in CSS);
+   canvases marked data-bgfx-desktop are removed, so only the key textures stay live
+   and the CSS aura shows in their place. */
+if (matchMedia('(max-width: 860px)').matches) {
+  [].forEach.call(document.querySelectorAll('[data-sc-span-sm]'), function (el) { el.setAttribute('data-sc-span', el.getAttribute('data-sc-span-sm')); });
+  [].forEach.call(document.querySelectorAll('[data-sc-act-sm]'), function (el) {
+    el.setAttribute('data-sc-act', el.getAttribute('data-sc-act-sm'));
+    el.classList.add('sc-act--sm');
+    [].forEach.call(el.querySelectorAll('[data-sc-pan]'), function (r) { r.removeAttribute('data-sc-pan'); });
+  });
+  [].forEach.call(document.querySelectorAll('canvas[data-bgfx-desktop]'), function (c) { c.parentNode.removeChild(c); });
+}
 ScrollCraft.mount(document.body);
 /* Nav: drawer and scrolled state */
 (function () {
