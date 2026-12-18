@@ -53,6 +53,7 @@ const C = {
 const people = team.map((m) => ({ '@context': 'https://schema.org', '@type': 'Person', name: m.name, jobTitle: m.role.en, worksFor: { '@id': `${Astro.site!.origin}/#org` }, sameAs: [...m.links.map((l) => l[1]), ...Object.values(m.social).filter(Boolean)] }));
 const SOC = [['instagram', 'Instagram'], ['linkedin', 'LinkedIn']] as const;
 const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
+const BELIEF_ICONS = ['route', 'wrench', 'flow', 'person'];
 ---
 <Base lang={lang} title={C.title} description={C.desc} route="about" jsonld={people}>
   <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="advisory" light={3} tex="prism" seed={4}>
@@ -123,7 +124,7 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
   <section class="sec sec--stone">
     <div class="wrap split">
       <h2 class="d-lg" data-sc-in>{C.beliefH}</h2>
-      <ul class="lines" data-sc-in data-sc-stagger="50">{beliefs[lang].map((x, i) => <li><i style={`background:${fc[i]}`}></i><span><b>{x}</b></span></li>)}</ul>
+      <ul class="lines lines--contact" data-sc-in data-sc-stagger="50">{beliefs[lang].map((x, i) => <li><span class="lines__ic" style={`color:${fc[i % 4]}`} set:html={icon(BELIEF_ICONS[i] || 'doc', 1.5)}></span><span><b>{x}</b></span></li>)}</ul>
     </div>
   </section>
 
