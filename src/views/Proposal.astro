@@ -16,7 +16,7 @@ const C = {
     next: [['You submit the form', '(2 minutes).'], ['Short call:', 'we learn about your team, goals and timing (15 to 30 minutes).'], ['Tailored proposal:', 'program design, format, agenda and investment, within 2 working days.'], ['Pre-session briefing:', 'we customize the materials to your industry and use cases.']],
     f: {
       name: 'Full name', company: 'Company', job: 'Job title', wa: 'WhatsApp number', email: 'Work email', industry: 'Industry', size: 'Number of participants',
-      who: 'Who will attend?', format: 'Preferred format', delivery: 'Delivery', loc: 'Location (if on-site)', timing: 'Preferred timing', timingPh: 'For example: March 2027, or 12 to 13 March', other: 'Others', otherT: 'Other topics', otherPh: 'Tell us the topics you have in mind', goal: 'What do you want AI to help your team with?', mods: 'Modules of interest', impl: 'Interested in implementation after training?',
+      who: 'Who will attend?', format: 'Preferred format', delivery: 'Delivery', loc: 'Location (if on-site)', timing: 'Preferred timing', timingPh: 'For example: March 2027, or 12 to 13 March', other: 'Others', otherT: 'Other topics', otherPh: 'Tell us the topics you have in mind', goal: 'What do you want AI to help your team with?', mods: 'Modules of interest', impl: 'Interested in implementation after training?', next: 'What would you like as the next step?', nextT: 'Other next step', nextPh: 'Tell us what you have in mind',
     },
     industries: ['Insurance', 'Financial services and investment', 'Legal and professional services', 'Energy, shipping and industrial', 'Real estate, property and construction', 'Retail and consumer', 'Media, marketing and creative agencies', 'Manufacturing', 'Trading and distribution', 'Healthcare and wellness', 'Automotive services', 'Education', 'Other'],
     sizes: ['1 to 10', '11 to 30', '31 to 100', '100+'],
@@ -24,6 +24,7 @@ const C = {
     formats: ['Keynote', 'Half-day', '1-day', '2-day', 'Not sure'],
     deliveries: ['On-site', 'Online', 'Hybrid'],
     impls: ['Yes', 'Maybe', 'Not now'],
+    nexts: ['Schedule a meeting soon', 'Get a direct quotation', 'Receive more information first', 'Other'],
     send: 'Send my request',
     note: 'Protected under our NDA-by-default policy and handled in line with UU PDP. Sending opens a WhatsApp message to AIU with your answers; nothing is stored on this website.',
     err: 'Please fill in the required fields marked with *.',
@@ -42,7 +43,7 @@ const C = {
     next: [['Isi formulir', '(2 menit).'], ['Diskusi singkat:', 'kami pelajari tim, tujuan, dan jadwal Anda (15 sampai 30 menit).'], ['Proposal khusus:', 'desain program, format, agenda, dan investasi, dalam 2 hari kerja.'], ['Briefing sebelum sesi:', 'materi kami sesuaikan dengan industri dan kebutuhan Anda.']],
     f: {
       name: 'Nama lengkap', company: 'Perusahaan', job: 'Jabatan', wa: 'Nomor WhatsApp', email: 'Email kantor', industry: 'Industri', size: 'Jumlah peserta',
-      who: 'Siapa yang akan ikut?', format: 'Format yang diinginkan', delivery: 'Pelaksanaan', loc: 'Lokasi (jika on-site)', timing: 'Waktu yang diinginkan', timingPh: 'Misalnya: Maret 2027, atau 12 sampai 13 Maret', other: 'Lainnya', otherT: 'Topik lain', otherPh: 'Ceritakan topik yang Anda butuhkan', goal: 'Apa yang ingin dibantu AI untuk tim Anda?', mods: 'Modul yang diminati', impl: 'Tertarik lanjut ke implementasi setelah pelatihan?',
+      who: 'Siapa yang akan ikut?', format: 'Format yang diinginkan', delivery: 'Pelaksanaan', loc: 'Lokasi (jika on-site)', timing: 'Waktu yang diinginkan', timingPh: 'Misalnya: Maret 2027, atau 12 sampai 13 Maret', other: 'Lainnya', otherT: 'Topik lain', otherPh: 'Ceritakan topik yang Anda butuhkan', goal: 'Apa yang ingin dibantu AI untuk tim Anda?', mods: 'Modul yang diminati', impl: 'Tertarik lanjut ke implementasi setelah pelatihan?', next: 'Apa langkah berikutnya yang Anda inginkan?', nextT: 'Langkah lain', nextPh: 'Ceritakan yang Anda inginkan',
     },
     industries: ['Asuransi', 'Jasa keuangan dan investasi', 'Hukum dan jasa profesional', 'Energi, pelayaran, dan industri', 'Real estate, properti, dan konstruksi', 'Ritel dan consumer', 'Media, marketing, dan agensi kreatif', 'Manufaktur', 'Perdagangan dan distribusi', 'Kesehatan dan wellness', 'Layanan otomotif', 'Pendidikan', 'Lainnya'],
     sizes: ['1 sampai 10', '11 sampai 30', '31 sampai 100', '100+'],
@@ -50,6 +51,7 @@ const C = {
     formats: ['Keynote', 'Setengah hari', '1 hari', '2 hari', 'Belum tahu'],
     deliveries: ['On-site', 'Online', 'Hybrid'],
     impls: ['Ya', 'Mungkin', 'Belum sekarang'],
+    nexts: ['Jadwalkan meeting segera', 'Minta penawaran harga langsung', 'Kirim informasi lebih dulu', 'Lainnya'],
     send: 'Kirim permintaan',
     note: 'Dilindungi kebijakan NDA kami dan dikelola sesuai UU PDP. Mengirim formulir akan membuka pesan WhatsApp ke AIU berisi jawaban Anda; tidak ada data yang disimpan di website ini.',
     err: 'Mohon isi kolom wajib yang bertanda *.',
@@ -92,6 +94,8 @@ const cfg = JSON.stringify({ wa: WA, head: C.msgHead, copied: C.copied, fmtName:
         <div><label for="f-loc">{F.loc}</label><input id="f-loc" name={F.loc} type="text"></div>
         <div class="wide"><label for="f-goal">{F.goal}<span class="req" aria-hidden="true">*</span></label><textarea id="f-goal" name={F.goal} rows="4" required></textarea></div>
         <fieldset class="wide" style="border:0;margin:0;padding:0"><legend class="flabel">{F.impl}</legend><div class="opts">{C.impls.map((x) => <label class="opt"><input type="radio" name={F.impl} value={x}><span>{x}</span></label>)}</div></fieldset>
+        <fieldset class="wide" style="border:0;margin:0;padding:0" data-req-group><legend class="flabel">{F.next}<span class="req" aria-hidden="true">*</span></legend><div class="opts">{C.nexts.map((x, i) => <label class="opt"><input type="radio" name={F.next} value={x} id={i === C.nexts.length - 1 ? 'f-next-other' : undefined}><span>{x}</span></label>)}</div>
+          <div class="mods-other" hidden><label for="f-next-other-t">{F.nextT}</label><input id="f-next-other-t" name={F.nextT} type="text" placeholder={F.nextPh} disabled></div></fieldset>
         <div class="wide">
           <button class="btn btn--blue" type="submit">{C.send}</button>
           <p class="fnote">{C.note}</p>
@@ -137,9 +141,16 @@ const cfg = JSON.stringify({ wa: WA, head: C.msgHead, copied: C.copied, fmtName:
     othT.parentNode.hidden = !oth.checked; othT.disabled = !oth.checked;
     if (oth.checked) othT.focus();
   });
+  // "Other" as the next step opens a free-text field
+  var nxo = document.getElementById('f-next-other'), nxT = document.getElementById('f-next-other-t');
+  if (nxo && nxT) [].forEach.call(form.querySelectorAll('input[name="' + nxo.name + '"]'), function (r) {
+    r.addEventListener('change', function () { nxT.parentNode.hidden = !nxo.checked; nxT.disabled = !nxo.checked; if (nxo.checked) nxT.focus(); });
+  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var bad = [].filter.call(form.querySelectorAll('[required]'), function (el) { return !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value)); });
+    // a required choice (the next step): one option must be picked
+    [].forEach.call(form.querySelectorAll('[data-req-group]'), function (g) { if (!g.querySelector('input:checked')) bad.push(g.querySelector('input')); });
     [].forEach.call(form.querySelectorAll('[required]'), function (el) { el.setAttribute('aria-invalid', bad.indexOf(el) > -1 ? 'true' : 'false'); });
     if (bad.length) { err.hidden = false; bad[0].focus(); return; }
     err.hidden = true;
