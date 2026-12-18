@@ -103,15 +103,6 @@ const colors = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
     <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>
   </PageHero>
 
-  <section class="sec sec--tight" style="border-bottom:1px solid var(--line)">
-    <div class="wrap jumpnav">
-      <span class="mono" style="margin-right:.6rem">{C.jump}</span>
-      <a class="btn btn--ghost" href="#how-we-work">{C.howH}</a>
-      {pillars.map((p) => <a class="btn btn--ghost" href={`#${p.key}`}><span class="dot" style={`background:${p.color}`}></span>{p.name[lang]}</a>)}
-      <a class="btn btn--ghost" href="#trust">{C.trustH}</a>
-    </div>
-  </section>
-
   <section class="sec" id="how-we-work" style="scroll-margin-top:4rem;padding-bottom:0">
     <div class="wrap">
       <div class="head2" data-sc-in><h2 class="d-lg">{C.howH}</h2><p>{C.howP}</p></div>
