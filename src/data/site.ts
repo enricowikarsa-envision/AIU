@@ -152,7 +152,7 @@ export const engage = [
   { t: { en: 'Training program', id: 'Program pelatihan' }, d: { en: 'Building team-wide AI capability first', id: 'Membangun kemampuan AI di seluruh tim terlebih dulu' } },
   { t: { en: 'Free consultation', id: 'Konsultasi gratis' }, d: { en: 'Not sure where to start', id: 'Belum tahu harus mulai dari mana' } },
   { t: { en: 'Implementation project', id: 'Proyek implementasi' }, d: { en: 'A specific workflow you want automated or built', id: 'Ada alur kerja spesifik yang ingin diotomasi atau dibangun' } },
-  { t: { en: 'Ongoing AI partnership', id: 'Kemitraan AI berkelanjutan' }, d: { en: 'Continuous improvement across use cases (for example Dokter Mobil)', id: 'Penyempurnaan terus-menerus di berbagai kebutuhan (contoh: Dokter Mobil)' } },
+  { t: { en: 'Ongoing AI partnership', id: 'Kemitraan AI berkelanjutan' }, d: { en: 'Continuous improvement across use cases', id: 'Penyempurnaan terus-menerus di berbagai kebutuhan' } },
 ];
 
 export const paths = [
@@ -303,10 +303,10 @@ export const cases = [
     q: null, by: '',
   },
   {
-    n: '06', big: { en: 'Every day', id: 'Setiap hari' }, color: COLORS.coral, h: { en: 'Ongoing AI partnership', id: 'Kemitraan AI berkelanjutan' },
-    who: 'Dokter Mobil', sector: { en: 'Automotive services', id: 'Layanan otomotif' }, kind: { en: 'AI partnership and consulting', id: 'Kemitraan dan konsultasi AI' },
+    n: '06', big: { en: 'Every day', id: 'Setiap hari' }, color: COLORS.coral, h: { en: 'AI for content and internal reporting', id: 'AI untuk konten dan pelaporan internal' },
+    who: 'Dokter Mobil', sector: { en: 'Automotive services', id: 'Layanan otomotif' }, kind: { en: 'AI implementation project', id: 'Proyek implementasi AI' },
     challenge: { en: 'Sales data spread across daily exports, with no clear view of repeat customers.', id: 'Data penjualan tersebar di ekspor harian, tanpa gambaran jelas soal pelanggan yang kembali.' },
-    built: { en: 'Continuous AI advisory and implementation across operations and sales.', id: 'Pendampingan dan implementasi AI berkelanjutan di operasional dan penjualan.' },
+    built: { en: 'Marketing use cases for creating content, and operational use cases that streamline internal reporting.', id: 'Use case marketing untuk membuat konten, dan use case operasional untuk merapikan pelaporan internal.' },
     result: { en: 'Daily sales data is processed automatically, repeat customers are tagged as members, and the recap report lands in Google Drive every day.', id: 'Data penjualan harian diolah otomatis, pelanggan yang kembali ditandai sebagai member, dan laporan rekap masuk ke Google Drive setiap hari.' },
     q: null, by: '',
   },
@@ -391,11 +391,11 @@ export const industries = [
     proof: { en: [['Chirobone Wellness', 'AI chatbot CRM. 80% of sales closings handled by AI.'], ['Buteyko Indonesia', 'partner.']], id: [['Chirobone Wellness', 'chatbot CRM berbasis AI. 80% closing penjualan ditangani AI.'], ['Buteyko Indonesia', 'partner.']] },
     start: { en: 'An AI chatbot CRM implementation, plus training for the front-desk team.', id: 'Implementasi chatbot CRM berbasis AI, plus pelatihan untuk tim front desk.' } },
   { key: 'automotive', color: COLORS.amber, name: { en: 'Automotive services', id: 'Layanan otomotif' }, tag: { en: 'Daily operations that report themselves.', id: 'Operasional harian yang membuat laporannya sendiri.' },
-    short: { en: 'Ongoing AI partnership', id: 'Kemitraan AI berkelanjutan' },
+    short: { en: 'AI for content and reporting', id: 'AI untuk konten dan pelaporan' },
     challenges: { en: ['Sales data spread across daily exports', 'No clear view of repeat customers', 'Time-consuming manual reporting'], id: ['Data penjualan tersebar di ekspor harian', 'Tidak ada gambaran jelas soal pelanggan yang kembali', 'Pelaporan manual yang memakan waktu'] },
-    uses: { en: ['Automated daily sales recaps and reports', 'Customer and member identification', 'Service reminders and customer follow-up', 'Ongoing AI advisory across operations and sales'], id: ['Rekap dan laporan penjualan harian otomatis', 'Identifikasi pelanggan dan member', 'Pengingat servis dan follow-up pelanggan', 'Pendampingan AI berkelanjutan di operasional dan penjualan'] },
-    proof: { en: [['Dokter Mobil', 'ongoing AI partnership. Daily sales data is processed automatically, repeat customers are tagged as members, and the recap report lands in Google Drive every day.'], ['Fathan Mobil Sunter', 'one consultation session to see direct business impact.']], id: [['Dokter Mobil', 'kemitraan AI berkelanjutan. Data penjualan harian diolah otomatis, pelanggan yang kembali ditandai sebagai member, dan laporan rekap masuk ke Google Drive setiap hari.'], ['Fathan Mobil Sunter', 'cukup satu sesi konsultasi untuk melihat dampak langsung ke bisnis.']] },
-    start: { en: 'An ongoing AI partnership with monthly improvements.', id: 'Kemitraan AI berkelanjutan dengan penyempurnaan setiap bulan.' } },
+    uses: { en: ['Automated daily sales recaps and reports', 'Customer and member identification', 'Service reminders and customer follow-up', 'Marketing content created with AI'], id: ['Rekap dan laporan penjualan harian otomatis', 'Identifikasi pelanggan dan member', 'Pengingat servis dan follow-up pelanggan', 'Konten marketing yang dibuat dengan AI'] },
+    proof: { en: [['Dokter Mobil', 'marketing content use cases and streamlined internal reporting. Daily sales data is processed automatically, repeat customers are tagged as members, and the recap report lands in Google Drive every day.'], ['Fathan Mobil Sunter', 'one consultation session to see direct business impact.']], id: [['Dokter Mobil', 'use case konten marketing dan pelaporan internal yang lebih rapi. Data penjualan harian diolah otomatis, pelanggan yang kembali ditandai sebagai member, dan laporan rekap masuk ke Google Drive setiap hari.'], ['Fathan Mobil Sunter', 'cukup satu sesi konsultasi untuk melihat dampak langsung ke bisnis.']] },
+    start: { en: 'A project covering one marketing content use case and one internal reporting use case.', id: 'Proyek dengan satu use case konten marketing dan satu use case pelaporan internal.' } },
 ];
 
 export const alsoWorking: LL = {
