@@ -1,5 +1,5 @@
 ---
-title: "Mengapa pilot AI mandek, dan apa yang membuatnya bertahan"
+title: "Mengapa pilot AI mandek, dan cara mengatasinya"
 description: "Pilot membuktikan AI mampu mengerjakan tugasnya. Pilot tidak membuktikan tim Anda akan memakainya hari Senin. Tiga hal menentukan apakah ia bertahan."
 date: 2026-12-10
 author: "AIU"

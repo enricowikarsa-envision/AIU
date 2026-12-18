@@ -360,7 +360,8 @@ a { text-decoration: none; }
 .person__soc a:hover, .person__soc a:focus-visible { transform: translateY(-3px); }
 .person__soc a:hover::before, .person__soc a:focus-visible::before { background: rgb(255 255 255 / .2); border-color: #fff; }
 @media (prefers-reduced-motion: reduce) { .person__soc a { transition: none; } .person__soc a:hover, .person__soc a:focus-visible { transform: none; } }
-@media (max-width: 560px) { .person__soc { flex-direction: column; gap: 0; right: .15rem; bottom: .15rem; } .person__soc a { opacity: 1; } }
+@media (hover: none) { .person__soc a { opacity: 1; } }
+@media (max-width: 560px) { .team__grid .person__soc { flex-direction: column; gap: 0; right: .15rem; bottom: .15rem; } }
 @media (max-width: 860px) { .ind__rows > a.ind__row { grid-template-columns: minmax(0, 1fr); gap: .5rem; } }
 .proof--4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; }
 .proof--4 .proof__item { min-width: 0; flex-direction: column; align-items: flex-start; gap: .5rem; }

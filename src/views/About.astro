@@ -34,7 +34,7 @@ const C = {
   id: {
     title: 'Tentang AIU · AI for You, Jakarta',
     desc: 'AIU adalah partner pelatihan dan implementasi AI di Jakarta yang dibangun oleh praktisi AI. Forward Deployed AI untuk perusahaan Indonesia.',
-    label: 'Tentang', h1: 'Kami tidak beralih ke AI. Kami memulai dari sana.',
+    label: 'Tentang', h1: 'Kami tidak beralih ke AI. Kami mulai dari sana.',
     lede: 'AIU dibangun oleh operator dan praktisi yang bekerja dengan AI setiap hari. Kami membangun sistemnya, menjalankan pelatihannya, dan mendampingi tim Anda sampai AI menjadi bagian dari cara bisnis Anda berjalan.',
     whyH: 'Kenapa kami ada',
     why: ['AI berubah setiap minggu. Model baru, tool baru, janji baru. Kebanyakan tim tidak punya waktu untuk mengikutinya, dan pilihan yang keliru diam-diam menambah biaya, bukan menguranginya.', 'Kami memakai tool ini setiap hari, untuk klien dan untuk bisnis kami sendiri. Karena itu kami bisa memberi tahu AI mana yang perlu dipakai dan mana yang tidak, bagaimana menyusun alur kerjanya, dan bagaimana membuatnya meningkatkan produktivitas, menambah pendapatan, atau memangkas biaya.', 'Misi kami adalah mendorong adopsi AI di bisnis Indonesia dengan cara yang benar, dan menjaga tim Anda tetap mengikuti perkembangan tanpa repot.'],
@@ -106,12 +106,12 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
       <div class="bios">
         {team.map((m) => (
           <article class="bio" data-sc-in>
-            <div class="person__tile person__tile--photo" style={`--pc:${m.color}`}><img src={m.photo} alt={m.name} width="720" height="960" loading="lazy" decoding="async" /></div>
+            <div class="person__tile person__tile--photo" style={`--pc:${m.color}`}><img src={m.photo} alt={m.name} width="720" height="960" loading="lazy" decoding="async" /><span class="person__soc"><a href={m.links[0][1]} target="_blank" rel="noopener" aria-label={`${m.name}: ${m.links[0][0]}`} title={m.links[0][0]} set:html={icon('globe', 1.5)} />{SOC.map(([k, label]) => m.social[k] && <a href={m.social[k]} target="_blank" rel="noopener" aria-label={`${m.name} on ${label}`} title={label} set:html={icon(k, 1.5)} />)}</span></div>
             <div class="bio__body">
               <h3>{m.name}</h3>
               <p class="role">{m.role[lang]}</p>
               {m.bio[lang].map((p) => <p set:html={p}></p>)}
-              <p class="links">{m.links.map((l) => <a href={l[1]} rel="noopener">{l[0]}</a>)}<span class="soc">{SOC.map(([k, label]) => <a href={m.social[k] || undefined} rel="noopener" target={m.social[k] ? "_blank" : undefined} aria-label={`${m.name} on ${label}`} title={label} set:html={icon(k, 1.5)} />)}</span></p>
+              
             </div>
           </article>
         ))}
