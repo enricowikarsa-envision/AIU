@@ -20,7 +20,7 @@ const member = team.find((m) => m.name === post.data.author);
 const aboutTeam = `${r('about', lang)}#team`;
 const author = member
   ? { '@type': 'Person', '@id': `${site}/about#${member.name.toLowerCase().replace(/ /g, '-')}`, name: member.name, jobTitle: member.role.en, url: new URL(aboutTeam, site).href, image: new URL(member.photo, site).href, sameAs: member.links.map((l) => l[1]), worksFor: { '@id': `${site}/#org` } }
-  : { '@type': 'Organization', name: post.data.author === 'AIU' ? 'AI University & Agency' : post.data.author };
+  : { '@type': 'Organization', name: post.data.author };
 const url = new URL(self, site).href;
 const words = (post.body ?? '').split(/\s+/).filter(Boolean).length;
 const faq = post.data.faq;

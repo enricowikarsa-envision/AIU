@@ -17,7 +17,7 @@ export const statues = {
 
 export const pillars = [
   {
-    key: 'training', roman: 'I', color: COLORS.blue, statue: 'training',
+    key: 'training', brand: 'AIU for Business', roman: 'I', color: COLORS.blue, statue: 'training',
     name: { en: 'Training', id: 'Pelatihan' },
     tag: { en: 'Build AI capability in your teams', id: 'Membangun kemampuan AI tim Anda' },
     title: { en: 'Teams that use AI every day, not once.', id: 'Tim yang memakai AI setiap hari, bukan sekali.' },
@@ -28,7 +28,7 @@ export const pillars = [
     formats: { en: ['In-house, at your office', 'Bilingual delivery (Bahasa Indonesia and English)', 'Hands-on, on your own documents and tools', 'Post-training advisory sessions'], id: ['Di kantor Anda (in-house)', 'Disampaikan dua bahasa (Bahasa Indonesia dan Inggris)', 'Praktik langsung dengan dokumen dan alat Anda sendiri', 'Sesi pendampingan pascapelatihan'] },
   },
   {
-    key: 'automation', roman: 'II', color: COLORS.green, statue: 'automation',
+    key: 'automation', brand: 'AIU Labs', roman: 'II', color: COLORS.green, statue: 'automation',
     name: { en: 'Automation & Systems', id: 'Otomasi & Sistem' },
     tag: { en: 'Build the systems your teams run', id: 'Membangun sistem yang dijalankan tim Anda' },
     title: { en: 'Systems that run inside your operations.', id: 'Sistem yang berjalan di dalam operasional Anda.' },
@@ -39,18 +39,18 @@ export const pillars = [
     formats: { en: ['Scoped build for one workflow', 'Integration with your ERP, CRM or SaaS', 'Human-in-the-loop review points', 'Handover, documentation and support'], id: ['Pembangunan terukur untuk satu alur kerja', 'Integrasi dengan ERP, CRM, atau SaaS Anda', 'Titik tinjauan manusia (human-in-the-loop)', 'Serah terima, dokumentasi, dan dukungan'] },
   },
   {
-    key: 'content', roman: 'III', color: COLORS.amber, statue: 'content',
+    key: 'content', brand: 'AIU Studio', roman: 'III', color: COLORS.amber, statue: 'content',
     name: { en: 'Content & Digital IP', id: 'Konten & Digital IP' },
     tag: { en: 'Scale what your brand can create', id: 'Memperbesar kapasitas konten brand Anda' },
     title: { en: 'More content, one consistent identity.', id: 'Lebih banyak konten, satu identitas yang konsisten.' },
-    desc: { en: 'Repeatable AI content pipelines and owned digital IP that keep your brand consistent across every channel.', id: 'Alur produksi konten AI yang dapat diulang dan digital IP milik sendiri yang menjaga konsistensi brand Anda di setiap kanal.' },
-    items: { en: ['AI avatars and digital IP', 'Personal and corporate branding', 'AI-generated UGC', 'Creative commercials'], id: ['Avatar AI dan digital IP', 'Personal dan corporate branding', 'UGC berbasis AI', 'Iklan kreatif'] },
+    desc: { en: 'Repeatable AI content pipelines and owned digital IP that keep your brand consistent across every channel, including AI search.', id: 'Alur produksi konten AI yang dapat diulang dan digital IP milik sendiri yang menjaga konsistensi brand Anda di setiap kanal, termasuk AI search.' },
+    items: { en: ['AI avatars and digital IP', 'Personal and corporate branding', 'Content strategy and calendar', 'AI-generated UGC and creative commercials', 'Visibility in AI search (GEO)'], id: ['Avatar AI dan digital IP', 'Personal dan corporate branding', 'Strategi dan kalender konten', 'UGC berbasis AI dan iklan kreatif', 'Visibilitas di AI search (GEO)'] },
     start: { en: 'One AI avatar and a monthly content pipeline.', id: 'Satu avatar AI dan alur konten bulanan.' },
     forWho: { en: 'Marketing teams, founders and professionals who need more content than their team can produce, without losing their identity.', id: 'Tim pemasaran, pendiri, dan profesional yang membutuhkan lebih banyak konten daripada kapasitas tim, tanpa kehilangan identitas.' },
     formats: { en: ['Setup fee plus monthly retainer', 'Persona and identity system', 'Channel-ready output for Reels, TikTok and LinkedIn', 'Quarterly review of what performs'], id: ['Biaya pengaturan awal ditambah retainer bulanan', 'Sistem persona dan identitas', 'Konten siap pakai untuk Reels, TikTok, dan LinkedIn', 'Evaluasi kinerja konten tiap kuartal'] },
   },
   {
-    key: 'advisory', roman: 'IV', color: COLORS.coral, statue: 'advisory',
+    key: 'advisory', brand: 'AIU Advisory', roman: 'IV', color: COLORS.coral, statue: 'advisory',
     name: { en: 'Advisory', id: 'Konsultasi' },
     tag: { en: 'Decide where AI pays off first', id: 'Menentukan di mana AI paling berdampak' },
     title: { en: 'A partner for the decisions before the build.', id: 'Mitra untuk keputusan sebelum membangun.' },
@@ -451,7 +451,7 @@ export const teamLine: L = { en: 'Four partners, one job: make AI matter to your
 /* About timeline (confirmed by Enrico, December 2026). y: big label, h: chapter title, t: text. */
 export const story = [
   { y: '2025', h: { en: 'Four specialties, one team', id: 'Empat keahlian, satu tim' },
-    t: { en: 'Edward and Enrico met at one of the largest global AI conferences, in Bali, and started building projects together. Kristian and Rizki we found through their work: they were already teaching AI to large audiences online. AIU was founded with AI as our full-time focus from day one.', id: 'Edward dan Enrico bertemu di salah satu konferensi AI global terbesar di Bali, lalu mulai mengerjakan proyek bersama. Kristian dan Rizki kami temukan lewat karya mereka: keduanya sudah mengajarkan AI kepada audiens besar secara online. AIU didirikan dengan AI sebagai fokus penuh sejak hari pertama.' } },
+    t: { en: 'Edward and Enrico met at one of the largest global AI conferences, in Bali, and started building projects together. Kristian and Rizki we found through their work: they were already teaching AI to large audiences online. AIU, then called AI University & Agency, was founded with AI as our full-time focus from day one.', id: 'Edward dan Enrico bertemu di salah satu konferensi AI global terbesar di Bali, lalu mulai mengerjakan proyek bersama. Kristian dan Rizki kami temukan lewat karya mereka: keduanya sudah mengajarkan AI kepada audiens besar secara online. AIU, yang saat itu bernama AI University & Agency, didirikan dengan AI sebagai fokus penuh sejak hari pertama.' } },
   { y: 'Year one', yid: 'Tahun pertama', h: { en: 'Building, one system at a time', id: 'Membangun, satu sistem demi satu sistem' },
     t: { en: 'Our first year was all implementation. AI marketing for personal brands, AI avatars, digital personas and digital products. n8n automation workflows for service businesses. Custom CRM and software with AI built in for manufacturing, automotive manufacturing and wellness businesses.', id: 'Tahun pertama kami sepenuhnya implementasi. AI marketing untuk personal brand, AI avatar, persona digital, dan produk digital. Workflow otomasi n8n untuk bisnis jasa. CRM dan software khusus dengan AI di dalamnya untuk bisnis manufaktur, manufaktur otomotif, dan wellness.' } },
   { y: '2026', h: { en: 'Clients asked us to teach', id: 'Klien meminta kami mengajar' },

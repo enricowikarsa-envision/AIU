@@ -8,20 +8,19 @@ import ClientStrip from '../components/ClientStrip.astro';
 import LogoMarquee from '../components/LogoMarquee.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
 import { icon } from '../data/icons';
-import { team, teamLine, principles, stats, statsNote, story, beliefs, ecosystem, partners, trust, COLORS } from '../data/site';
+import { pillars, team, teamLine, principles, stats, statsNote, story, beliefs, ecosystem, partners, trust, COLORS } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
 const C = {
   en: {
-    title: 'About AIU · AI University & Agency, Jakarta',
-    desc: 'AI University & Agency (AIU) is a Jakarta AI training and implementation partner built by AI practitioners: Edward Santoso, Enrico Wikarsa, Kristian Ekachandra and Rizki Malik. Forward Deployed AI for Indonesian companies.',
+    title: 'About AIU · AI for You, Jakarta',
+    desc: 'AIU is a Jakarta AI training and implementation partner built by AI practitioners: Edward Santoso, Enrico Wikarsa, Kristian Ekachandra and Rizki Malik. Forward Deployed AI for Indonesian companies.',
     label: 'About', h1: 'We didn’t pivot into AI. We started in it.',
-    lede: 'AI University & Agency (AIU) was built by operators and practitioners who work in AI every day. We build the systems, run the training, and stay with your team until AI is part of how your business runs.',
+    lede: 'AIU was built by operators and practitioners who work in AI every day. We build the systems, run the training, and stay with your team until AI is part of how your business runs.',
     whyH: 'Why we exist',
     why: ['AI changes every week. New models, new tools, new promises. Most teams don’t have time to keep up, and the wrong choices quietly add cost instead of removing it.', 'We use these tools every day, for clients and in our own businesses. So we can tell you which AI to use and which to skip, how to set up the workflow, and how to make it raise productivity, grow revenue or cut costs.', 'Our mission is to push AI adoption in Indonesian businesses, the right way, and to keep your team up to date without the hassle.'],
-    nameH: 'The name says what we do:',
-    name: [['University:', 'we build your team’s capability.'], ['Agency:', 'we build and run the systems.']],
+    nameH: 'One AIU. Four practices.',
     storyH: 'Our story',
     teamH: 'Founding partners', teamP: 'Four backgrounds, four specialties, one team. Each of us covers a part of the work the others don’t.',
     fdaH: 'Forward Deployed AI, explained.', fdaP: 'Our forward deployed engineers work inside your company, not from a distance. Every engagement follows the same order.',
@@ -33,14 +32,13 @@ const C = {
     partnersH: 'Ecosystem partners',
   },
   id: {
-    title: 'Tentang AIU · AI University & Agency, Jakarta',
-    desc: 'AI University & Agency (AIU) adalah partner pelatihan dan implementasi AI di Jakarta yang dibangun oleh praktisi AI: Edward Santoso, Enrico Wikarsa, Kristian Ekachandra, dan Rizki Malik. Forward Deployed AI untuk perusahaan Indonesia.',
+    title: 'Tentang AIU · AI for You, Jakarta',
+    desc: 'AIU adalah partner pelatihan dan implementasi AI di Jakarta yang dibangun oleh praktisi AI: Edward Santoso, Enrico Wikarsa, Kristian Ekachandra, dan Rizki Malik. Forward Deployed AI untuk perusahaan Indonesia.',
     label: 'Tentang', h1: 'Kami tidak beralih ke AI. Kami memulai dari sana.',
-    lede: 'AI University & Agency (AIU) dibangun oleh operator dan praktisi yang bekerja dengan AI setiap hari. Kami membangun sistemnya, menjalankan pelatihannya, dan mendampingi tim Anda sampai AI menjadi bagian dari cara bisnis Anda berjalan.',
+    lede: 'AIU dibangun oleh operator dan praktisi yang bekerja dengan AI setiap hari. Kami membangun sistemnya, menjalankan pelatihannya, dan mendampingi tim Anda sampai AI menjadi bagian dari cara bisnis Anda berjalan.',
     whyH: 'Kenapa kami ada',
     why: ['AI berubah setiap minggu. Model baru, tool baru, janji baru. Kebanyakan tim tidak punya waktu untuk mengikutinya, dan pilihan yang keliru diam-diam menambah biaya, bukan menguranginya.', 'Kami memakai tool ini setiap hari, untuk klien dan untuk bisnis kami sendiri. Karena itu kami bisa memberi tahu AI mana yang perlu dipakai dan mana yang tidak, bagaimana menyusun alur kerjanya, dan bagaimana membuatnya meningkatkan produktivitas, menambah pendapatan, atau memangkas biaya.', 'Misi kami adalah mendorong adopsi AI di bisnis Indonesia dengan cara yang benar, dan menjaga tim Anda tetap mengikuti perkembangan tanpa repot.'],
-    nameH: 'Nama kami menjelaskan apa yang kami lakukan:',
-    name: [['University:', 'kami membangun kemampuan tim Anda.'], ['Agency:', 'kami membangun dan menjalankan sistemnya.']],
+    nameH: 'Satu AIU. Empat lini layanan.',
     storyH: 'Perjalanan kami',
     teamH: 'Mitra pendiri', teamP: 'Empat latar belakang, empat keahlian, satu tim. Masing-masing mengisi bagian pekerjaan yang tidak dipegang yang lain.',
     fdaH: 'Apa itu Forward Deployed AI.', fdaP: 'Forward deployed engineer kami bekerja di dalam perusahaan Anda, bukan dari jauh. Setiap kerja sama mengikuti urutan yang sama.',
@@ -78,8 +76,7 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
   <section class="merge" data-sc-act="pin" data-sc-span="2.2" aria-label={C.nameH}>
     <div data-sc-stage class="merge__stage">
       <p class="merge__h">{C.nameH}</p>
-      <div class="merge__w merge__w--u"><b>University</b><span>{C.name[0][1]}</span></div>
-      <div class="merge__w merge__w--a"><b>Agency</b><span>{C.name[1][1]}</span></div>
+      {pillars.map((p, i) => <div class="merge__w" style={`--c:${p.color};--sx:${i % 2 ? 1 : -1};--sy:${i < 2 ? -1 : 1}`}><b>{p.brand}</b><span>{p.name[lang]}</span></div>)}
       <svg class="merge__logo" viewBox="0 0 487 172" role="img" aria-label="AIU"><g fill="currentColor"><path d="M64 0h31l62 168h-35L79 46 36 168H0Z"/><path d="M234 0h35v168h-35Z"/><path d="M358 0h35v116c0 19 8 28 29 28s30-10 30-28V0h35v118c0 35-24 53-64 54-40 0-65-21-65-54Z"/></g></svg>
     </div>
   </section>

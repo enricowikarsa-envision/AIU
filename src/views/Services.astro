@@ -103,15 +103,6 @@ const colors = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
     <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>
   </PageHero>
 
-  <section class="sec sec--tight" style="border-bottom:1px solid var(--line)">
-    <div class="wrap jumpnav">
-      <span class="mono" style="margin-right:.6rem">{C.jump}</span>
-      <a class="btn btn--ghost" href="#how-we-work">{C.howH}</a>
-      {pillars.map((p) => <a class="btn btn--ghost" href={`#${p.key}`}><span class="dot" style={`background:${p.color}`}></span>{p.name[lang]}</a>)}
-      <a class="btn btn--ghost" href="#trust">{C.trustH}</a>
-    </div>
-  </section>
-
   <section class="sec" id="how-we-work" style="scroll-margin-top:4rem;padding-bottom:0">
     <div class="wrap">
       <div class="head2" data-sc-in><h2 class="d-lg">{C.howH}</h2><p>{C.howP}</p></div>
@@ -151,31 +142,23 @@ const colors = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
     </div>
   </section>
 
-  <section class="sec sec--stone">
-    <div class="wrap">
-      <h2 class="d-lg" data-sc-in>{C.ownH}</h2>
-      <p class="arc" data-sc-in>{ownership[lang].map((x) => <span>{x}</span>)}</p>
-      <p class="lede" style="margin-top:1.4rem;max-width:40rem;font-size:1.12rem;line-height:1.6;color:#2b2b27" data-sc-in>{C.ownP}</p>
-    </div>
-  </section>
-
   <section class="sec">
     <div class="wrap">
       <h2 class="d-lg" data-sc-in>{C.pathsH}</h2>
       <div class="cards" style="--cols:2" data-sc-in data-sc-stagger="60">
-        {paths.map((p, i) => <div class="card"><i class="bar-top" style={`background:${colors[i]}`}></i><h3>{p.t[lang]}</h3><p>{p.d[lang]}</p><div class="ph__row" style="margin-top:.8rem">{i === 0 ? <a class="btn btn--ink" href={r('proposal', lang)}>{u.proposal}</a> : <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>}</div></div>)}
+        {paths.map((p, i) => <div class="card"><i class="bar-top" style={`background:${colors[i]}`}></i><h3>{p.t[lang]}</h3><p>{p.d[lang]}</p><div class="ph__row" style="margin-top:auto;padding-top:.8rem">{i === 0 ? <a class="btn btn--ink" href={r('proposal', lang)}>{u.proposal}</a> : <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>}</div></div>)}
       </div>
     </div>
   </section>
 
-  <section class="sec sec--tight" style="border-top:1px solid var(--line);padding-bottom:0">
+  <section class="sec sec--tight" style="border-top:1px solid var(--line);padding-bottom:clamp(2rem, 4vw, 3rem)">
     <div class="wrap"><div class="head2" data-sc-in><h2 class="d-lg">{C.linesH}</h2><p>{C.linesP}</p></div></div>
   </section>
   <div class="wrap">
     {pillars.map((p, i) => (
       <section class="pblock" id={p.key} data-light={i} data-sc-act="flow">
         <div class="pblock__text" data-sc-in data-sc-stagger="60">
-          <span class="mono"><span class="dot" style={`background:${p.color}`}></span>{p.roman} · {p.name[lang]}</span>
+          <div class="tagrow"><span class="mono">{p.roman} · {p.name[lang]}</span><span class="brandtag" style={`--c:${p.color}`}><i></i><span>{p.brand}</span></span></div>
           <h2 class="d-lg">{p.title[lang]}</h2>
           <p class="lede">{p.desc[lang]}</p>
           <p class="pblock__who"><b style="font-weight:500;color:var(--sc-ink)">{C.forWho}.</b> {p.forWho[lang]}</p>

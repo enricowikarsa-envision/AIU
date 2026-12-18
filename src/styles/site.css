@@ -545,13 +545,11 @@
 .merge__stage { --a: clamp(0, calc(var(--sc-p, 0) / .5), 1); --w: clamp(0, calc((var(--sc-p, 0) - .54) / .12), 1); --b: clamp(0, calc((var(--sc-p, 0) - .64) / .2), 1); display: grid; place-items: center; }
 .merge__h { position: absolute; top: clamp(6rem, 14vh, 9rem); left: var(--sc-gutter); right: var(--sc-gutter); margin: 0; text-align: center; color: var(--sc-ink-soft); font-size: 1.1rem; opacity: calc(1 - var(--w)); }
 .merge__w { position: absolute; display: flex; flex-direction: column; align-items: center; gap: .6rem; text-align: center; opacity: calc(1 - var(--w)); }
-.merge__w b { font-weight: 300; font-size: clamp(3rem, 10vw, 8.5rem); letter-spacing: -.06em; line-height: .9; }
-.merge__w span { font-size: clamp(.98rem, 1.2vw, 1.1rem); color: #2b2b27; max-width: 20rem; }
-.merge__w--u { color: var(--blue); transform: translate(calc((1 - var(--a)) * -1 * var(--off, 22vw)), calc(-5.5rem - (1 - var(--a)) * 4rem)); }
-.merge__w--a { color: var(--green); transform: translate(calc((1 - var(--a)) * var(--off, 22vw)), calc(5.5rem + (1 - var(--a)) * 4rem)); }
+.merge__w { --X: min(19vw, 17rem); --Y: min(13vh, 7rem); color: var(--c); transform: translate(calc(-50% + var(--sx) * var(--X) * (1 + (1 - var(--a)) * var(--spread, .6))), calc(-50% + var(--sy) * var(--Y) * (1 + (1 - var(--a)) * .5))); left: 50%; top: 50%; }
+.merge__w b { font-weight: 300; font-size: clamp(1.6rem, 4vw, 3.6rem); letter-spacing: -.05em; line-height: .95; white-space: nowrap; }
+.merge__w span { font-family: "Geist Mono", monospace; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: #3b3a35; }
 .merge__logo { width: min(58vw, 30rem); height: auto; color: var(--sc-ink); opacity: var(--b); transform: scale(calc(.86 + var(--b) * .14)); }
-
-@media (max-width: 760px) { .merge__stage { --off: 6vw; } .merge__w span { max-width: 15rem; } }
+@media (max-width: 760px) { .merge__w { --X: 23vw; --Y: 11vh; --spread: .15; } .merge__w b { font-size: 1.45rem; } .merge__w span { font-size: .6rem; } }
 @media (max-width: 860px) {
   .ccard__flip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-self: stretch; border-radius: 14px; }
   .ccard__flip button { font-size: .8rem; padding: .4rem .5rem; border-radius: 10px; line-height: 1.2; }
@@ -615,6 +613,12 @@
   .tline { height: auto !important; }
   .tline .tline__stage { position: relative; height: auto; padding-block: clamp(4rem, 8vw, 6rem); }
   .merge { height: auto !important; }
-  .merge .merge__stage { position: relative; height: auto; display: flex; flex-direction: column; align-items: center; gap: 2.5rem; padding-block: clamp(4rem, 8vw, 6rem); }
+  .merge .merge__stage { position: relative; height: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; gap: 2.5rem 1rem; padding-block: clamp(4rem, 8vw, 6rem); }
+  .merge__h, .merge__logo { grid-column: 1 / -1; }
   .merge__h, .merge__w, .merge__logo { position: static; transform: none; opacity: 1; }
 }
+
+/* Sub-brand label (AIU for Business, AIU Labs, AIU Studio, AIU Advisory): a small pill in the service colour */
+.brandtag { display: inline-flex; align-items: center; gap: .45rem; flex: none; padding: .28rem .62rem .28rem .5rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 38%, transparent); background: color-mix(in srgb, var(--c) 9%, #fcfcfa); color: var(--sc-ink); font-family: "Geist Mono", ui-monospace, monospace; font-size: .64rem; letter-spacing: .06em; text-transform: uppercase; line-height: 1.2; white-space: nowrap; }
+.brandtag i { display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.tagrow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; }

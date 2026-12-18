@@ -25,6 +25,8 @@ a { text-decoration: none; }
 .wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: var(--sc-gutter); }
 .btn { display: inline-flex; align-items: center; gap: .6rem; min-height: 48px; padding: .85rem 1.5rem; border-radius: 999px; font-weight: 500; font-size: .98rem; white-space: nowrap; transition: background-color 160ms var(--sc-ease-out), color 160ms var(--sc-ease-out); }
 .btn--ink { background: var(--sc-ink); color: #fcfcfa; }
+/* same 1px border on every button, so filled and outlined buttons are the same height */
+.btn:not(.btn--ghost) { border: 1px solid transparent; }
 .btn--ink:hover { background: #2b2b28; }
 .btn--blue { background: var(--blue); color: #fff; }
 .btn--blue:hover { background: #2448bf; }
@@ -341,3 +343,13 @@ a { text-decoration: none; }
 .proof--4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; }
 .proof--4 .proof__item { min-width: 0; flex-direction: column; align-items: flex-start; gap: .5rem; }
 @media (max-width: 760px) { .proof--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Home service tabs: the colour dot became a sub-brand label */
+.tab .brandtag { opacity: .7; transition: opacity 200ms; }
+.tab .brandtag i { width: 7px; height: 7px; opacity: 1; }
+.tab[aria-selected="true"] .brandtag, .tab:hover .brandtag { opacity: 1; }
+.h-tag { display: block; margin-bottom: .7rem; color: #3b3a35; }
+@media (max-width: 860px) {
+  .tab .brandtag { padding: 0; border: 0; background: none; }
+  .tab .brandtag > span { display: none; }
+}

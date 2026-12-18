@@ -5,7 +5,7 @@ import CtaBand from '../components/CtaBand.astro';
 import Num from '../components/Num.astro';
 import ClientStrip from '../components/ClientStrip.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
-import { stats, formats, modules, tracks, includes, programs, beyond, trainingFaq, trainingResults, COLORS } from '../data/site';
+import { pillars, stats, formats, modules, tracks, includes, programs, beyond, trainingFaq, trainingResults, COLORS } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -63,7 +63,7 @@ const mbCfg = JSON.stringify({ ...C.mb, formats: formats.map((f) => f.t[lang]) }
 const tick = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
 <Base lang={lang} title={C.title} description={C.desc} route="training" jsonld={[courseLd, faqLd]}>
-  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="training" light={0} tex="stipple">
+  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="training" light={0} tex="stipple" tag={{ t: pillars[0].brand, c: pillars[0].color }}>
     <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
     <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>
   </PageHero>
