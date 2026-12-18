@@ -19,7 +19,7 @@ const C = {
       who: 'Who will attend?', format: 'Preferred format', delivery: 'Delivery', loc: 'Location (if on-site)', timing: 'Preferred timing', timingPh: 'For example: March 2027, or 12 to 13 March', other: 'Others', otherT: 'Other topics', otherPh: 'Tell us the topics you have in mind', goal: 'What do you want AI to help your team with?', mods: 'Modules of interest', impl: 'Interested in implementation after training?', next: 'What would you like as the next step?', nextT: 'Other next step', nextPh: 'Tell us what you have in mind',
     },
     industries: ['Insurance', 'Financial services and investment', 'Legal and professional services', 'Energy, shipping and industrial', 'Real estate, property and construction', 'Retail and consumer', 'Media, marketing and creative agencies', 'Manufacturing', 'Trading and distribution', 'Healthcare and wellness', 'Automotive services', 'Education', 'Other'],
-    sizes: ['1 to 10', '11 to 30', '31 to 100', '100+'],
+    sizePh: 'For example: 25',
     whos: ['Leadership / C-level', 'Marketing and sales', 'Operations and admin', 'Legal', 'Finance', 'Agents / field team', 'Company-wide'],
     formats: ['Keynote', 'Half-day', '1-day', '2-day', 'Not sure'],
     deliveries: ['On-site', 'Online', 'Hybrid'],
@@ -46,7 +46,7 @@ const C = {
       who: 'Siapa yang akan ikut?', format: 'Format yang diinginkan', delivery: 'Pelaksanaan', loc: 'Lokasi (jika on-site)', timing: 'Waktu yang diinginkan', timingPh: 'Misalnya: Maret 2027, atau 12 sampai 13 Maret', other: 'Lainnya', otherT: 'Topik lain', otherPh: 'Ceritakan topik yang Anda butuhkan', goal: 'Apa yang ingin dibantu AI untuk tim Anda?', mods: 'Modul yang diminati', impl: 'Tertarik lanjut ke implementasi setelah pelatihan?', next: 'Apa langkah berikutnya yang Anda inginkan?', nextT: 'Langkah lain', nextPh: 'Ceritakan yang Anda inginkan',
     },
     industries: ['Asuransi', 'Jasa keuangan dan investasi', 'Hukum dan jasa profesional', 'Energi, pelayaran, dan industri', 'Real estate, properti, dan konstruksi', 'Ritel dan consumer', 'Media, marketing, dan agensi kreatif', 'Manufaktur', 'Perdagangan dan distribusi', 'Kesehatan dan wellness', 'Layanan otomotif', 'Pendidikan', 'Lainnya'],
-    sizes: ['1 sampai 10', '11 sampai 30', '31 sampai 100', '100+'],
+    sizePh: 'Misalnya: 25',
     whos: ['Pimpinan / C-level', 'Marketing dan sales', 'Operasional dan admin', 'Hukum', 'Keuangan', 'Agen / tim lapangan', 'Seluruh perusahaan'],
     formats: ['Keynote', 'Setengah hari', '1 hari', '2 hari', 'Belum tahu'],
     deliveries: ['On-site', 'Online', 'Hybrid'],
@@ -84,7 +84,7 @@ const cfg = JSON.stringify({ wa: WA, head: C.msgHead, copied: C.copied, fmtName:
         <div><label for="f-wa">{F.wa}<span class="req" aria-hidden="true">*</span></label><input id="f-wa" name={F.wa} type="tel" autocomplete="tel" required></div>
         <div><label for="f-email">{F.email}<span class="req" aria-hidden="true">*</span></label><input id="f-email" name={F.email} type="email" autocomplete="email" required></div>
         <div><label for="f-ind">{F.industry}<span class="req" aria-hidden="true">*</span></label><select id="f-ind" name={F.industry} required><option value=""></option>{C.industries.map((x) => <option>{x}</option>)}</select></div>
-        <div><label for="f-size">{F.size}<span class="req" aria-hidden="true">*</span></label><select id="f-size" name={F.size} required><option value=""></option>{C.sizes.map((x) => <option>{x}</option>)}</select></div>
+        <div><label for="f-size">{F.size}<span class="req" aria-hidden="true">*</span></label><input id="f-size" name={F.size} type="text" placeholder={C.sizePh} required></div>
         <div><label for="f-time">{F.timing}</label><input id="f-time" name={F.timing} type="text" placeholder={F.timingPh}></div>
         <fieldset class="wide" style="border:0;margin:0;padding:0"><legend class="flabel">{F.who}</legend><div class="opts">{C.whos.map((x) => <label class="opt"><input type="checkbox" name={F.who} value={x}><span>{x}</span></label>)}</div></fieldset>
         <fieldset class="wide" style="border:0;margin:0;padding:0"><legend class="flabel">{F.format}</legend><div class="opts">{C.formats.map((x) => <label class="opt"><input type="radio" name={F.format} value={x}><span>{x}</span></label>)}</div></fieldset>
