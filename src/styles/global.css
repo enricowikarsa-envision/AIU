@@ -440,3 +440,12 @@ a { text-decoration: none; }
   .person h3 { margin-top: 0; }
   .person .person__bio a { padding-block: .3rem; }
 }
+
+/* Homepage industries: each row gets its line icon (same set as the Industries page),
+   drawn in once when the list comes into view (public/sc/inner.js adds .is-in). */
+.ind__name { display: flex; gap: .9rem; align-items: flex-start; }
+.ind__ico { flex: 0 0 34px; width: 34px; height: 34px; margin-top: .15rem; color: var(--c, var(--blue)); }
+.ind__ico svg { display: block; width: 100%; height: 100%; }
+.ind__ico svg * { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--sc-ease-out) calc(var(--i, 0) * 90ms); }
+.ind__rows.is-in .ind__ico svg * { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .ind__ico svg * { stroke-dashoffset: 0; transition: none; } }
