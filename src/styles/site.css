@@ -663,3 +663,7 @@
   .btn { white-space: normal; max-width: 100%; text-align: center; line-height: 1.3; }
   .iblock2 .full > .btn { width: 100%; justify-content: center; }
 }
+
+/* Proposal form: free-text field under Modules of interest when Others is ticked */
+.pform .mods-other { margin-top: .9rem; }
+.pform .mods-other label { font-weight: 400; font-size: .9rem; color: var(--sc-ink-soft); }

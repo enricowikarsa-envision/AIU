@@ -16,14 +16,13 @@ const C = {
     next: [['You submit the form', '(2 minutes).'], ['Short call:', 'we learn about your team, goals and timing (15 to 30 minutes).'], ['Tailored proposal:', 'program design, format, agenda and investment, within 2 working days.'], ['Pre-session briefing:', 'we customize the materials to your industry and use cases.']],
     f: {
       name: 'Full name', company: 'Company', job: 'Job title', wa: 'WhatsApp number', email: 'Work email', industry: 'Industry', size: 'Number of participants',
-      who: 'Who will attend?', format: 'Preferred format', delivery: 'Delivery', loc: 'Location (if on-site)', timing: 'Preferred timing', goal: 'What do you want AI to help your team with?', mods: 'Modules of interest', impl: 'Interested in implementation after training?',
+      who: 'Who will attend?', format: 'Preferred format', delivery: 'Delivery', loc: 'Location (if on-site)', timing: 'Preferred timing', timingPh: 'For example: March 2027, or 12 to 13 March', other: 'Others', otherT: 'Other topics', otherPh: 'Tell us the topics you have in mind', goal: 'What do you want AI to help your team with?', mods: 'Modules of interest', impl: 'Interested in implementation after training?',
     },
     industries: ['Insurance', 'Financial services and investment', 'Legal and professional services', 'Energy, shipping and industrial', 'Real estate, property and construction', 'Retail and consumer', 'Media, marketing and creative agencies', 'Manufacturing', 'Trading and distribution', 'Healthcare and wellness', 'Automotive services', 'Education', 'Other'],
     sizes: ['1 to 10', '11 to 30', '31 to 100', '100+'],
     whos: ['Leadership / C-level', 'Marketing and sales', 'Operations and admin', 'Legal', 'Finance', 'Agents / field team', 'Company-wide'],
     formats: ['Keynote', 'Half-day', '1-day', '2-day', 'Not sure'],
     deliveries: ['On-site', 'Online', 'Hybrid'],
-    timings: ['This month', 'Next 1 to 3 months', 'Later', 'Not sure yet'],
     impls: ['Yes', 'Maybe', 'Not now'],
     send: 'Send my request',
     note: 'Protected under our NDA-by-default policy and handled in line with UU PDP. Sending opens a WhatsApp message to AIU with your answers; nothing is stored on this website.',
@@ -43,14 +42,13 @@ const C = {
     next: [['Isi formulir', '(2 menit).'], ['Diskusi singkat:', 'kami pelajari tim, tujuan, dan jadwal Anda (15 sampai 30 menit).'], ['Proposal khusus:', 'desain program, format, agenda, dan investasi, dalam 2 hari kerja.'], ['Briefing sebelum sesi:', 'materi kami sesuaikan dengan industri dan kebutuhan Anda.']],
     f: {
       name: 'Nama lengkap', company: 'Perusahaan', job: 'Jabatan', wa: 'Nomor WhatsApp', email: 'Email kantor', industry: 'Industri', size: 'Jumlah peserta',
-      who: 'Siapa yang akan ikut?', format: 'Format yang diinginkan', delivery: 'Pelaksanaan', loc: 'Lokasi (jika on-site)', timing: 'Waktu yang diinginkan', goal: 'Apa yang ingin dibantu AI untuk tim Anda?', mods: 'Modul yang diminati', impl: 'Tertarik lanjut ke implementasi setelah pelatihan?',
+      who: 'Siapa yang akan ikut?', format: 'Format yang diinginkan', delivery: 'Pelaksanaan', loc: 'Lokasi (jika on-site)', timing: 'Waktu yang diinginkan', timingPh: 'Misalnya: Maret 2027, atau 12 sampai 13 Maret', other: 'Lainnya', otherT: 'Topik lain', otherPh: 'Ceritakan topik yang Anda butuhkan', goal: 'Apa yang ingin dibantu AI untuk tim Anda?', mods: 'Modul yang diminati', impl: 'Tertarik lanjut ke implementasi setelah pelatihan?',
     },
     industries: ['Asuransi', 'Jasa keuangan dan investasi', 'Hukum dan jasa profesional', 'Energi, pelayaran, dan industri', 'Real estate, properti, dan konstruksi', 'Ritel dan consumer', 'Media, marketing, dan agensi kreatif', 'Manufaktur', 'Perdagangan dan distribusi', 'Kesehatan dan wellness', 'Layanan otomotif', 'Pendidikan', 'Lainnya'],
     sizes: ['1 sampai 10', '11 sampai 30', '31 sampai 100', '100+'],
     whos: ['Pimpinan / C-level', 'Marketing dan sales', 'Operasional dan admin', 'Hukum', 'Keuangan', 'Agen / tim lapangan', 'Seluruh perusahaan'],
     formats: ['Keynote', 'Setengah hari', '1 hari', '2 hari', 'Belum tahu'],
     deliveries: ['On-site', 'Online', 'Hybrid'],
-    timings: ['Bulan ini', '1 sampai 3 bulan ke depan', 'Nanti', 'Belum tahu'],
     impls: ['Ya', 'Mungkin', 'Belum sekarang'],
     send: 'Kirim permintaan',
     note: 'Dilindungi kebijakan NDA kami dan dikelola sesuai UU PDP. Mengirim formulir akan membuka pesan WhatsApp ke AIU berisi jawaban Anda; tidak ada data yang disimpan di website ini.',
@@ -85,10 +83,11 @@ const cfg = JSON.stringify({ wa: WA, head: C.msgHead, copied: C.copied, fmtName:
         <div><label for="f-email">{F.email}<span class="req" aria-hidden="true">*</span></label><input id="f-email" name={F.email} type="email" autocomplete="email" required></div>
         <div><label for="f-ind">{F.industry}<span class="req" aria-hidden="true">*</span></label><select id="f-ind" name={F.industry} required><option value=""></option>{C.industries.map((x) => <option>{x}</option>)}</select></div>
         <div><label for="f-size">{F.size}<span class="req" aria-hidden="true">*</span></label><select id="f-size" name={F.size} required><option value=""></option>{C.sizes.map((x) => <option>{x}</option>)}</select></div>
-        <div><label for="f-time">{F.timing}</label><select id="f-time" name={F.timing}><option value=""></option>{C.timings.map((x) => <option>{x}</option>)}</select></div>
+        <div><label for="f-time">{F.timing}</label><input id="f-time" name={F.timing} type="text" placeholder={F.timingPh}></div>
         <fieldset class="wide" style="border:0;margin:0;padding:0"><legend class="flabel">{F.who}</legend><div class="opts">{C.whos.map((x) => <label class="opt"><input type="checkbox" name={F.who} value={x}><span>{x}</span></label>)}</div></fieldset>
         <fieldset class="wide" style="border:0;margin:0;padding:0"><legend class="flabel">{F.format}</legend><div class="opts">{C.formats.map((x) => <label class="opt"><input type="radio" name={F.format} value={x}><span>{x}</span></label>)}</div></fieldset>
-        <fieldset class="wide" style="border:0;margin:0;padding:0"><legend class="flabel">{F.mods}</legend><div class="opts">{modules.map((m) => <label class="opt"><input type="checkbox" name={F.mods} value={`${m.n} ${m.t[lang]}`} data-m={m.n}><span>{m.n} {m.t[lang]}</span></label>)}</div></fieldset>
+        <fieldset class="wide" style="border:0;margin:0;padding:0"><legend class="flabel">{F.mods}</legend><div class="opts">{modules.map((m) => <label class="opt"><input type="checkbox" name={F.mods} value={`${m.n} ${m.t[lang]}`} data-m={m.n}><span>{m.n} {m.t[lang]}</span></label>)}<label class="opt"><input type="checkbox" name={F.mods} value={F.other} id="f-mod-other"><span>{F.other}</span></label></div>
+          <div class="mods-other" hidden><label for="f-mod-other-t">{F.otherT}</label><input id="f-mod-other-t" name={F.otherT} type="text" placeholder={F.otherPh} disabled></div></fieldset>
         <fieldset style="border:0;margin:0;padding:0"><legend class="flabel">{F.delivery}</legend><div class="opts">{C.deliveries.map((x) => <label class="opt"><input type="radio" name={F.delivery} value={x}><span>{x}</span></label>)}</div></fieldset>
         <div><label for="f-loc">{F.loc}</label><input id="f-loc" name={F.loc} type="text"></div>
         <div class="wide"><label for="f-goal">{F.goal}<span class="req" aria-hidden="true">*</span></label><textarea id="f-goal" name={F.goal} rows="4" required></textarea></div>
@@ -132,6 +131,12 @@ const cfg = JSON.stringify({ wa: WA, head: C.msgHead, copied: C.copied, fmtName:
     var fmts = form.querySelectorAll('input[name="' + cfg.fmtName + '"]');
     if (f !== null && f !== '' && fmts[+f]) fmts[+f].checked = true;
   } catch (e) {}
+  // "Others" in Modules of interest opens a free-text field for their own topics
+  var oth = document.getElementById('f-mod-other'), othT = document.getElementById('f-mod-other-t');
+  if (oth && othT) oth.addEventListener('change', function () {
+    othT.parentNode.hidden = !oth.checked; othT.disabled = !oth.checked;
+    if (oth.checked) othT.focus();
+  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var bad = [].filter.call(form.querySelectorAll('[required]'), function (el) { return !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value)); });
@@ -140,7 +145,7 @@ const cfg = JSON.stringify({ wa: WA, head: C.msgHead, copied: C.copied, fmtName:
     err.hidden = true;
     var lines = [cfg.head, ''], seen = {};
     [].forEach.call(form.elements, function (el) {
-      if (!el.name || seen[el.name] || el.type === 'submit') return;
+      if (!el.name || seen[el.name] || el.type === 'submit' || el.disabled) return;
       var val;
       if (el.type === 'checkbox' || el.type === 'radio') {
         val = [].filter.call(form.querySelectorAll('[name="' + el.name + '"]'), function (x) { return x.checked; }).map(function (x) { return x.value; }).join(', ');
