@@ -4,7 +4,10 @@ import PageHero from '../components/PageHero.astro';
 import { WA, WA_DISPLAY, type Lang } from '../i18n/ui';
 
 const { lang, kind } = Astro.props as { lang: Lang; kind: 'privacy' | 'terms' };
-const updated = { en: 'Last updated: 10 December 2026', id: 'Terakhir diperbarui: 10 Desember 2026' }[lang];
+// Privacy was last changed on 18 Dec 2026 (proposal form sentence); Terms on 10 Dec 2026.
+const updated = (kind === 'privacy'
+  ? { en: 'Last updated: 18 December 2026', id: 'Terakhir diperbarui: 18 Desember 2026' }
+  : { en: 'Last updated: 10 December 2026', id: 'Terakhir diperbarui: 10 Desember 2026' })[lang];
 const D = {
   privacy: {
     en: {
