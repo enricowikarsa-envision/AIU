@@ -194,14 +194,42 @@ export const includes: LL = {
   id: ['Briefing sebelum sesi untuk memahami tim, tools, dan tujuan Anda', 'Materi yang disesuaikan dengan industri Anda', 'Latihan praktik dari kasus nyata Anda', 'Grup pendampingan WhatsApp 14 hari setelah sesi', 'Roadmap implementasi: apa yang perlu diotomasi atau dibangun berikutnya'],
 };
 
+/* Training page "Recent programs": stacked cards, in this order (confirmed by Enrico, December 2026).
+   Facts from Enrico's speaker portfolio; photos in /public/assets/programs (from enrico-website assets/speaker/portfolio).
+   pos: CSS object-position for the photo crop. */
 export const programs = [
-  { c: 'MDS Retailing (Matahari)', f: { en: '2-day program', id: 'Program 2 hari' }, p: { en: '30', id: '30' }, o: { en: 'All 12 teams shipped a working app', id: 'Ke-12 tim berhasil membuat aplikasi yang berfungsi' } },
-  { c: 'PT Istana Karang Laut', f: { en: 'Company town hall', id: 'Town hall perusahaan' }, p: { en: '140+', id: '140+' }, o: { en: 'Company-wide AI kickoff', id: 'Kickoff AI untuk seluruh perusahaan' } },
-  { c: 'Pertamina International Shipping', f: { en: '1-hour session', id: 'Sesi 1 jam' }, p: { en: '96', id: '96' }, o: { en: '', id: '' } },
-  { c: 'Manulife agencies (Allstar Miracle, One Vision)', f: { en: '3.5 hours to 1 day', id: '3,5 jam sampai 1 hari' }, p: { en: '80+ per session', id: '80+ per sesi' }, o: { en: '', id: '' } },
-  { c: 'Assegaf Hamzah & Partners', f: { en: '4-hour workshop, Lombok', id: 'Workshop 4 jam, Lombok' }, p: { en: '22+', id: '22+' }, o: { en: 'Claude for legal professionals', id: 'Claude untuk profesional hukum' } },
-  { c: 'Sweef Capital', f: { en: '4-hour workshop', id: 'Workshop 4 jam' }, p: { en: '10 portfolio companies', id: '10 perusahaan portofolio' }, o: { en: '', id: '' } },
-  { c: 'Top Coach Indonesia', f: { en: '2-day program', id: 'Program 2 hari' }, p: { en: '12', id: '12' }, o: { en: 'Up to 15x team productivity', id: 'Produktivitas tim hingga 15x' } },
+  { c: 'Assegaf Hamzah & Partners', photo: '/assets/programs/ahp.webp', w: 1400, h: 1050, pos: '50% 60%', color: COLORS.blue,
+    tag: { en: 'Ranked No. 1 in Hukumonline’s Top 100 Indonesian Law Firms 2026', id: 'Peringkat 1 di Hukumonline Top 100 Indonesian Law Firms 2026' },
+    t: { en: 'AI for Legal Professionals', id: 'AI untuk Profesional Hukum' },
+    d: { en: 'Hands-on Claude training for the Real Estate Practice Group: legal research, contract review, drafting, verifying AI output and advanced workflows.', id: 'Pelatihan Claude langsung praktik untuk Real Estate Practice Group: riset hukum, review kontrak, drafting, verifikasi hasil AI, dan alur kerja lanjutan.' },
+    meta: { en: ['Off-site, Lombok', '4 hours', '22+ participants', 'Nov 2026'], id: ['Off-site, Lombok', '4 jam', '22+ peserta', 'Nov 2026'] },
+    alt: { en: 'Lawyers from Assegaf Hamzah & Partners in an AIU workshop room in Lombok', id: 'Para lawyer Assegaf Hamzah & Partners di ruang workshop AIU di Lombok' } },
+  { c: 'PT Pertamina (Persero) · Asset Infrastructure', photo: '/assets/programs/pertamina.webp', w: 1400, h: 935, pos: '50% 50%', color: COLORS.green,
+    tag: { en: 'One of Indonesia’s largest state-owned enterprises (SOEs)', id: 'Salah satu BUMN terbesar di Indonesia' },
+    t: { en: 'AI for Productivity and Smart Working', id: 'AI untuk Produktivitas dan Smart Working' },
+    d: { en: 'Part of AI-LEARN, the Asset Infrastructure Learning Day. ChatGPT and Claude for document analysis, weekly reporting and monitoring construction and renovation projects. The team left with two AI skills: one drafts the weekly project brief, the other turns it into slides in the division’s own design.', id: 'Bagian dari AI-LEARN, Learning Day Asset Infrastructure. ChatGPT dan Claude untuk analisis dokumen, laporan mingguan, dan monitoring proyek pembangunan serta renovasi gedung. Tim pulang dengan dua AI skill: satu menyusun weekly project brief, satu lagi mengubahnya menjadi slide dengan desain divisi sendiri.' },
+    meta: { en: ['Off-site', 'Morning session', '60+ participants', 'Dec 2026'], id: ['Off-site', 'Sesi pagi', '60+ peserta', 'Des 2026'] },
+    alt: { en: 'A full room of Pertamina participants raising their hands during the session', id: 'Ruangan penuh peserta Pertamina mengangkat tangan saat sesi' } },
+  { c: 'Top Coach Indonesia', photo: '/assets/programs/top-coach.webp', w: 960, h: 1280, pos: '50% 55%', color: COLORS.amber,
+    tag: { en: 'Founded by Tom MC Ifle, Indonesia’s #1 Business Coach', id: 'Didirikan oleh Tom MC Ifle, Business Coach #1 Indonesia' },
+    t: { en: '2-day corporate AI training', id: 'Pelatihan AI korporat 2 hari' },
+    d: { en: 'Introduction to AI and automation workflows, plus AI marketing and GEO. After the program, AIU became Top Coach Indonesia’s official partner.', id: 'Pengenalan AI dan alur kerja otomasi, ditambah AI marketing dan GEO. Setelah program ini, AIU menjadi partner resmi Top Coach Indonesia.' },
+    out: { en: 'Up to 15x team productivity', id: 'Produktivitas tim hingga 15x' },
+    meta: { en: ['On-site', '2 days', '12 participants', 'Feb 2026'], id: ['Di lokasi klien', '2 hari', '12 peserta', 'Feb 2026'] },
+    alt: { en: 'The Top Coach Indonesia team with AIU trainers after the program', id: 'Tim Top Coach Indonesia bersama trainer AIU setelah program' } },
+  { c: 'MDS Retailing (Matahari)', photo: '/assets/programs/mds-retailing.webp', w: 1400, h: 788, pos: '50% 40%', color: COLORS.coral,
+    tag: { en: 'A major Indonesian department store chain', id: 'Jaringan department store besar di Indonesia' },
+    t: { en: 'From Users to Builders: Vibe Coding and Agentic Workflows', id: 'From Users to Builders: Vibe Coding dan Agentic Workflow' },
+    d: { en: 'Part of the AI Transformation for Leaders and Finance program. Managers from Finance, Sales, Merchandising, Procurement, Consignment, Creative and HR turned their own SOPs into AI skills and agentic workflows.', id: 'Bagian dari program AI Transformation for Leaders and Finance. Manajer dari Finance, Sales, Merchandising, Procurement, Consignment, Creative, dan HR mengubah SOP mereka sendiri menjadi AI skill dan agentic workflow.' },
+    out: { en: 'All 12 teams shipped a working app', id: 'Ke-12 tim berhasil membuat aplikasi yang berfungsi' },
+    meta: { en: ['On-site', '2 days', '30 participants', 'Dec 2026'], id: ['Di lokasi klien', '2 hari', '30 peserta', 'Des 2026'] },
+    alt: { en: 'An AIU trainer presenting AI Transformation to MDS Retailing managers', id: 'Trainer AIU membawakan materi AI Transformation untuk para manajer MDS Retailing' } },
+  { c: 'Sweef Capital', photo: '/assets/programs/sweef-capital.webp', w: 1400, h: 934, pos: '50% 50%', color: COLORS.blue,
+    tag: { en: 'Coaching clinics for 10+ portfolio companies in green and sustainability sectors', id: 'Coaching clinic untuk 10+ perusahaan portofolio di sektor hijau dan keberlanjutan' },
+    t: { en: 'AI for Marketing, Operations and Agentic Workflows', id: 'AI untuk Marketing, Operasional, dan Agentic Workflow' },
+    d: { en: 'A practical AI session for the founders of Sweef Capital’s portfolio companies, paired with one-on-one coaching clinics for each company.', id: 'Sesi AI praktis untuk para founder perusahaan portofolio Sweef Capital, disertai coaching clinic satu per satu untuk setiap perusahaan.' },
+    meta: { en: ['On-site', '4 hours', '10+ portfolio companies', 'Oct 2026'], id: ['Di lokasi klien', '4 jam', '10+ perusahaan portofolio', 'Okt 2026'] },
+    alt: { en: 'Sweef Capital portfolio founders in an AIU session on AI for marketing and operations', id: 'Para founder portofolio Sweef Capital dalam sesi AIU tentang AI untuk marketing dan operasional' } },
 ];
 
 export const beyond = [

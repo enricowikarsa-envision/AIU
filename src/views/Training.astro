@@ -23,7 +23,7 @@ const C = {
     modH: 'Modules', modP: 'Mix and match to fit your team. Each module runs 1 to 2 hours.',
     thN: '#', thM: 'Module', thL: 'Level',
     incH: 'What every program includes',
-    progH: 'Recent programs', thC: 'Client', thF: 'Format', thP: 'Participants', thO: 'Outcome',
+    progH: 'Recent programs', progP: 'What we delivered, for whom, and what changed.', outL: 'Outcome',
     resH: 'Training results',
     beyondH: 'Beyond corporate programs',
     faqH: 'Training FAQ',
@@ -43,7 +43,7 @@ const C = {
     modH: 'Modul', modP: 'Bisa dikombinasikan sesuai kebutuhan tim. Setiap modul berdurasi 1 sampai 2 jam.',
     thN: '#', thM: 'Modul', thL: 'Level',
     incH: 'Yang termasuk di setiap program',
-    progH: 'Program terbaru', thC: 'Klien', thF: 'Format', thP: 'Peserta', thO: 'Hasil',
+    progH: 'Program terbaru', progP: 'Apa yang kami bawakan, untuk siapa, dan apa hasilnya.', outL: 'Hasil',
     resH: 'Hasil pelatihan',
     beyondH: 'Selain program korporat',
     faqH: 'FAQ pelatihan',
@@ -135,11 +135,22 @@ const tick = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.
 
   <section class="sec" id="programs">
     <div class="wrap">
-      <h2 class="d-lg" data-sc-in>{C.progH}</h2>
-      <table class="tbl" data-sc-in>
-        <thead><tr><th>{C.thC}</th><th>{C.thF}</th><th>{C.thP}</th><th>{C.thO}</th></tr></thead>
-        <tbody>{programs.map((p) => <tr><td><b>{p.c}</b></td><td data-l={C.thF}>{p.f[lang]}</td><td data-l={C.thP}>{p.p[lang]}</td><td data-l={C.thO}>{p.o[lang]}</td></tr>)}</tbody>
-      </table>
+      <div class="head2" data-sc-in><h2 class="d-lg">{C.progH}</h2><p>{C.progP}</p></div>
+      <div class="pstack" data-stack>
+        {programs.map((p, i) => (
+          <article class="pcard" style={`--i:${i};--c:${p.color}`}>
+            <div class="pcard__txt">
+              <p class="pcard__meta mono">{p.meta[lang].join(' · ')}</p>
+              <h3>{p.c}</h3>
+              <p class="pcard__tag">{p.tag[lang]}</p>
+              <p class="pcard__t">{p.t[lang]}</p>
+              <p class="pcard__d">{p.d[lang]}</p>
+              {p.out && <p class="pcard__out"><span class="mono">{C.outL}</span>{p.out[lang]}</p>}
+            </div>
+            <div class="pcard__img"><img src={p.photo} width={p.w} height={p.h} alt={p.alt[lang]} loading="lazy" decoding="async" style={`object-position:${p.pos}`} /></div>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
