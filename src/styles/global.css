@@ -448,3 +448,6 @@ a { text-decoration: none; }
 .ind__rows > a.ind__row:nth-child(n+6) { display: none; }
 .ind__rows > a.ind__row:nth-child(5) { border-bottom: 1px solid var(--line); }
 .ind__all { margin: 1.8rem 0 0; }
+
+/* AI opportunity score: on desktop the button sits in the card's bottom right corner, even when it wraps below the note */
+@media (min-width: 861px) { .panel__foot .btn { margin-left: auto; } }
