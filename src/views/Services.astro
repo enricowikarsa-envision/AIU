@@ -141,13 +141,6 @@ const colors = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
         <tbody>{criteria.map((c) => <tr><td><b>{c.t[lang]}</b></td><td data-l={C.critQ}>{c.q[lang]}</td></tr>)}</tbody></table>
     </div>
   </section>
-
-  <section class="sec sec--stone">
-    <div class="wrap">
-      <h2 class="d-lg" data-sc-in>{C.ownH}</h2>
-      <p class="arc" data-sc-in>{ownership[lang].map((x) => <span>{x}</span>)}</p>
-      <p class="lede" style="margin-top:1.4rem;max-width:40rem;font-size:1.12rem;line-height:1.6;color:#2b2b27" data-sc-in>{C.ownP}</p>
-    </div>
   </section>
 
   <section class="sec">
