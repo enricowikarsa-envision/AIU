@@ -4,9 +4,10 @@ import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Num from '../components/Num.astro';
 import ClientStrip from '../components/ClientStrip.astro';
+import Testimonials from '../components/Testimonials.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
 import { icon } from '../data/icons';
-import { pillars, stats, formats, modules, includes, programs, beyond, ecosystem, trainingFaq, trainingResults, COLORS } from '../data/site';
+import { pillars, stats, formats, modules, includes, programs, beyond, ecosystem, trainingFaq, COLORS } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -25,7 +26,7 @@ const C = {
     thN: '#', thM: 'Module', thL: 'Level',
     incH: 'What every program includes',
     progH: 'Recent programs', progP: 'What we delivered, for whom, and what changed.', outL: 'Outcome',
-    resH: 'Training results',
+    resH: 'Production systems, not demonstrations.',
     beyondH: 'Beyond corporate programs',
     faqH: 'Training FAQ',
     fmt: 'Format', day1: '1 day', day2: '2 days',
@@ -45,7 +46,7 @@ const C = {
     thN: '#', thM: 'Modul', thL: 'Level',
     incH: 'Yang termasuk di setiap program',
     progH: 'Program terbaru', progP: 'Apa yang kami bawakan, untuk siapa, dan apa hasilnya.', outL: 'Hasil',
-    resH: 'Hasil pelatihan',
+    resH: 'Sistem yang berjalan, bukan sekadar demo.',
     beyondH: 'Selain program korporat',
     faqH: 'FAQ pelatihan',
     fmt: 'Format', day1: '1 hari', day2: '2 hari',
@@ -158,14 +159,8 @@ const tick = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.
 
   <section class="sec sec--stone">
     <div class="wrap">
-      <h2 class="d-lg" data-sc-in>{C.resH}</h2>
-      <div class="cards" style="--cols:3" data-sc-in data-sc-stagger="60">
-        {trainingResults.map((x, i) => (
-          <div class="card"><i class="bar-top" style={`background:${fc[i]}`}></i><h3>{x.h[lang]}</h3><p>{x.who[lang]}</p>
-            {x.q && <blockquote class="quote"><p>"{x.q[lang]}"</p><cite>{x.by}</cite></blockquote>}
-          </div>
-        ))}
-      </div>
+      <div class="head2" data-sc-in><h2 class="d-lg">{C.resH}</h2></div>
+      <Testimonials lang={lang} />
     </div>
   </section>
 
