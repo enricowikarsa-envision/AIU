@@ -29,7 +29,7 @@ const C = {
     leaveWith: 'You leave with', again: 'We build it with you, hand you the keys, and move to your next use case.', howMore: 'See how we work',
     capLabel: 'Capability building', capA: 'The objective is not tool familiarity.', capB: 'It is operational competency.',
     capFoot: '1 to 2 day intensives · Real business use cases · Automation and creative AI · Post-training advisory',
-    indH: 'The AI may be similar. The workflow never is.', indP: 'Every industry runs on different rules, data and people. We design training and systems around how yours actually works.', indMore: 'See industries and case studies',
+    indH: 'The AI may be similar. The workflow never is.', indP: 'Every industry runs on different rules, data and people. We design training and systems around how yours actually works.', indMore: 'See industries and case studies', indAll: 'See all {n} industries',
     resH: 'Production systems, not demonstrations.', resMore: 'See industries',
     scoreLabel: 'AI opportunity score', scoreH: 'Where will AI pay off first?', scoreP: 'Pick one workflow you would like to improve. Rate it on the six factors we use in every assessment.',
     factors: [['Business impact', 'How much revenue, cost, speed or quality is at stake?'], ['Process readiness', 'Is the workflow clear, repeated and standardized?'], ['Data readiness', 'Is the information it needs available and structured?'], ['Integration ease', 'How easy is it to connect the systems involved?'], ['Human oversight', 'Are review, approval and escalation points clear?'], ['Deployment feasibility', 'Are effort, risk and team adoption manageable?']],
@@ -51,6 +51,7 @@ const C = {
     reasonsLabel: 'Or start with what is pushing you',
     reasons: ['Our team has AI licenses nobody really uses', 'Leadership is asking what AI is delivering', 'One manual workflow eats hours every week', 'We need more content than our team can make', 'We are not sure where to start'],
     reasonMsg: 'Hi AIU, ',
+    barWa: 'Free consultation',
   },
   id: {
     title: 'AIU · AI yang benar-benar berjalan di bisnis Anda',
@@ -71,7 +72,7 @@ const C = {
     leaveWith: 'Hasil untuk Anda', again: 'Kami bangun bersama Anda, serahkan kuncinya, lalu lanjut ke kebutuhan Anda berikutnya.', howMore: 'Lihat cara kerja kami',
     capLabel: 'Pengembangan kapabilitas', capA: 'Tujuannya bukan sekadar mengenal alat.', capB: 'Tujuannya kompetensi operasional.',
     capFoot: 'Program intensif 1 sampai 2 hari · Kasus bisnis nyata · AI untuk otomasi dan kreatif · Pendampingan pascapelatihan',
-    indH: 'AI-nya mungkin mirip. Alur kerjanya tidak pernah sama.', indP: 'Setiap industri punya aturan, data, dan orang yang berbeda. Kami merancang pelatihan dan sistem sesuai cara kerja industri Anda.', indMore: 'Lihat industri dan studi kasus',
+    indH: 'AI-nya mungkin mirip. Alur kerjanya tidak pernah sama.', indP: 'Setiap industri punya aturan, data, dan orang yang berbeda. Kami merancang pelatihan dan sistem sesuai cara kerja industri Anda.', indMore: 'Lihat industri dan studi kasus', indAll: 'Lihat semua {n} industri',
     resH: 'Sistem yang berjalan, bukan sekadar demo.', resMore: 'Lihat industri',
     scoreLabel: 'Skor peluang AI', scoreH: 'Di mana AI paling cepat memberi hasil?', scoreP: 'Pilih satu alur kerja yang ingin Anda perbaiki. Nilai dengan enam faktor yang kami gunakan di setiap asesmen.',
     factors: [['Dampak bisnis', 'Seberapa besar pendapatan, biaya, kecepatan, atau kualitas yang dipertaruhkan?'], ['Kesiapan proses', 'Apakah alur kerjanya jelas, berulang, dan terstandar?'], ['Kesiapan data', 'Apakah informasi yang dibutuhkan tersedia dan terstruktur?'], ['Kemudahan integrasi', 'Seberapa mudah menghubungkan sistem yang terlibat?'], ['Pengawasan manusia', 'Apakah titik tinjauan, persetujuan, dan eskalasi sudah jelas?'], ['Kelayakan implementasi', 'Apakah upaya, risiko, dan adopsi tim masih terkelola?']],
@@ -93,6 +94,7 @@ const C = {
     reasonsLabel: 'Atau mulai dari yang paling mendesak',
     reasons: ['Tim kami punya lisensi AI, tapi jarang dipakai', 'Pimpinan menanyakan hasil nyata dari AI', 'Satu alur kerja manual menyita berjam-jam setiap minggu', 'Kami butuh konten lebih banyak dari kapasitas tim', 'Kami belum tahu harus mulai dari mana'],
     reasonMsg: 'Halo AIU, ',
+    barWa: 'Konsultasi gratis',
   },
 }[lang];
 const nameNames = pillars.map((p) => p.name[lang]);
@@ -103,7 +105,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
 ---
 <Base lang={lang} title={C.title} description={C.desc} route="home" solidNav={false} footer={false} jsonld={[faqLd]}>
 <!-- 1 · HERO: pin + five planes. The peak. -->
-<section id="hero" data-sc-act="pin" data-sc-span="3.2" data-sc-drift="#f4f3ef" data-light="0" data-bgfx-heal>
+<section id="hero" data-sc-act="pin" data-sc-span="3.2" data-sc-span-sm="2.2" data-sc-drift="#f4f3ef" data-light="0" data-bgfx-heal>
   <div data-sc-stage class="hero__stage">
     <div class="h-aura aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <canvas class="h-aura bgfx" data-bgfx="smear" data-bg="#f1f0ec" aria-hidden="true"></canvas>
@@ -152,7 +154,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
 </section>
 
 <!-- 3 · SERVICES: pinned explorer -->
-<section id="services" data-sc-act="pin" data-sc-span="2.6" data-sc-drift="#efeee8" data-light="0">
+<section id="services" data-sc-act="pin" data-sc-span="2.6" data-sc-span-sm="2" data-sc-drift="#efeee8" data-light="0">
   <div data-sc-stage class="svc__stage">
     <div class="svc__left">
       <span class="mono">{C.svcLabel}</span>
@@ -182,7 +184,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
 </section>
 
 <!-- 4 · METHOD: pan -->
-<section id="approach" data-sc-act="pan" data-sc-span="2.4" data-sc-drift="#f4f3ef">
+<section id="approach" data-sc-act="pan" data-sc-span="2.4" data-sc-act-sm="flow" data-sc-drift="#f4f3ef">
   <div data-sc-stage class="method__stage">
     <div class="rail" data-sc-pan="0.04">
       <div class="rail__lead">
@@ -190,7 +192,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
         <p>{C.methodP}</p>
       </div>
       {stages.map((s, i) => (
-        <article class="step step--fx"><canvas class="bgfx" data-bgfx="stipple" data-bg="#fcfcfa" data-seed={i} aria-hidden="true"></canvas><span class="step__n">{s.n}</span><span class="step__t">{s.t[lang]}</span><p class="step__d">{s.d[lang]}</p><span class="step__out"><span class="mono">{C.leaveWith}</span><span>{s.out[lang]}</span></span></article>
+        <article class="step step--fx"><canvas class="bgfx" data-bgfx="stipple" data-bg="#fcfcfa" data-seed={i} data-bgfx-desktop aria-hidden="true"></canvas><span class="step__n">{s.n}</span><span class="step__t">{s.t[lang]}</span><p class="step__d">{s.d[lang]}</p><span class="step__out"><span class="mono">{C.leaveWith}</span><span>{s.out[lang]}</span></span></article>
       ))}
       <div class="rail__note">
         <p class="arcline">{ownership[lang].join(' → ')}</p>
@@ -204,7 +206,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
 <!-- 5 · CAPABILITY: iris into night -->
 <section class="cap" data-sc-act="flow" data-sc-drift="#f4f3ef">
   <div class="night night--light" data-sc-reveal="iris" data-sc-reveal-at="0.04 0.36">
-    <canvas class="bgfx" data-bgfx="prism" data-bg="#f7f6f2" aria-hidden="true"></canvas>
+    <canvas class="bgfx" data-bgfx="prism" data-bg="#f7f6f2" data-bgfx-desktop aria-hidden="true"></canvas>
     <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="grain grain--night" aria-hidden="true"></div>
     <div class="night__in wrap">
@@ -229,6 +231,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
     <div class="ind__rows" data-sc-in data-sc-stagger="80">
       {industries.map((i) => <a class="ind__row" href={`${r('industries', lang)}#${i.key}`}><div><h3 class="d-sm">{i.name[lang]}</h3><small>{i.tag[lang]}</small></div><p>{i.short[lang]}</p></a>)}
     </div>
+    <p class="ind__all"><a href={r('industries', lang)}>{C.indAll.replace('{n}', String(industries.length))} →</a></p>
   </div>
 </section>
 
@@ -324,10 +327,17 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
     </div>
     <footer class="foot">
       <span><Logo class="foot__logo" /> {u.footer.rights} · Jakarta, Indonesia</span>
-      <nav aria-label="Footer"><a href={r('training', lang)}>{u.nav.training}</a><a href={r('services', lang)}>{u.nav.services}</a><a href={r('industries', lang)}>{u.nav.industries}</a><a href={r('blog', lang)}>{u.nav.blog}</a><a href={r('privacy', lang)}>{u.footer.privacy}</a><a href={WA}>WhatsApp {WA_DISPLAY}</a></nav>
+      <nav aria-label="Footer"><a href={r('training', lang)}>{u.nav.training}</a><a href={r('services', lang)}>{u.nav.services}</a><a href={r('industries', lang)}>{u.nav.industries}</a><a href={r('blog', lang)}>{u.nav.blog}</a><a href={r('about', lang)}>{u.nav.about}</a><a href={r('privacy', lang)}>{u.footer.privacy}</a><a href={r('terms', lang)}>{u.footer.terms}</a><a href={WA}>WhatsApp {WA_DISPLAY}</a></nav>
     </footer>
   </div>
 </section>
+
+<!-- Phones: the hero buttons fade out on the first swipe, so a small bar keeps both
+     ways to reach AIU in reach until the closing section, which has its own buttons. -->
+<div class="mcta" id="mcta" inert>
+  <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposalShort}</a>
+  <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{C.barWa}</a>
+</div>
 
 <script is:inline slot="scripts">
 (function () {
@@ -342,6 +352,12 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
     tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
     panels.forEach(function (p, k) { p.classList.toggle('is-on', k === i); if (k === i) p.removeAttribute('aria-hidden'); else p.setAttribute('aria-hidden', 'true'); });
     panel.style.setProperty('--pc2', SECOND[i]); svc.setAttribute('data-light', i);
+    // On phones the tab row scrolls sideways: bring the active tab into view.
+    var row = tabs[i].parentNode;
+    if (row.scrollWidth > row.clientWidth + 1) {
+      var d = tabs[i].getBoundingClientRect().left - row.getBoundingClientRect().left - 16;
+      row.scrollBy({ left: d, behavior: reduce ? 'auto' : 'smooth' });
+    }
   }
   tabs.forEach(function (t, k) {
     t.addEventListener('click', function () {
@@ -360,7 +376,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
   var REC = [3, 3, 3, 1, 0, 0], RGB = ['47 86 217', '46 138 87', '226 167 46', '217 83 63'];
   function rate() {
     var v = inputs.map(function (i) { return +i.value; });
-    v.forEach(function (n, i) { form.querySelector('output[for="f' + i + '"]').textContent = n + ' / 5'; });
+    v.forEach(function (n, i) { form.querySelector('output[for="f' + i + '"]').textContent = n + ' / 5'; inputs[i].style.setProperty('--fill', ((n - 1) / 4 * 100) + '%'); });
     var s = Math.round((v.reduce(function (a, b) { return a + b; }, 0) - 6) / 24 * 100), low = 0;
     v.forEach(function (n, i) { if (n < v[low]) low = i; });
     var p = s >= 75 ? 1 : REC[low], txt = s >= 75 ? D.strong : D.recs[low];
@@ -374,8 +390,16 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
     score.setAttribute('data-light', p);
   }
   inputs.forEach(function (i) { i.addEventListener('input', rate); }); rate();
+  var mcta = document.getElementById('mcta'), close = document.getElementById('start'), small = matchMedia('(max-width: 860px)'), barOn = false;
+  function bar(hp) {
+    var on = small.matches && hp > 0.3 && close.getBoundingClientRect().top > innerHeight * 0.85;
+    if (on === barOn) return; barOn = on;
+    mcta.classList.toggle('is-on', on);
+    if (on) mcta.removeAttribute('inert'); else mcta.setAttribute('inert', '');
+  }
   function frame() {
     var hp = prog(hero);
+    bar(hp);
     hero.style.setProperty('--push', ss(0.12, 0.62, hp).toFixed(4));
     hero.style.setProperty('--beat', ss(0.56, 0.8, hp).toFixed(4));
     var sr = svc.getBoundingClientRect();

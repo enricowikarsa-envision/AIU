@@ -82,6 +82,20 @@ const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `
 <script is:inline src="/sc/bgfx.js" defer></script>
 <script is:inline src="/sc/inner.js" defer></script>
 <script is:inline>
+/* Phones (860px and narrower), before the scroll engine mounts:
+   data-sc-span-sm replaces data-sc-span, so pinned acts hold the page for fewer screens;
+   data-sc-act-sm replaces data-sc-act (a pan becomes a plain flow and its rail stacks in CSS);
+   canvases marked data-bgfx-desktop are removed, so only the key textures stay live
+   and the CSS aura shows in their place. */
+if (matchMedia('(max-width: 860px)').matches) {
+  [].forEach.call(document.querySelectorAll('[data-sc-span-sm]'), function (el) { el.setAttribute('data-sc-span', el.getAttribute('data-sc-span-sm')); });
+  [].forEach.call(document.querySelectorAll('[data-sc-act-sm]'), function (el) {
+    el.setAttribute('data-sc-act', el.getAttribute('data-sc-act-sm'));
+    el.classList.add('sc-act--sm');
+    [].forEach.call(el.querySelectorAll('[data-sc-pan]'), function (r) { r.removeAttribute('data-sc-pan'); });
+  });
+  [].forEach.call(document.querySelectorAll('canvas[data-bgfx-desktop]'), function (c) { c.parentNode.removeChild(c); });
+}
 ScrollCraft.mount(document.body);
 /* Nav: drawer and scrolled state */
 (function () {

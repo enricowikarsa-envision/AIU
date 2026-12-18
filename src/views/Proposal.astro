@@ -68,7 +68,7 @@ const cfg = JSON.stringify({ wa: WA, head: C.msgHead, copied: C.copied, fmtName:
 <Base lang={lang} title={C.title} description={C.desc} route="proposal">
   <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} light={0} />
 
-  <section class="sec sec--stone" style="padding-block:clamp(3rem,6vw,5rem)">
+  <section class="sec sec--stone prop-next" style="padding-block:clamp(3rem,6vw,5rem)">
     <div class="wrap split">
       <h2 class="d-md" data-sc-in>{C.nextH}</h2>
       <ul class="lines numbered" data-sc-in>{C.next.map((x) => <li><i></i><span><b>{x[0]}</b> {x[1]}</span></li>)}</ul>
@@ -109,7 +109,7 @@ const cfg = JSON.stringify({ wa: WA, head: C.msgHead, copied: C.copied, fmtName:
     </div>
   </section>
 
-  <section class="sec sec--stone">
+  <section class="sec sec--stone prop-talk">
     <div class="wrap split">
       <h2 class="d-md" data-sc-in>{C.talkH}</h2>
       <ul class="lines" data-sc-in>
