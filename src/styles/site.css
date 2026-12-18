@@ -645,3 +645,21 @@
 .brandtag { display: inline-flex; align-items: center; gap: .45rem; flex: none; padding: .28rem .62rem .28rem .5rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 38%, transparent); background: color-mix(in srgb, var(--c) 9%, #fcfcfa); color: var(--sc-ink); font-family: "Geist Mono", ui-monospace, monospace; font-size: .64rem; letter-spacing: .06em; text-transform: uppercase; line-height: 1.2; white-space: nowrap; }
 .brandtag i { display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
 .tagrow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; }
+
+/* ================= CTA pairs: equal width (December 2026) =================
+   Kept last in site.css so it wins over the flex rules for .ph__row and .band__cta above.
+   Every pair of buttons (hero, page heroes, closing bands, FAQ) gets two equal
+   columns sized to the longer label; they stack at the same width on phones. */
+.h-sub .row, .ph__row, .band__cta { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: fit-content; max-width: 100%; gap: .75rem; align-items: stretch; }
+.h-sub .row > .btn, .ph__row > .btn, .band__cta > .btn { justify-content: center; text-align: center; }
+@media (max-width: 640px) {
+  .h-sub .row, .ph__row, .band__cta { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Long button labels wrap inside their card instead of running past it
+   (e.g. "Talk about: Media, marketing and creative agencies" on Industries). */
+.iblock2 .full > .btn { white-space: normal; max-width: 100%; text-align: center; line-height: 1.3; }
+@media (max-width: 640px) {
+  .btn { white-space: normal; max-width: 100%; text-align: center; line-height: 1.3; }
+  .iblock2 .full > .btn { width: 100%; justify-content: center; }
+}
