@@ -74,6 +74,8 @@ a { text-decoration: none; }
 .h-sub { left: var(--sc-gutter); top: calc(24vh + 2 * clamp(2.9rem, 5.4vw, 6rem) + 2.2rem); z-index: 6; max-width: 31rem; opacity: calc(1 - var(--push, 0) * 1.8);
   transform: translate3d(0, calc(var(--push, 0) * -4vh), 0); }
 .h-sub p { margin: 0 0 1.6rem; font-size: clamp(1.05rem, 1.2vw, 1.22rem); line-height: 1.5; color: #2b2b27; }
+.h-sub__fda { color: inherit; text-decoration: underline; text-decoration-color: rgb(47 86 217 / .55); text-decoration-thickness: 1.5px; text-underline-offset: .2em; transition: text-decoration-color .2s; }
+.h-sub__fda:hover, .h-sub__fda:focus-visible { text-decoration-color: var(--blue, #2f56d9); }
 .h-sub .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 .h-subject { right: 3vw; bottom: -7vh; height: 98vh; aspect-ratio: 1122 / 1402; z-index: 4; transform-origin: 50% 100%;
   transform: translate3d(calc(var(--push, 0) * -6vw), 0, 0) scale(calc(1 + var(--push, 0) * .12)); }
