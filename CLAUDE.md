@@ -4,7 +4,7 @@ Context for Claude Code sessions on this repo. The site was designed and built i
 
 ## What this is
 
-The public website of AI University & Agency (AIU), Jakarta: AI training, automation and systems, content and digital IP, and AI advisory for Indonesian companies. Owner: Enrico Wikarsa (co-founder). Live at https://aiuna.vercel.app (no custom domain yet).
+The public website of AIU (formerly AI University & Agency), Jakarta: AI training, automation and systems, content and digital IP, and AI advisory for Indonesian companies. Owner: Enrico Wikarsa (co-founder). Live at https://aiuna.vercel.app (no custom domain yet).
 
 - Astro 7 static site, `build.format: 'file'`, Vercel with `cleanUrls` (`vercel.json`).
 - English at `/`, Indonesian at `/id` (formal "Anda"). Route map in `src/i18n/ui.ts` (`/training` = `/id/pelatihan`, `/services` = `/id/layanan`, `/industries` = `/id/industri`, `/proposal` = `/id/proposal`, `/about` = `/id/tentang`, `/privacy` = `/id/privasi`, `/terms` = `/id/ketentuan`, `/blog` = `/id/blog`). Nav: Training, Services, Industries, Blog, About. `/work` and `/id/studi-kasus` redirect to the case studies on the Industries page (`vercel.json`).
@@ -34,6 +34,13 @@ npm run build    # must finish with no errors before any push
 - `public/sc/scrollcraft.js|css`: scroll engine. Do not edit; drive it with data attributes (`data-sc-act="pin|pan|flow"`, `data-sc-span`, `data-sc-cue`, `data-sc-kinetic`, `data-sc-pan`, `data-sc-reveal`, `data-sc-parallax`, `data-sc-count`, `data-sc-in`, `data-sc-stagger`, `data-sc-magnet`, `data-sc-drift`). It publishes `--sc-p` (0 to 1) per act.
 - `public/sc/bgfx.js`: live WebGL background textures (see below).
 - `public/assets`: transparent marble statue WebPs (hero, training, automation, content, advisory) and the logo SVG; `public/assets/team`: transparent founding partner cutouts (720x960 WebP), referenced by `photo` in `team`.
+
+## Name and sub-brands (December 2026)
+
+- The brand is **AIU**, tagline **AI for You** (same in English and Indonesian). It is no longer spelled out: do not write "AI University & Agency" anywhere on the site, except the one history line in the About story (`story` in `site.ts`) and llms.txt, which say AIU was founded as / formerly AI University & Agency. The legal firm flagged "University" as a risk, so avoid academic words for AIU itself (university, academy, institute, students, degree).
+- "AIU Group" is the umbrella name; it is not a legal entity yet. The PT is planned for January 2027: then the legal pages, the footer © and the schema `legalName` take the PT name.
+- Service names stay descriptive (Training, Automation & Systems, Content & Digital IP, Advisory). Each has a sub-brand in `brand` on `pillars`: AIU for Business, AIU Labs, AIU Studio, AIU Advisory. It shows only as a small pill (`.brandtag`, dot + label in the service colour): on the homepage service tabs (dot only on phones), the Services page service blocks and the Training hero. Nav and footer use the service names.
+- Domain: moving to aiu.co.id (expected January 2027). The contact email aiuniversity2025@gmail.com should change with it.
 
 ## Design rules (AIU Design System)
 
@@ -70,7 +77,7 @@ The Gap section has no texture by request. The principles section has a soft AIU
 
 - `public/sc/inner.js`: stacking cards (`[data-stack]`), the Training program builder (`form[data-mb]`, submits `?m=01&m=04&f=2` to the proposal form, which prefills modules and format), the Services stage stepper (`[data-stepper]`, a pinned act), the Industries selector (`[data-isel]`, deep links like `/industries#legal` still work), case study story tabs, and icons that draw in.
 - `TrustGrid.astro`: Data and trust, light prism, used on Services `#trust` and About commitments. `ClientStrip.astro`: client names drifting above the CTA band on Training, Services, Industries and About (swap in logos when the files arrive). `Num.astro`: count-up numbers. Line icons live in `src/data/icons.ts`.
-- About: the University and Agency words merge into the AIU wordmark (pinned, CSS driven by `--sc-p`), then the story timeline moves sideways (`data-sc-act="pan"`; starts at 2025, the 2023 entry was removed by request). Founding partners are four tall cards with the large photo on top (2 per row under 1100px, 1 under 600px); each shows Instagram and LinkedIn icons next to the website link, from `social` in `team` (empty URL = icon shown without a link).
+- About: the four sub-brand names ("One AIU. Four practices.") merge into the AIU wordmark (pinned, CSS driven by `--sc-p`), then the story timeline moves sideways (`data-sc-act="pan"`; starts at 2025, the 2023 entry was removed by request). Founding partners are four tall cards with the large photo on top (2 per row under 1100px, 1 under 600px); each shows Instagram and LinkedIn icons next to the website link, from `social` in `team` (empty URL = icon shown without a link).
 - Cases have a short headline figure `big` in `site.ts`, taken from each case's stated result.
 - Blog articles take an optional `cover` and `coverAlt` (see WRITING.md).
 - Reduced motion: stacking becomes a plain list, the merge and timeline lay out statically, the strip stops.
@@ -87,7 +94,7 @@ Client logos: data in `clients` in `src/data/site.ts`, rendered by `src/componen
 
 ## Open items
 
-- Custom domain: then update `site` in `astro.config.mjs`, `public/robots.txt` and `public/llms.txt`.
+- Custom domain (aiu.co.id): then update `site` in `astro.config.mjs`, `public/robots.txt` and `public/llms.txt`.
 - Optional: Vercel Analytics.
 
 ## Working with Enrico
