@@ -681,3 +681,10 @@ select::-ms-expand { display: none; }
 .lines__ic svg, .footer__ic > span:first-child svg { width: 1.05rem; height: 1.05rem; }
 .footer__cols a.footer__ic { display: inline-flex; align-items: center; gap: .65rem; min-height: 2.4rem; }
 .footer__ic > span:first-child { width: 2rem; height: 2rem; border-color: #3a3a36; color: #f3f1ec; }
+
+/* Footer links on phones: rows at least 44px tall */
+@media (max-width: 860px) {
+  .footer__cols div { gap: 0; }
+  .footer__cols div > a, .footer__cols a.footer__ic { display: flex; align-items: center; min-height: 44px; }
+  .footer__cols .mono { margin-bottom: .3rem; }
+}

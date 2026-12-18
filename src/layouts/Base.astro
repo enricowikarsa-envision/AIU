@@ -36,7 +36,7 @@ const org = {
   url: site,
   logo: `${site}/assets/aiu-logo.svg`,
   sameAs: [SOCIAL.instagram, SOCIAL.linkedin],
-  image: `${site}/og.png`,
+  image: `${site}/og.jpg`,
   description: 'AI training, automation and systems, content and digital IP, and AI advisory for Indonesian companies.',
   areaServed: { '@type': 'Country', name: 'Indonesia' },
   address: { '@type': 'PostalAddress', addressLocality: 'Jakarta', addressCountry: 'ID' },
@@ -64,7 +64,7 @@ const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:url" content={canonical}>
-<meta property="og:image" content={ogImage ? new URL(ogImage, site).href : `${site}/og.png`}>
+<meta property="og:image" content={ogImage ? new URL(ogImage, site).href : `${site}/og.jpg`}>
 <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'id_ID'}>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
