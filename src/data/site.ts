@@ -254,13 +254,22 @@ export const trainingFaq: Record<'en' | 'id', [string, string][]> = {
 };
 
 /* Results */
-export const results = [
-  { h: { en: 'Up to 15x more productive', id: 'Produktivitas hingga 15x' }, who: 'Top Coach Indonesia', d: { en: 'Corporate AI training for the team.', id: 'Pelatihan AI korporat untuk tim.' }, q: { en: 'After AIU’s training, our team became up to 15 times more productive.', id: 'Setelah pelatihan dari AIU, tim kami jadi hingga 15 kali lebih produktif.' }, by: 'Tom MC Ifle, Founder, Top Coach Indonesia', color: COLORS.blue },
-  { h: { en: '80% of sales closings handled by AI', id: '80% closing penjualan ditangani AI' }, who: 'Chirobone Wellness', d: { en: 'An AI chatbot CRM built and deployed by AIU.', id: 'Chatbot CRM berbasis AI, dibangun dan dijalankan oleh AIU.' }, q: null, by: '', color: COLORS.coral },
-  { h: { en: '12 of 12 teams shipped a working app in 2 days', id: '12 dari 12 tim berhasil membuat aplikasi dalam 2 hari' }, who: 'MDS Retailing (Matahari)', d: { en: '2-day intensive training program.', id: 'Program pelatihan intensif 2 hari.' }, q: null, by: '', color: COLORS.amber },
-  { h: { en: '10x ROI with the first enterprise client', id: 'ROI 10x dari klien enterprise pertama' }, who: 'InsurAktif', d: { en: 'An agent activation and gamification platform used by agencies at Allianz and Manulife.', id: 'Platform aktivasi dan gamifikasi agen, dipakai agensi Allianz dan Manulife.' }, q: null, by: '', color: COLORS.green },
+// Homepage testimonials ("Production systems, not demonstrations"). Quotes as given by Enrico (December 2026);
+// the MDS quote was written in Indonesian, the English is a translation.
+export const testimonials = [
+  { big: '15x', label: { en: 'employee productivity', id: 'produktivitas karyawan' }, color: COLORS.blue,
+    q: { en: 'Our employees became up to 15x more productive after training with Edward and his team.', id: 'Karyawan kami jadi hingga 15x lebih produktif setelah pelatihan bersama Edward dan timnya.' },
+    name: 'Tom MC Ifle', org: 'Top Coach Indonesia', photo: '/assets/testimonials/tom-mc-ifle.webp', tag: { en: 'Corporate training', id: 'Pelatihan korporat' } },
+  { big: '1', label: { en: 'session to see direct business impact', id: 'sesi untuk melihat dampak langsung ke bisnis' }, color: COLORS.coral,
+    q: { en: 'Honestly, I was skeptical at first because the rate is above average. After just one consultation, I’d learned so much, and even got results with a direct impact on the business.', id: 'Jujur, awalnya saya skeptis karena tarifnya di atas rata-rata. Setelah satu kali konsultasi, saya belajar banyak, bahkan langsung dapat hasil yang berdampak ke bisnis.' },
+    name: 'Indika', org: 'Fathan Mobil Sunter', photo: '/assets/testimonials/indika.webp', tag: { en: 'Consultation', id: 'Konsultasi' } },
+  { big: '80%', label: { en: 'of closings handled by AI', id: 'closing ditangani AI' }, color: COLORS.green,
+    q: { en: 'I was surprised to find that 80% of our closings were already handled by the AI chatbot CRM that Edward and his team built.', id: 'Saya kaget ternyata 80% closing kami sudah ditangani oleh chatbot CRM berbasis AI yang dibangun Edward dan timnya.' },
+    name: 'Reynold', org: 'Chirobone Wellness', photo: '/assets/testimonials/reynold.webp', tag: { en: 'AI chatbot CRM', id: 'Chatbot CRM AI' } },
+  { big: '12/12', label: { en: 'teams shipped a working app', id: 'tim berhasil membuat aplikasi' }, color: COLORS.amber,
+    q: { en: 'We really loved the AI training. It helps us solve our daily bottlenecks so we can be more productive, with less repetitive and time-consuming work, because manual work can be automated with AI. The trainer’s message was great too: not every task needs to depend on AI.', id: 'Suka banget dengan training AI yang dibawakan, dan ini bisa bantu solve daily bottleneck kita agar lebih produktif, reducing pekerjaan repetitif dan time consuming. Kerjaan manual bisa di-automate dengan AI. Pesan dari trainer juga sangat bagus, bahwa enggak semua pekerjaan perlu depends on AI.' },
+    name: 'Dita & Devita', role: { en: 'Finance Analysts', id: 'Finance Analyst' }, org: 'MDS Retailing', photo: '', initials: 'DD', tag: { en: 'Corporate training', id: 'Pelatihan korporat' } },
 ];
-
 export const cases = [
   {
     n: '01', big: { en: '80%', id: '80%' }, color: COLORS.coral, h: { en: '80% of sales closings handled by AI', id: '80% closing penjualan ditangani AI' },
