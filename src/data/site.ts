@@ -24,7 +24,7 @@ export const pillars = [
     desc: { en: 'Intensive programs built on your real workflows, from awareness to working competency, with advisory after the session.', id: 'Program intensif yang dibangun di atas alur kerja nyata Anda, dari pemahaman hingga kompetensi kerja, dengan pendampingan setelah sesi.' },
     items: { en: ['1 to 2 day corporate intensives', 'Leadership and board briefings', 'Department-specific use cases', 'Post-training advisory'], id: ['Program korporat intensif 1 sampai 2 hari', 'Briefing untuk pimpinan dan direksi', 'Kasus penggunaan per departemen', 'Pendampingan pascapelatihan'] },
     start: { en: 'A one-day intensive for one department.', id: 'Program intensif satu hari untuk satu departemen.' },
-    forWho: { en: 'HR and L&D leads, department heads, and leadership teams who want AI used in daily work, not just tried.', id: 'Pimpinan HR dan L&D, kepala departemen, dan jajaran pimpinan yang ingin AI dipakai dalam pekerjaan harian, bukan sekadar dicoba.' },
+    forWho: { en: 'Founders, CEOs and management, department heads and leadership teams who want AI used in daily work, not just tried.', id: 'Founder, CEO, dan jajaran manajemen, kepala departemen, serta tim pimpinan yang ingin AI dipakai dalam pekerjaan harian, bukan sekadar dicoba.' },
     formats: { en: ['In-house, at your office', 'Bilingual delivery (Bahasa Indonesia and English)', 'Hands-on, on your own documents and tools', 'Post-training advisory sessions'], id: ['Di kantor Anda (in-house)', 'Disampaikan dua bahasa (Bahasa Indonesia dan Inggris)', 'Praktik langsung dengan dokumen dan alat Anda sendiri', 'Sesi pendampingan pascapelatihan'] },
   },
   {
