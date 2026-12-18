@@ -667,3 +667,10 @@
 /* Proposal form: free-text field under Modules of interest when Others is ticked */
 .pform .mods-other { margin-top: .9rem; }
 .pform .mods-other label { font-weight: 400; font-size: .9rem; color: var(--sc-ink-soft); }
+
+/* Dropdowns: a clear down arrow in a dark circle, with room so the text never runs under it */
+select, .pform select { -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23171716'/%3E%3Cpath d='M7.5 10l4.5 4.5 4.5-4.5' fill='none' stroke='%23fcfcfa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right .85rem center; background-size: 1.6rem 1.6rem; }
+.pform select { padding-right: 3.3rem; cursor: pointer; }
+select::-ms-expand { display: none; }
