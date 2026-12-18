@@ -5,7 +5,7 @@ import CtaBand from '../components/CtaBand.astro';
 import Num from '../components/Num.astro';
 import ClientStrip from '../components/ClientStrip.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
-import { pillars, stats, formats, modules, includes, programs, beyond, trainingFaq, trainingResults, COLORS } from '../data/site';
+import { pillars, stats, formats, modules, includes, programs, beyond, ecosystem, trainingFaq, trainingResults, COLORS } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -160,7 +160,7 @@ const tick = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.
     <div class="wrap">
       <h2 class="d-lg" data-sc-in>{C.beyondH}</h2>
       <div class="cards" style="--cols:3" data-sc-in data-sc-stagger="60">
-        {beyond.map((b, i) => <div class="card"><i class="bar-top" style={`background:${fc[(i + 1) % 4]}`}></i><h3>{b.t}</h3><p>{b.d[lang]}</p>{b.url && <a class="mono" href={b.url}>{b.link}</a>}</div>)}
+        {beyond.map((b, i) => { const e = ecosystem.find((x) => x.t === b.t); return <div class="card card--brand"><i class="bar-top" style={`background:${fc[(i + 1) % 4]}`}></i>{e?.logo && <div class="card__logo"><img src={e.logo} width={e.w} height={e.h} alt="" loading="lazy" decoding="async" style={`--h:${Math.round((e.height ?? 28) * 1.3)}px`} /></div>}<h3>{b.t}</h3><p>{b.d[lang]}</p>{b.url && <a class="mono" href={b.url} rel="noopener" target="_blank">{b.link}</a>}</div>; })}
       </div>
     </div>
   </section>

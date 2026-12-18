@@ -207,7 +207,7 @@ export const programs = [
 export const beyond = [
   { t: 'AIU Masterclass', d: { en: 'Online course for individuals.', id: 'Kursus online untuk individu.' }, url: 'https://aiumasterclass.web.id', link: 'aiumasterclass.web.id' },
   { t: 'AI Boss Camp', d: { en: '2-day public workshop in Jakarta for business owners, max 30 participants.', id: 'Workshop publik 2 hari di Jakarta untuk pemilik bisnis, maksimal 30 peserta.' }, url: 'https://aibosscamp.com', link: 'aibosscamp.com' },
-  { t: 'KidsPreneur', d: { en: 'AI and entrepreneurship for ages 9 to 15, ending in a Mini Shark Tank pitch.', id: 'AI dan kewirausahaan untuk usia 9 sampai 15 tahun, diakhiri dengan pitching ala Mini Shark Tank.' }, url: '', link: '' },
+  { t: 'KidsPreneur', d: { en: 'AI and entrepreneurship for ages 9 to 15, ending in a Mini Shark Tank pitch.', id: 'AI dan kewirausahaan untuk usia 9 sampai 15 tahun, diakhiri dengan pitching ala Mini Shark Tank.' }, url: 'https://www.kidspreneur.id', link: 'kidspreneur.id' },
 ];
 
 export const trainingFaq: Record<'en' | 'id', [string, string][]> = {
