@@ -101,7 +101,7 @@ const faqs: [string, string][] = [fc[4], fx[0], fx[1], fc[0], fc[1], fx[2], fc[2
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) };
 const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.startAt, names: nameNames, msg: C.scoreMsg, wa: WA };
 ---
-<Base lang={lang} title={C.title} description={C.desc} route="home" solidNav={false} footer={false} jsonld={[faqLd]}>
+<Base lang={lang} title={C.title} description={C.desc} route="home" solidNav={false} jsonld={[faqLd]}>
 <!-- 1 · HERO: pin + five planes. The peak. -->
 <section id="hero" data-sc-act="pin" data-sc-span="3.2" data-sc-span-sm="2.2" data-sc-drift="#f4f3ef" data-light="0" data-bgfx-heal>
   <div data-sc-stage class="hero__stage">
@@ -307,7 +307,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
   </div>
 </section>
 
-<!-- 10 · CLOSE: pin + magnet, footer inside the stage -->
+<!-- 10 · CLOSE: pin + magnet; the site footer follows, as on every page -->
 <section id="start" data-sc-act="pin" data-sc-span="1.3" data-sc-drift="#f4f3ef">
   <div data-sc-stage class="close__stage">
     <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -323,10 +323,6 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
         {C.reasons.map((x) => <a class="reason" href={wa(C.reasonMsg + x.charAt(0).toLowerCase() + x.slice(1) + '.')}>{x} <span>→</span></a>)}
       </nav>
     </div>
-    <footer class="foot">
-      <span><Logo class="foot__logo" /> {u.footer.rights} · Jakarta, Indonesia</span>
-      <nav aria-label="Footer"><a href={r('training', lang)}>{u.nav.training}</a><a href={r('services', lang)}>{u.nav.services}</a><a href={r('industries', lang)}>{u.nav.industries}</a><a href={r('blog', lang)}>{u.nav.blog}</a><a href={r('about', lang)}>{u.nav.about}</a><a href={r('privacy', lang)}>{u.footer.privacy}</a><a href={r('terms', lang)}>{u.footer.terms}</a><a href={WA}>WhatsApp {WA_DISPLAY}</a></nav>
-    </footer>
   </div>
 </section>
 
