@@ -727,3 +727,7 @@ select::-ms-expand { display: none; }
 @media (max-width: 560px) { .footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* List icons a touch larger so they fill their circles */
 .lines .lines__ic svg { width: 1.25rem; height: 1.25rem; }
+
+/* Testimonial with two people (Dita & Devita): two overlapping round photos */
+.tcard__pair { flex: none; display: inline-flex; }
+.tcard__pair img + img { margin-left: -14px; box-shadow: 0 0 0 2px #fcfcfa, 0 0 0 3px var(--line); }

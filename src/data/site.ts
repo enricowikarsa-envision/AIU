@@ -268,7 +268,7 @@ export const testimonials = [
     name: 'Reynold', org: 'Chirobone Wellness', photo: '/assets/testimonials/reynold.webp', tag: { en: 'AI chatbot CRM', id: 'Chatbot CRM AI' } },
   { big: '12/12', label: { en: 'teams shipped a working app', id: 'tim berhasil membuat aplikasi' }, color: COLORS.amber,
     q: { en: 'We really loved the AI training. It helps us solve our daily bottlenecks so we can be more productive, with less repetitive and time-consuming work, because manual work can be automated with AI. The trainer’s message was great too: not every task needs to depend on AI.', id: 'Suka banget dengan training AI yang dibawakan, dan ini bisa bantu solve daily bottleneck kita agar lebih produktif, reducing pekerjaan repetitif dan time consuming. Kerjaan manual bisa di-automate dengan AI. Pesan dari trainer juga sangat bagus, bahwa enggak semua pekerjaan perlu depends on AI.' },
-    name: 'Dita & Devita', role: { en: 'Finance Analysts', id: 'Finance Analyst' }, org: 'MDS Retailing', photo: '', initials: 'DD', tag: { en: 'Corporate training', id: 'Pelatihan korporat' } },
+    name: 'Dita & Devita', role: { en: 'Finance Analysts', id: 'Finance Analyst' }, org: 'MDS Retailing', photo: '', photos: ['/assets/testimonials/dita.webp', '/assets/testimonials/devita.webp'], initials: 'DD', tag: { en: 'Corporate training', id: 'Pelatihan korporat' } },
 ];
 export const cases = [
   {
