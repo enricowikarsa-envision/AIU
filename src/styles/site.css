@@ -529,7 +529,15 @@
 .tline__rail li:last-child { margin-right: 12vw; }
 .tline__y { display: block; font-size: clamp(4.5rem, 12vw, 10rem); font-weight: 300; letter-spacing: -.07em; line-height: .85; color: var(--c); white-space: nowrap; }
 .tline__y--long { font-size: clamp(3rem, 6.6vw, 5.6rem); padding-top: clamp(1.3rem, 5vw, 4.2rem); letter-spacing: -.05em; }
+.tline__rail h3 { margin: 1.2rem 0 0; font-size: clamp(1.2rem, 1.7vw, 1.5rem); font-weight: 400; letter-spacing: -.02em; line-height: 1.25; }
+.tline__rail h3 + p { margin-top: .6rem; }
 .tline__rail p { margin: 1.2rem 0 0; font-size: clamp(1.02rem, 1.3vw, 1.2rem); line-height: 1.55; color: #2b2b27; max-width: 28rem; }
+.fda { list-style: none; margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.fda li { position: relative; padding: 1.6rem 1.5rem 1.7rem; background: #f4f3ef; border: 1px solid var(--line); border-radius: 18px; }
+.fda li > i { display: block; width: 2.25rem; height: 3px; border-radius: 2px; background: var(--c); margin-bottom: 1.4rem; }
+.fda h3 { margin: 0 0 .55rem; font-size: 1.3rem; font-weight: 400; letter-spacing: -.02em; }
+.fda p { margin: 0; color: #2b2b27; line-height: 1.6; }
+@media (max-width: 860px) { .fda { grid-template-columns: minmax(0, 1fr); } }
 .tline__bar { height: 2px; background: #d9d7cf; position: relative; }
 .tline__bar i { position: absolute; inset: 0; background: var(--sc-ink); transform-origin: 0 50%; transform: scaleX(var(--sc-p, 0)); }
 
