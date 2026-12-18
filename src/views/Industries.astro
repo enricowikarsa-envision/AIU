@@ -93,7 +93,7 @@ const lightOf: Record<string, number> = { [COLORS.blue]: 0, [COLORS.green]: 1, [
     <div class="wrap split">
       <h2 class="d-lg" data-sc-in>{C.alsoH}</h2>
       <div data-sc-in>
-        <ul class="lines">{alsoWorking[lang].map((x, i) => <li><i style={`background:${fc[i % 4]}`}></i><span>{x}</span></li>)}</ul>
+        <ul class="lines lines--contact">{alsoWorking[lang].map((x, i) => <li><span class="lines__ic" style={`color:${fc[i % 4]}`} set:html={icon(['cap', 'heart'][i] || 'doc', 1.5)}></span><span>{x}</span></li>)}</ul>
         <h3 class="d-sm" style="margin:2.4rem 0 .6rem">{C.noneH}</h3>
         <p style="margin:0 0 1.2rem;color:var(--sc-ink-soft);line-height:1.55;max-width:36rem">{C.noneP}</p>
         <div class="ph__row" style="margin-top:0"><a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a><a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a></div>

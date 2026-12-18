@@ -708,3 +708,9 @@ select::-ms-expand { display: none; }
 .mb__sum .btn { transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease; }
 .mb__sum .btn:hover, .mb__sum .btn:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 20px rgb(0 0 0 / .28); }
 @media (prefers-reduced-motion: reduce) { .mb__sum .btn:hover, .mb__sum .btn:focus-visible { transform: none; } }
+
+/* Every main button: the same soft lift on hover (mouse only, so touch screens don't stick) */
+@media (hover: hover) {
+  .btn:hover, .btn:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 18px rgb(0 0 0 / .12); }
+}
+@media (prefers-reduced-motion: reduce) { .btn:hover, .btn:focus-visible { transform: none; } }
