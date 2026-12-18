@@ -183,16 +183,11 @@ export const modules = [
   { n: '02', t: { en: 'AI for Research, Thinking and Strategy', id: 'AI untuk Riset, Berpikir, dan Strategi' }, d: { en: 'Analysis, decision support, market research.', id: 'Analisis, pendukung keputusan, riset pasar.' }, lv: { en: 'Beginner', id: 'Pemula' } },
   { n: '03', t: { en: 'AI for Administration, Documents and Data Analysis', id: 'AI untuk Administrasi, Dokumen, dan Analisis Data' }, d: { en: 'Reports, documents, spreadsheets, summaries.', id: 'Laporan, dokumen, spreadsheet, ringkasan.' }, lv: { en: 'Beginner', id: 'Pemula' } },
   { n: '04', t: { en: 'Build Automations, Websites and Dashboards with AI (No Coding)', id: 'Membuat Otomasi, Website, dan Dashboard dengan AI (Tanpa Coding)' }, d: { en: '', id: '' }, lv: { en: 'Intermediate', id: 'Menengah' } },
-  { n: '05', t: { en: 'Setting Up an AI Agent', id: 'Menyiapkan AI Agent' }, d: { en: 'Agents that complete multi-step tasks.', id: 'Agent yang menyelesaikan tugas multi-langkah.' }, lv: { en: 'Advanced', id: 'Lanjutan' } },
-  { n: '06', t: { en: 'Claude for Work', id: 'Claude untuk Kerja' }, d: { en: 'Chat, Cowork, Code and Design.', id: 'Chat, Cowork, Code, dan Design.' }, lv: { en: 'Beginner to intermediate', id: 'Pemula sampai menengah' } },
+  { n: '05', t: { en: 'Setting Up an AI Agent (Hermes Agent, OpenClaw)', id: 'Menyiapkan AI Agent (Hermes Agent, OpenClaw)' }, d: { en: 'Agents that complete multi-step tasks.', id: 'Agent yang menyelesaikan tugas multi-langkah.' }, lv: { en: 'Advanced', id: 'Lanjutan' } },
+  { n: '06', t: { en: 'AI Assistants for Work (Claude, ChatGPT, Microsoft Copilot)', id: 'AI Assistant untuk Kerja (Claude, ChatGPT, Microsoft Copilot)' }, d: { en: 'Chat, code, design and docs, plus skills and connectors (plugins), on the platform your company uses.', id: 'Chat, code, design, dan docs, ditambah skills dan connector (plugin), di platform yang dipakai perusahaan Anda.' }, lv: { en: 'Beginner to intermediate', id: 'Pemula sampai menengah' } },
   { n: '07', t: { en: 'Brand Visibility in AI Search (GEO)', id: 'Visibilitas Brand di AI Search (GEO)' }, d: { en: 'Getting found in ChatGPT, Gemini and Perplexity.', id: 'Agar brand muncul di ChatGPT, Gemini, dan Perplexity.' }, lv: { en: 'Intermediate', id: 'Menengah' } },
-  { n: '08', t: { en: 'AI for Content Marketing', id: 'AI untuk Konten Marketing' }, d: { en: 'Image and video generation.', id: 'Pembuatan gambar dan video.' }, lv: { en: 'Beginner to intermediate', id: 'Pemula sampai menengah' } },
+  { n: '08', t: { en: 'AI for Content Marketing', id: 'AI untuk Konten Marketing' }, d: { en: 'Image generation (carousels), video generation, motion graphics and AI video editing.', id: 'Pembuatan gambar (carousel), pembuatan video, motion graphics, dan editing video dengan AI.' }, lv: { en: 'Beginner to intermediate', id: 'Pemula sampai menengah' } },
 ];
-
-export const tracks: LL = {
-  en: ['Leadership and C-level', 'Marketing and sales', 'Operations and admin', 'Legal and professional services', 'Insurance agents', 'Finance and procurement'],
-  id: ['Pimpinan dan C-level', 'Marketing dan sales', 'Operasional dan admin', 'Hukum dan jasa profesional', 'Agen asuransi', 'Keuangan dan procurement'],
-};
 
 export const includes: LL = {
   en: ['A pre-session briefing to understand your team, tools and goals', 'Materials tailored to your industry', 'Hands-on exercises using your real use cases', 'A 14-day WhatsApp support group after the session', 'An implementation roadmap: what to automate or build next'],

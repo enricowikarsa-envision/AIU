@@ -5,7 +5,7 @@ import CtaBand from '../components/CtaBand.astro';
 import Num from '../components/Num.astro';
 import ClientStrip from '../components/ClientStrip.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
-import { pillars, stats, formats, modules, tracks, includes, programs, beyond, trainingFaq, trainingResults, COLORS } from '../data/site';
+import { pillars, stats, formats, modules, includes, programs, beyond, trainingFaq, trainingResults, COLORS } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -22,7 +22,6 @@ const C = {
     fmtH: 'Formats', fmtP: 'On-site anywhere in Indonesia or online. Bahasa Indonesia or English.',
     modH: 'Modules', modP: 'Mix and match to fit your team. Each module runs 1 to 2 hours.',
     thN: '#', thM: 'Module', thL: 'Level',
-    tracksH: 'Tailored tracks',
     incH: 'What every program includes',
     progH: 'Recent programs', thC: 'Client', thF: 'Format', thP: 'Participants', thO: 'Outcome',
     resH: 'Training results',
@@ -43,7 +42,6 @@ const C = {
     fmtH: 'Format', fmtP: 'On-site di seluruh Indonesia atau online. Bahasa Indonesia atau Inggris.',
     modH: 'Modul', modP: 'Bisa dikombinasikan sesuai kebutuhan tim. Setiap modul berdurasi 1 sampai 2 jam.',
     thN: '#', thM: 'Modul', thL: 'Level',
-    tracksH: 'Jalur khusus',
     incH: 'Yang termasuk di setiap program',
     progH: 'Program terbaru', thC: 'Klien', thF: 'Format', thP: 'Peserta', thO: 'Hasil',
     resH: 'Hasil pelatihan',
@@ -125,10 +123,6 @@ const tick = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.
           <button class="btn btn--light" type="submit">{C.mb.btn}</button>
         </div>
       </form>
-      <div class="mb__tracks" data-sc-in>
-        <h3 class="mono">{C.tracksH}</h3>
-        <ul class="chiplist">{tracks[lang].map((x) => <li>{x}</li>)}</ul>
-      </div>
     </div>
   </section>
 

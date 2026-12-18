@@ -403,8 +403,6 @@
 .mb__fmt { font-size: 1.35rem; letter-spacing: -.02em; line-height: 1.25; }
 .mb__note { margin: 0; color: #bdbab2; font-size: .92rem; line-height: 1.5; }
 .mb__sum .btn { margin-top: auto; align-self: flex-start; }
-.mb__tracks { margin-top: 2.2rem; }
-.mb__tracks h3 { margin: 0 0 .8rem; }
 @media (max-width: 860px) { .mb { grid-template-columns: minmax(0, 1fr); } .mb__mod { grid-template-columns: auto minmax(0, 1fr); } .mb__lv { grid-column: 2; text-align: left; } }
 
 /* D. pinned stage stepper */

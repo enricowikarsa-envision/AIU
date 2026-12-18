@@ -10,7 +10,7 @@ Results include: Top Coach Indonesia (up to 15x team productivity after training
 
 ## Pages (English)
 - [Home](https://aiuna.vercel.app/): overview, four stages, results, AI opportunity score, FAQ
-- [Training](https://aiuna.vercel.app/training): formats, eight modules, tracks, what every program includes, recent programs, training FAQ
+- [Training](https://aiuna.vercel.app/training): formats, eight modules (including AI agents such as Hermes Agent and OpenClaw, AI assistants for work on Claude, ChatGPT or Microsoft Copilot, and AI for content marketing), what every program includes, recent programs, training FAQ
 - [Services](https://aiuna.vercel.app/services): how we work (four stages), four service lines, ways to engage, data and trust, FAQ
 - [Industries and case studies](https://aiuna.vercel.app/industries): eleven industries with challenges, use cases, proof and recommended start; six case studies; training results
 - [About](https://aiuna.vercel.app/about): why AIU exists, story (founded 2025 by AI practitioners; a first year of AI implementation, corporate training from early 2026, AIU Masterclass and AI Boss Camp, Forward Deployed AI since the second half of 2026), Forward Deployed AI explained, founding partners, beliefs, commitments
