@@ -258,13 +258,13 @@ export const trainingFaq: Record<'en' | 'id', [string, string][]> = {
 // the MDS quote was written in Indonesian, the English is a translation.
 export const testimonials = [
   { big: '15x', label: { en: 'employee productivity', id: 'produktivitas karyawan' }, color: COLORS.blue,
-    q: { en: 'Our employees became up to 15x more productive after training with Edward and his team.', id: 'Karyawan kami jadi hingga 15x lebih produktif setelah pelatihan bersama Edward dan timnya.' },
+    q: { en: 'Our employees became up to 15x more productive after training with [the AIU team].', id: 'Karyawan kami jadi hingga 15x lebih produktif setelah pelatihan bersama [tim AIU].' },
     name: 'Tom MC Ifle', org: 'Top Coach Indonesia', photo: '/assets/testimonials/tom-mc-ifle.webp', tag: { en: 'Corporate training', id: 'Pelatihan korporat' } },
   { big: '1', label: { en: 'session to see direct business impact', id: 'sesi untuk melihat dampak langsung ke bisnis' }, color: COLORS.coral,
     q: { en: 'Honestly, I was skeptical at first because the rate is above average. After just one consultation, I’d learned so much, and even got results with a direct impact on the business.', id: 'Jujur, awalnya saya skeptis karena tarifnya di atas rata-rata. Setelah satu kali konsultasi, saya belajar banyak, bahkan langsung dapat hasil yang berdampak ke bisnis.' },
     name: 'Indika', org: 'Fathan Mobil Sunter', photo: '/assets/testimonials/indika.webp', tag: { en: 'Consultation', id: 'Konsultasi' } },
   { big: '80%', label: { en: 'of closings handled by AI', id: 'closing ditangani AI' }, color: COLORS.green,
-    q: { en: 'I was surprised to find that 80% of our closings were already handled by the AI chatbot CRM that Edward and his team built.', id: 'Saya kaget ternyata 80% closing kami sudah ditangani oleh chatbot CRM berbasis AI yang dibangun Edward dan timnya.' },
+    q: { en: 'I was surprised to find that 80% of our closings were already handled by the AI chatbot CRM that [the AIU team] built.', id: 'Saya kaget ternyata 80% closing kami sudah ditangani oleh chatbot CRM berbasis AI yang dibangun [tim AIU].' },
     name: 'Reynold', org: 'Chirobone Wellness', photo: '/assets/testimonials/reynold.webp', tag: { en: 'AI chatbot CRM', id: 'Chatbot CRM AI' } },
   { big: '12/12', label: { en: 'teams shipped a working app', id: 'tim berhasil membuat aplikasi' }, color: COLORS.amber,
     q: { en: 'We really loved the AI training. It helps us solve our daily bottlenecks so we can be more productive, with less repetitive and time-consuming work, because manual work can be automated with AI. The trainer’s message was great too: not every task needs to depend on AI.', id: 'Suka banget dengan training AI yang dibawakan, dan ini bisa bantu solve daily bottleneck kita agar lebih produktif, reducing pekerjaan repetitif dan time consuming. Kerjaan manual bisa di-automate dengan AI. Pesan dari trainer juga sangat bagus, bahwa enggak semua pekerjaan perlu depends on AI.' },
@@ -277,7 +277,7 @@ export const cases = [
     challenge: { en: 'More WhatsApp inquiries than the team could answer and follow up on quickly.', id: 'Chat WhatsApp yang masuk lebih banyak daripada yang bisa dijawab dan di-follow-up tim dengan cepat.' },
     built: { en: 'An AI chatbot CRM that handles inquiries, follows up and closes sales.', id: 'Chatbot CRM berbasis AI yang menangani pertanyaan, melakukan follow-up, dan membantu closing.' },
     result: { en: '80% of closings handled by the AI chatbot.', id: '80% closing ditangani oleh chatbot AI.' },
-    q: { en: '80% of our closings are now handled by the AI chatbot CRM that Edward and his team built.', id: '80% closing kami sekarang ditangani oleh chatbot CRM berbasis AI yang dibangun Edward dan timnya.' }, by: 'Reynold, Chirobone Wellness',
+    q: { en: '80% of our closings are now handled by the AI chatbot CRM that [the AIU team] built.', id: '80% closing kami sekarang ditangani oleh chatbot CRM berbasis AI yang dibangun [tim AIU].' }, by: 'Reynold, Chirobone Wellness',
   },
   {
     n: '02', big: { en: '10x', id: '10x' }, color: COLORS.green, h: { en: '10x ROI with the first enterprise client', id: 'ROI 10x dari klien enterprise pertama' },

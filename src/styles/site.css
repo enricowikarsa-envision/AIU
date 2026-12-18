@@ -10,8 +10,11 @@
 .lang { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 .7rem; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--sc-ink) 22%, transparent); font-family: "Geist Mono", monospace; font-size: .78rem; letter-spacing: .06em; color: var(--sc-ink); }
 .lang:hover { border-color: var(--sc-ink); }
 .menu-btn { display: none; min-height: 44px; padding: 0 1rem; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--sc-ink) 22%, transparent); background: transparent; cursor: pointer; font-size: .9rem; }
-.drawer { position: fixed; inset: 0; z-index: 80; background: #f4f3ef; display: none; flex-direction: column; padding: 1.1rem var(--sc-gutter) 2rem; }
-.drawer.is-open { display: flex; }
+/* Menu drawer: slides in from the right. Only transform and visibility change, so it stays cheap to render. */
+.drawer { position: fixed; inset: 0; z-index: 80; background: #f4f3ef; display: flex; flex-direction: column; padding: 1.1rem var(--sc-gutter) 2rem;
+  transform: translate3d(100%, 0, 0); visibility: hidden; transition: transform 300ms cubic-bezier(.22, .61, .36, 1), visibility 0s 300ms; }
+.drawer.is-open { transform: none; visibility: visible; transition: transform 300ms cubic-bezier(.22, .61, .36, 1), visibility 0s; }
+@media (prefers-reduced-motion: reduce) { .drawer, .drawer.is-open { transition: none; } }
 .drawer__top { display: flex; justify-content: space-between; align-items: center; }
 .drawer nav { margin-top: 2.5rem; display: flex; flex-direction: column; }
 .drawer nav a { font-size: 1.9rem; font-weight: 300; letter-spacing: -.035em; padding: .55rem 0; border-bottom: 1px solid var(--line); }

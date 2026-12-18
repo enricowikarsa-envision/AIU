@@ -51,7 +51,6 @@ const C = {
     reasonsLabel: 'Or start with what is pushing you',
     reasons: ['Our team has AI licenses nobody really uses', 'Leadership is asking what AI is delivering', 'One manual workflow eats hours every week', 'We need more content than our team can make', 'We are not sure where to start'],
     reasonMsg: 'Hi AIU, ',
-    barWa: 'Free consultation',
   },
   id: {
     title: 'AIU · AI yang benar-benar berjalan di bisnis Anda',
@@ -94,7 +93,6 @@ const C = {
     reasonsLabel: 'Atau mulai dari yang paling mendesak',
     reasons: ['Tim kami punya lisensi AI, tapi jarang dipakai', 'Pimpinan menanyakan hasil nyata dari AI', 'Satu alur kerja manual menyita berjam-jam setiap minggu', 'Kami butuh konten lebih banyak dari kapasitas tim', 'Kami belum tahu harus mulai dari mana'],
     reasonMsg: 'Halo AIU, ',
-    barWa: 'Konsultasi gratis',
   },
 }[lang];
 const nameNames = pillars.map((p) => p.name[lang]);
@@ -332,13 +330,6 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
   </div>
 </section>
 
-<!-- Phones: the hero buttons fade out on the first swipe, so a small bar keeps both
-     ways to reach AIU in reach until the closing section, which has its own buttons. -->
-<div class="mcta" id="mcta" inert>
-  <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposalShort}</a>
-  <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{C.barWa}</a>
-</div>
-
 <script is:inline slot="scripts">
 (function () {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -390,16 +381,8 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
     score.setAttribute('data-light', p);
   }
   inputs.forEach(function (i) { i.addEventListener('input', rate); }); rate();
-  var mcta = document.getElementById('mcta'), close = document.getElementById('start'), small = matchMedia('(max-width: 860px)'), barOn = false;
-  function bar(hp) {
-    var on = small.matches && hp > 0.3 && close.getBoundingClientRect().top > innerHeight * 0.85;
-    if (on === barOn) return; barOn = on;
-    mcta.classList.toggle('is-on', on);
-    if (on) mcta.removeAttribute('inert'); else mcta.setAttribute('inert', '');
-  }
   function frame() {
     var hp = prog(hero);
-    bar(hp);
     hero.style.setProperty('--push', ss(0.12, 0.62, hp).toFixed(4));
     hero.style.setProperty('--beat', ss(0.56, 0.8, hp).toFixed(4));
     var sr = svc.getBoundingClientRect();
