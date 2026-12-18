@@ -385,7 +385,6 @@ a { text-decoration: none; }
 @media (max-width: 860px) { .tcards { grid-template-columns: minmax(0, 1fr); } }
 
 /* ================= phones: mobile audit fixes (December 2026) ================= */
-.ind__all { display: none; }
 @media (max-width: 860px) {
   /* Service tabs: room to scroll the last tab clear of the fade, and a fade that hints at more */
   .tabs { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent); }
@@ -400,11 +399,6 @@ a { text-decoration: none; }
   #approach.sc-act--sm .rail__note { flex: none; padding: 1.2rem 0 0; }
   #approach.sc-act--sm .rail__note p { font-size: 1.35rem; }
 
-  /* Industries: first five on the homepage, then a link to all of them */
-  .ind__rows > a.ind__row:nth-child(n+6) { display: none; }
-  .ind__rows > a.ind__row:nth-child(5) { border-bottom: 1px solid var(--line); }
-  .ind__all { display: block; margin: 1.4rem 0 0; }
-  .ind__all a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--blue); }
 
   /* Contrast: the soft half of headlines reads too light on phones */
   .soft, .night--light h2 .soft { color: #6b6a64; }
@@ -449,3 +443,8 @@ a { text-decoration: none; }
 .ind__ico svg * { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--sc-ease-out) calc(var(--i, 0) * 90ms); }
 .ind__rows.is-in .ind__ico svg * { stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: reduce) { .ind__ico svg * { stroke-dashoffset: 0; transition: none; } }
+
+/* Homepage industries: the first five on every screen size, then a button to the full list */
+.ind__rows > a.ind__row:nth-child(n+6) { display: none; }
+.ind__rows > a.ind__row:nth-child(5) { border-bottom: 1px solid var(--line); }
+.ind__all { margin: 1.8rem 0 0; }

@@ -230,7 +230,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
     <div class="ind__rows" data-sc-in data-sc-stagger="80">
       {industries.map((i, k) => <a class="ind__row" href={`${r('industries', lang)}#${i.key}`} style={`--c:${i.color};--i:${k}`}><div class="ind__name"><span class="ind__ico" set:html={icon(INDUSTRY_ICONS[i.key], 1.2)}></span><div><h3 class="d-sm">{i.name[lang]}</h3><small>{i.tag[lang]}</small></div></div><p>{i.short[lang]}</p></a>)}
     </div>
-    <p class="ind__all"><a href={r('industries', lang)}>{C.indAll.replace('{n}', String(industries.length))} →</a></p>
+    <p class="ind__all"><a class="btn btn--ghost" href={r('industries', lang)}>{C.indAll.replace('{n}', String(industries.length))}</a></p>
   </div>
 </section>
 
