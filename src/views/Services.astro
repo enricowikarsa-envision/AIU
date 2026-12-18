@@ -146,7 +146,7 @@ const colors = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
     <div class="wrap">
       <h2 class="d-lg" data-sc-in>{C.pathsH}</h2>
       <div class="cards" style="--cols:2" data-sc-in data-sc-stagger="60">
-        {paths.map((p, i) => <div class="card"><i class="bar-top" style={`background:${colors[i]}`}></i><h3>{p.t[lang]}</h3><p>{p.d[lang]}</p><div class="ph__row" style="margin-top:.8rem">{i === 0 ? <a class="btn btn--ink" href={r('proposal', lang)}>{u.proposal}</a> : <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>}</div></div>)}
+        {paths.map((p, i) => <div class="card"><i class="bar-top" style={`background:${colors[i]}`}></i><h3>{p.t[lang]}</h3><p>{p.d[lang]}</p><div class="ph__row" style="margin-top:auto;padding-top:.8rem">{i === 0 ? <a class="btn btn--ink" href={r('proposal', lang)}>{u.proposal}</a> : <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>}</div></div>)}
       </div>
     </div>
   </section>
