@@ -3,8 +3,9 @@ import Base from '../layouts/Base.astro';
 import Lit from '../components/Lit.astro';
 import Logo from '../components/Logo.astro';
 import { t, r, wa, WA, WA_DISPLAY, type Lang } from '../i18n/ui';
-import { pillars, stages, levels, industries, principles, team, faqCore, stats, statsNote, testimonials, ownership } from '../data/site';
+import { pillars, stages, levels, industries, principles, team, faqCore, stats, statsNote, ownership } from '../data/site';
 import LogoMarquee from '../components/LogoMarquee.astro';
+import Testimonials from '../components/Testimonials.astro';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -29,7 +30,7 @@ const C = {
     capLabel: 'Capability building', capA: 'The objective is not tool familiarity.', capB: 'It is operational competency.',
     capFoot: '1 to 2 day intensives · Real business use cases · Automation and creative AI · Post-training advisory',
     indH: 'The AI may be similar. The workflow never is.', indP: 'Every industry runs on different rules, data and people. We design training and systems around how yours actually works.', indMore: 'See industries and case studies',
-    resH: 'Production systems, not demonstrations.', resMore: 'See all case studies',
+    resH: 'Production systems, not demonstrations.', resMore: 'See industries',
     scoreLabel: 'AI opportunity score', scoreH: 'Where will AI pay off first?', scoreP: 'Pick one workflow you would like to improve. Rate it on the six factors we use in every assessment.',
     factors: [['Business impact', 'How much revenue, cost, speed or quality is at stake?'], ['Process readiness', 'Is the workflow clear, repeated and standardized?'], ['Data readiness', 'Is the information it needs available and structured?'], ['Integration ease', 'How easy is it to connect the systems involved?'], ['Human oversight', 'Are review, approval and escalation points clear?'], ['Deployment feasibility', 'Are effort, risk and team adoption manageable?']],
     bands: ['Ready to build', 'Pilot-ready, with some preparation', 'Map before you build'],
@@ -71,7 +72,7 @@ const C = {
     capLabel: 'Pengembangan kapabilitas', capA: 'Tujuannya bukan sekadar mengenal alat.', capB: 'Tujuannya kompetensi operasional.',
     capFoot: 'Program intensif 1 sampai 2 hari · Kasus bisnis nyata · AI untuk otomasi dan kreatif · Pendampingan pascapelatihan',
     indH: 'AI-nya mungkin mirip. Alur kerjanya tidak pernah sama.', indP: 'Setiap industri punya aturan, data, dan orang yang berbeda. Kami merancang pelatihan dan sistem sesuai cara kerja industri Anda.', indMore: 'Lihat industri dan studi kasus',
-    resH: 'Sistem yang berjalan, bukan sekadar demo.', resMore: 'Lihat semua studi kasus',
+    resH: 'Sistem yang berjalan, bukan sekadar demo.', resMore: 'Lihat industri',
     scoreLabel: 'Skor peluang AI', scoreH: 'Di mana AI paling cepat memberi hasil?', scoreP: 'Pilih satu alur kerja yang ingin Anda perbaiki. Nilai dengan enam faktor yang kami gunakan di setiap asesmen.',
     factors: [['Dampak bisnis', 'Seberapa besar pendapatan, biaya, kecepatan, atau kualitas yang dipertaruhkan?'], ['Kesiapan proses', 'Apakah alur kerjanya jelas, berulang, dan terstandar?'], ['Kesiapan data', 'Apakah informasi yang dibutuhkan tersedia dan terstruktur?'], ['Kemudahan integrasi', 'Seberapa mudah menghubungkan sistem yang terlibat?'], ['Pengawasan manusia', 'Apakah titik tinjauan, persetujuan, dan eskalasi sudah jelas?'], ['Kelayakan implementasi', 'Apakah upaya, risiko, dan adopsi tim masih terkelola?']],
     bands: ['Siap dibangun', 'Siap untuk pilot, dengan sedikit persiapan', 'Petakan dulu sebelum membangun'],
@@ -234,23 +235,8 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
 <!-- 6b · RESULTS -->
 <section class="sc-section" data-sc-act="flow" data-sc-drift="#f4f3ef" style="border-top:1px solid var(--line)">
   <div class="wrap">
-    <div class="head2" data-sc-in><h2 class="d-lg">{C.resH}</h2><p><a class="btn btn--ghost" href={`${r('industries', lang)}#cases`}>{C.resMore}</a></p></div>
-    <div class="tcards" data-sc-in data-sc-stagger="80">
-      {testimonials.map((x) => (
-        <figure class="tcard" style={`--c:${x.color}`}>
-          <div class="tcard__top"><b>{x.big}</b><span>{x.label[lang]}</span></div>
-          <blockquote><p>“{x.q[lang]}”</p></blockquote>
-          <figcaption class="tcard__by">
-            {x.photo ? <img src={x.photo} alt="" width="160" height="160" loading="lazy" decoding="async" /> : <span class="tcard__ini" aria-hidden="true">{x.initials}</span>}
-            <span class="tcard__who">
-              <b>{x.name}<svg class="tcard__badge" viewBox="0 0 24 24" role="img" aria-label={lang === 'en' ? 'Verified' : 'Terverifikasi'}><path fill="currentColor" d="M12 1.6l2.5 1.9 3.1-.3 1 3 2.7 1.6-.8 3 1.3 2.8-2.4 2-.3 3.1-3.1.4-1.8 2.6-2.9-1.2-2.9 1.2-1.8-2.6-3.1-.4-.3-3.1-2.4-2 1.3-2.8-.8-3 2.7-1.6 1-3 3.1.3z"/><path d="M8 12.3l2.7 2.7L16.3 9.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
-              <small>{x.role ? `${x.role[lang]}, ` : ''}{x.org}</small>
-            </span>
-            <span class="tcard__tag">{x.tag[lang]}</span>
-          </figcaption>
-        </figure>
-      ))}
-    </div>
+    <div class="head2" data-sc-in><h2 class="d-lg">{C.resH}</h2><p><a class="btn btn--ghost" href={r('industries', lang)}>{C.resMore}</a></p></div>
+    <Testimonials lang={lang} />
   </div>
 </section>
 

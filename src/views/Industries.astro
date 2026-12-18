@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Num from '../components/Num.astro';
 import ClientStrip from '../components/ClientStrip.astro';
+import Testimonials from '../components/Testimonials.astro';
 import { icon, INDUSTRY_ICONS } from '../data/icons';
 import { t, r, wa, type Lang } from '../i18n/ui';
 import { industries, alsoWorking, clients, cases, trainingResults, trainedAcross, ownProof, COLORS } from '../data/site';
@@ -16,13 +17,13 @@ const C = {
     desc: 'How AIU applies AI training and systems across insurance, finance and investment, legal, energy and shipping, real estate and construction, retail, media and agencies, manufacturing, trading, healthcare and automotive services, with case studies and results.',
     label: 'Industries', h1: 'The AI may be similar. The workflow never is.',
     lede: 'Every industry runs on different rules, data and people. AIU designs training and systems around how your sector actually works, with proof from teams like yours.',
-    jump: 'Jump to', cases: 'Case studies',
+    jump: 'Jump to', cases: 'Client results',
     challenges: 'Common challenges', uses: 'Where AI helps', proof: 'Proof', start: 'Recommended start', talk: 'Talk about',
     alsoH: 'Also working with',
     noneH: 'Don’t see your industry?', noneP: 'The same approach works everywhere: train the people, find the workflow, build the system, make it stick.',
     casesH: 'Production systems, not demonstrations.', casesP: 'Every engagement is measured by what changes in the business: hours saved, sales closed, teams that ship.',
     challenge: 'Challenge', built: 'What we built', result: 'Result',
-    trH: 'Training results', acrossH: 'Training across industries',
+    trH: 'Results, in our clients’ words', acrossH: 'Training across industries',
     ownH: 'Our own proof: an AI agent office',
     clientsH: 'Trusted by teams at', of: 'of', caseL: 'Case', story: 'Story',
   },
@@ -31,17 +32,19 @@ const C = {
     desc: 'Bagaimana AIU menerapkan pelatihan dan sistem AI di asuransi, keuangan dan investasi, hukum, energi dan pelayaran, real estate dan konstruksi, ritel, media dan agensi, manufaktur, perdagangan, kesehatan, dan layanan otomotif, lengkap dengan studi kasus dan hasilnya.',
     label: 'Industri', h1: 'AI-nya mungkin mirip. Alur kerjanya tidak pernah sama.',
     lede: 'Setiap industri punya aturan, data, dan orang yang berbeda. AIU merancang pelatihan dan sistem sesuai cara kerja industri Anda, dengan bukti dari tim yang mirip dengan tim Anda.',
-    jump: 'Langsung ke', cases: 'Studi kasus',
+    jump: 'Langsung ke', cases: 'Hasil klien',
     challenges: 'Tantangan umum', uses: 'Di mana AI membantu', proof: 'Bukti', start: 'Rekomendasi awal', talk: 'Diskusikan',
     alsoH: 'Juga bekerja dengan',
     noneH: 'Industri Anda belum ada di sini?', noneP: 'Pendekatan yang sama berlaku di mana saja: latih orangnya, temukan alur kerjanya, bangun sistemnya, pastikan melekat.',
     casesH: 'Sistem yang berjalan, bukan sekadar demo.', casesP: 'Setiap kerja sama diukur dari apa yang berubah di bisnis: waktu yang dihemat, penjualan yang closing, tim yang berhasil membangun.',
     challenge: 'Tantangan', built: 'Yang kami bangun', result: 'Hasil',
-    trH: 'Hasil pelatihan', acrossH: 'Pelatihan lintas industri',
+    trH: 'Hasil, dari kata klien kami', acrossH: 'Pelatihan lintas industri',
     ownH: 'Bukti dari bisnis kami sendiri: kantor AI agent',
     clientsH: 'Dipercaya oleh tim di', of: 'dari', caseL: 'Kasus', story: 'Cerita',
   },
 }[lang];
+// Case studies section hidden by request (December 2026); the data and markup stay for later use.
+const SHOW_CASES = false;
 const name = (w: any) => (typeof w === 'string' ? w : w[lang]);
 const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
 const lightOf: Record<string, number> = { [COLORS.blue]: 0, [COLORS.green]: 1, [COLORS.amber]: 2, [COLORS.coral]: 3 };
@@ -49,7 +52,7 @@ const lightOf: Record<string, number> = { [COLORS.blue]: 0, [COLORS.green]: 1, [
 <Base lang={lang} title={C.title} description={C.desc} route="industries">
   <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="content" light={2} ph2="#d9533f" tex="dotgrid" seed={1}>
     <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
-    <a class="btn btn--ghost" href="#cases">{C.cases}</a>
+    <a class="btn btn--ghost" href="#results">{C.cases}</a>
   </PageHero>
 
   <section class="sec" id="sectors" style="scroll-margin-top:4.5rem">
@@ -98,6 +101,8 @@ const lightOf: Record<string, number> = { [COLORS.blue]: 0, [COLORS.green]: 1, [
     </div>
   </section>
 
+  {/* Case studies ("Production systems, not demonstrations") are hidden for now; set SHOW_CASES to true to bring them back. */}
+  {SHOW_CASES && (
   <section class="sec" id="cases" style="scroll-margin-top:4rem">
     <div class="wrap">
       <div class="head2" data-sc-in><h2 class="d-lg">{C.casesH}</h2><p>{C.casesP}</p></div>
@@ -122,18 +127,12 @@ const lightOf: Record<string, number> = { [COLORS.blue]: 0, [COLORS.green]: 1, [
       </div>
     </div>
   </section>
+  )}
 
-  <section class="sec sec--stone">
+  <section class="sec sec--stone" id="results" style="scroll-margin-top:4rem">
     <div class="wrap">
       <h2 class="d-lg" data-sc-in>{C.trH}</h2>
-      <div class="cards" data-sc-in data-sc-stagger="60">
-        {trainingResults.map((x, i) => (
-          <div class="card"><i class="bar-top" style={`background:${fc[i]}`}></i><h3>{x.h[lang]}</h3><p>{x.who[lang]}</p>
-            {x.q && <blockquote class="quote"><p>"{x.q[lang]}"</p><cite>{x.by}</cite></blockquote>}
-          </div>
-        ))}
-        <div class="card"><i class="bar-top" style={`background:${fc[3]}`}></i><h3>{C.acrossH}</h3><ul class="plain" style="list-style:none;margin:0;padding:0">{trainedAcross[lang].map((x) => <li style="padding:.4rem 0;border-top:1px solid var(--line);font-size:.92rem;color:#2b2b27">{x}</li>)}</ul></div>
-      </div>
+      <Testimonials lang={lang} />
     </div>
   </section>
 
