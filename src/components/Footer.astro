@@ -2,6 +2,7 @@
 import Logo from './Logo.astro';
 import { t, r, WA, WA_DISPLAY, type Lang } from '../i18n/ui';
 import { pillars, EMAIL, beyond, SOCIAL } from '../data/site';
+import { icon } from '../data/icons';
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
 ---
@@ -17,7 +18,7 @@ const u = t(lang);
       <div><span class="mono">{u.footer.company}</span><a href={r('training', lang)}>{u.nav.training}</a><a href={`${r('services', lang)}#how-we-work`}>{lang === 'en' ? 'How we work' : 'Cara kerja'}</a><a href={`${r('services', lang)}#trust`}>{lang === 'en' ? 'Data and trust' : 'Data dan kepercayaan'}</a><a href={r('industries', lang)}>{u.nav.industries}</a><a href={`${r('industries', lang)}#results`}>{lang === 'en' ? 'Client results' : 'Hasil klien'}</a><a href={r('about', lang)}>{u.nav.about}</a><a href={r('blog', lang)}>{u.nav.blog}</a></div>
       <div><span class="mono">{u.footer.programs}</span>{beyond.map((b) => b.url ? <a href={b.url}>{b.t}</a> : <span style="color:#b9b6ae">{b.t}</span>)}</div>
       <div><span class="mono">{u.footer.legal}</span><a href={r('privacy', lang)}>{u.footer.privacy}</a><a href={r('terms', lang)}>{u.footer.terms}</a></div>
-      <div><span class="mono">{u.footer.contact}</span><a href={r('proposal', lang)}>{u.proposal}</a><a href={WA}>WhatsApp {WA_DISPLAY}</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={SOCIAL.instagram} rel="noopener" target="_blank">Instagram @aiuna.co</a><a href={SOCIAL.linkedin} rel="noopener" target="_blank">LinkedIn</a><span style="color:#b9b6ae">Jakarta, Indonesia</span></div>
+      <div><span class="mono">{u.footer.contact}</span><a href={r('proposal', lang)}>{u.proposal}</a><a class="footer__ic" href={WA}><span set:html={icon('phone', 1.5)}></span>{WA_DISPLAY}<span class="sr">WhatsApp</span></a><a class="footer__ic" href={`mailto:${EMAIL}`}><span set:html={icon('mail', 1.5)}></span>{EMAIL}</a><a class="footer__ic" href={SOCIAL.instagram} rel="noopener" target="_blank"><span set:html={icon('instagram', 1.5)}></span>@aiuna.co<span class="sr">Instagram</span></a><a class="footer__ic" href={SOCIAL.linkedin} rel="noopener" target="_blank"><span set:html={icon('linkedin', 1.5)}></span>AIU<span class="sr">LinkedIn</span></a><span style="color:#b9b6ae">Jakarta, Indonesia</span></div>
     </div>
   </div>
   <div class="footer__base"><span>{u.footer.rights}</span><span>{lang === 'en' ? 'Training · Consultation · Implementation · Adoption' : 'Pelatihan · Konsultasi · Implementasi · Adopsi'}</span></div>

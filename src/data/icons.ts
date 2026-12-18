@@ -12,6 +12,8 @@ export const ICONS: Record<string, string> = {
   factory: '<path d="M3 20V10l5.5 3.5V10l5.5 3.5V5h6.5v15z"/><path d="M3 20h18"/>',
   truck: '<path d="M2 6.5h11v9.5H2zM13 10h4.5l3.5 3.5V16h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
   heart: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.3a4.3 4.3 0 017.5 2.5C19.5 15.4 12 20 12 20z"/>',
+  phone: '<path d="M5.5 4h3l1.6 4.2-2 1.4a10.5 10.5 0 006.3 6.3l1.4-2 4.2 1.6v3a2 2 0 01-2.1 2A16 16 0 013.5 6.1 2 2 0 015.5 4z"/>',
+  mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4.2 7l7.8 6 7.8-6"/>',
   instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>',
   linkedin: '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16.5M8 7.6h.01M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6v3.5"/>',
   chart: '<path d="M3.5 20h17"/><path d="M6.5 17v-5M10.5 17V8M14.5 17v-7M18.5 17V5"/>',

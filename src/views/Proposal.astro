@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { t, WA, WA_DISPLAY, type Lang } from '../i18n/ui';
 import { EMAIL, modules, SOCIAL } from '../data/site';
+import { icon } from '../data/icons';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -115,11 +116,11 @@ const cfg = JSON.stringify({ wa: WA, head: C.msgHead, copied: C.copied, fmtName:
   <section class="sec sec--stone prop-talk">
     <div class="wrap split">
       <h2 class="d-md" data-sc-in>{C.talkH}</h2>
-      <ul class="lines" data-sc-in>
-        <li><i style="background:#2e8a57"></i><span><b><a href={WA}>{WA_DISPLAY}</a></b> · WhatsApp</span></li>
-        <li><i style="background:#2f56d9"></i><span><b><a href={`mailto:${EMAIL}`}>{EMAIL}</a></b> · Email</span></li>
-        <li><i style="background:#e2a72e"></i><span><b><a href={SOCIAL.instagram} rel="noopener" target="_blank">@aiuna.co</a></b> · Instagram</span></li>
-        <li><i style="background:#d9533f"></i><span><b><a href={SOCIAL.linkedin} rel="noopener" target="_blank">AIU</a></b> · LinkedIn</span></li>
+      <ul class="lines lines--contact" data-sc-in>
+        <li><span class="lines__ic" set:html={icon('phone', 1.5)}></span><span><b><a href={WA}>{WA_DISPLAY}</a></b> · WhatsApp</span></li>
+        <li><span class="lines__ic" set:html={icon('mail', 1.5)}></span><span><b><a href={`mailto:${EMAIL}`}>{EMAIL}</a></b> · Email</span></li>
+        <li><span class="lines__ic" set:html={icon('instagram', 1.5)}></span><span><b><a href={SOCIAL.instagram} rel="noopener" target="_blank">@aiuna.co</a></b> · Instagram</span></li>
+        <li><span class="lines__ic" set:html={icon('linkedin', 1.5)}></span><span><b><a href={SOCIAL.linkedin} rel="noopener" target="_blank">AIU</a></b> · LinkedIn</span></li>
       </ul>
     </div>
   </section>
