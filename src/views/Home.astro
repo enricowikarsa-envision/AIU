@@ -11,7 +11,7 @@ const u = t(lang);
 const C = {
   en: {
     title: 'AIU · AI that works inside your business',
-    desc: 'AI University & Agency trains your teams, builds the AI systems they run, and stays until it works in production. Forward-deployed AI for Indonesian companies.',
+    desc: 'AIU trains your teams, builds the AI systems they run, and stays until it works in production. Forward-deployed AI for Indonesian companies.',
     h1: ['AI that works', 'inside your business.'],
     sub: 'We train your people, build the systems they run, and stay until it works in production. Forward-deployed AI for Indonesian companies.',
     score: 'Check your AI score',
@@ -53,7 +53,7 @@ const C = {
   },
   id: {
     title: 'AIU · AI yang benar-benar berjalan di bisnis Anda',
-    desc: 'AI University & Agency melatih tim Anda, membangun sistem AI yang mereka jalankan, dan mendampingi sampai benar-benar berjalan. AI forward-deployed untuk perusahaan Indonesia.',
+    desc: 'AIU melatih tim Anda, membangun sistem AI yang mereka jalankan, dan mendampingi sampai benar-benar berjalan. AI forward-deployed untuk perusahaan Indonesia.',
     h1: ['AI yang bekerja', 'di dalam bisnis Anda.'],
     sub: 'Kami melatih tim Anda, membangun sistem yang mereka jalankan, dan mendampingi sampai benar-benar berjalan. AI forward-deployed untuk perusahaan Indonesia.',
     score: 'Cek skor AI Anda',
@@ -118,6 +118,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
     </div>
     <div class="h-haze" aria-hidden="true"></div>
     <div class="h-sub">
+      <span class="mono h-tag">AIU · AI for You</span>
       <p>{C.sub}</p>
       <div class="row">
         <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
@@ -156,7 +157,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
       <span class="mono">{C.svcLabel}</span>
       <h2 class="d-lg">{C.svcA} <span class="soft">{C.svcB}</span></h2>
       <div class="tabs" role="tablist" aria-label={C.svcLabel}>
-        {pillars.map((p, i) => <button class="tab" role="tab" id={`t${i}`} aria-controls={`p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><span class="mono">{p.roman}</span><b>{p.name[lang]}</b><i style={`background:${p.color}`}></i></button>)}
+        {pillars.map((p, i) => <button class="tab" role="tab" id={`t${i}`} aria-controls={`p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><span class="mono">{p.roman}</span><b>{p.name[lang]}</b><span class="brandtag tab__tag" style={`--c:${p.color}`}><i></i><span>{p.brand}</span></span></button>)}
       </div>
       <a class="svc__more" href={r('services', lang)}>{C.allServices} →</a>
     </div>

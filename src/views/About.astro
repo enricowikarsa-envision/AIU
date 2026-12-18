@@ -8,20 +8,19 @@ import ClientStrip from '../components/ClientStrip.astro';
 import LogoMarquee from '../components/LogoMarquee.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
 import { icon } from '../data/icons';
-import { team, teamLine, principles, stats, statsNote, story, beliefs, ecosystem, partners, trust, COLORS } from '../data/site';
+import { pillars, team, teamLine, principles, stats, statsNote, story, beliefs, ecosystem, partners, trust, COLORS } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
 const C = {
   en: {
-    title: 'About AIU · AI University & Agency, Jakarta',
-    desc: 'AI University & Agency (AIU) is an end-to-end AI implementation partner based in Jakarta, founded by Edward Santoso, Enrico Wikarsa, Kristian Ekachandra and Rizki Malik.',
+    title: 'About AIU · AI for You, Jakarta',
+    desc: 'AIU is an end-to-end AI implementation partner based in Jakarta, founded by Edward Santoso, Enrico Wikarsa, Kristian Ekachandra and Rizki Malik.',
     label: 'About', h1: 'Built by operators, for businesses that need AI to actually work.',
-    lede: 'AI University & Agency (AIU) is an end-to-end AI implementation partner based in Jakarta. We help Indonesian companies go from AI curiosity to AI in daily operations.',
+    lede: 'AIU is an end-to-end AI implementation partner based in Jakarta. We help Indonesian companies go from AI curiosity to AI in daily operations.',
     whyH: 'Why we exist',
     why: ['Access to AI is no longer the problem. Every team can open ChatGPT tomorrow.', 'The hard part is everything after: choosing where AI matters, teaching people to use it well, building systems that fit existing operations, and making sure the change sticks.', 'Most providers cover one piece. Trainers train. Developers build. Consultants advise. We started AIU because Indonesian businesses need one partner who carries the work all the way through.'],
-    nameH: 'The name says what we do:',
-    name: [['University:', 'we build your team’s capability.'], ['Agency:', 'we build and run the systems.']],
+    nameH: 'One AIU. Four practices.',
     storyH: 'Our story',
     teamH: 'Founding partners', teamP: 'Built by operators, not just presenters.',
     beliefH: 'What we believe',
@@ -31,14 +30,13 @@ const C = {
     partnersH: 'Ecosystem partners',
   },
   id: {
-    title: 'Tentang AIU · AI University & Agency, Jakarta',
-    desc: 'AI University & Agency (AIU) adalah partner implementasi AI end-to-end yang berbasis di Jakarta, didirikan oleh Edward Santoso, Enrico Wikarsa, Kristian Ekachandra, dan Rizki Malik.',
+    title: 'Tentang AIU · AI for You, Jakarta',
+    desc: 'AIU adalah partner implementasi AI end-to-end yang berbasis di Jakarta, didirikan oleh Edward Santoso, Enrico Wikarsa, Kristian Ekachandra, dan Rizki Malik.',
     label: 'Tentang', h1: 'Dibangun oleh praktisi, untuk bisnis yang butuh AI benar-benar berjalan.',
-    lede: 'AI University & Agency (AIU) adalah partner implementasi AI end-to-end yang berbasis di Jakarta. Kami membantu perusahaan Indonesia bergerak dari sekadar penasaran soal AI menjadi memakai AI dalam operasional sehari-hari.',
+    lede: 'AIU adalah partner implementasi AI end-to-end yang berbasis di Jakarta. Kami membantu perusahaan Indonesia bergerak dari sekadar penasaran soal AI menjadi memakai AI dalam operasional sehari-hari.',
     whyH: 'Kenapa kami ada',
     why: ['Akses ke AI bukan lagi masalah. Setiap tim bisa membuka ChatGPT besok pagi.', 'Bagian yang sulit adalah setelahnya: memilih di mana AI paling berdampak, mengajari tim memakainya dengan benar, membangun sistem yang cocok dengan operasional yang ada, dan memastikan perubahannya bertahan.', 'Kebanyakan penyedia hanya mengerjakan satu bagian. Trainer melatih. Developer membangun. Konsultan memberi saran. Kami mendirikan AIU karena bisnis di Indonesia butuh satu partner yang mengawal pekerjaan sampai tuntas.'],
-    nameH: 'Nama kami menjelaskan apa yang kami lakukan:',
-    name: [['University:', 'kami membangun kemampuan tim Anda.'], ['Agency:', 'kami membangun dan menjalankan sistemnya.']],
+    nameH: 'Satu AIU. Empat lini layanan.',
     storyH: 'Perjalanan kami',
     teamH: 'Mitra pendiri', teamP: 'Dibangun oleh praktisi, bukan sekadar pembicara.',
     beliefH: 'Yang kami yakini',
@@ -74,8 +72,7 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
   <section class="merge" data-sc-act="pin" data-sc-span="2.2" aria-label={C.nameH}>
     <div data-sc-stage class="merge__stage">
       <p class="merge__h">{C.nameH}</p>
-      <div class="merge__w merge__w--u"><b>University</b><span>{C.name[0][1]}</span></div>
-      <div class="merge__w merge__w--a"><b>Agency</b><span>{C.name[1][1]}</span></div>
+      {pillars.map((p, i) => <div class="merge__w" style={`--c:${p.color};--sx:${i % 2 ? 1 : -1};--sy:${i < 2 ? -1 : 1}`}><b>{p.brand}</b><span>{p.name[lang]}</span></div>)}
       <svg class="merge__logo" viewBox="0 0 487 172" role="img" aria-label="AIU"><g fill="currentColor"><path d="M64 0h31l62 168h-35L79 46 36 168H0Z"/><path d="M234 0h35v168h-35Z"/><path d="M358 0h35v116c0 19 8 28 29 28s30-10 30-28V0h35v118c0 35-24 53-64 54-40 0-65-21-65-54Z"/></g></svg>
     </div>
   </section>

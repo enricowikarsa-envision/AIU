@@ -339,3 +339,13 @@ a { text-decoration: none; }
 .proof--4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; }
 .proof--4 .proof__item { min-width: 0; flex-direction: column; align-items: flex-start; gap: .5rem; }
 @media (max-width: 760px) { .proof--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Home service tabs: the colour dot became a sub-brand label */
+.tab .brandtag { opacity: .7; transition: opacity 200ms; }
+.tab .brandtag i { width: 7px; height: 7px; opacity: 1; }
+.tab[aria-selected="true"] .brandtag, .tab:hover .brandtag { opacity: 1; }
+.h-tag { display: block; margin-bottom: .7rem; color: #3b3a35; }
+@media (max-width: 860px) {
+  .tab .brandtag { padding: 0; border: 0; background: none; }
+  .tab .brandtag > span { display: none; }
+}

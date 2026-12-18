@@ -17,7 +17,7 @@ export const statues = {
 
 export const pillars = [
   {
-    key: 'training', roman: 'I', color: COLORS.blue, statue: 'training',
+    key: 'training', brand: 'AIU for Business', roman: 'I', color: COLORS.blue, statue: 'training',
     name: { en: 'Training', id: 'Pelatihan' },
     tag: { en: 'Build AI capability in your teams', id: 'Membangun kemampuan AI tim Anda' },
     title: { en: 'Teams that use AI every day, not once.', id: 'Tim yang memakai AI setiap hari, bukan sekali.' },
@@ -28,7 +28,7 @@ export const pillars = [
     formats: { en: ['In-house, at your office', 'Bilingual delivery (Bahasa Indonesia and English)', 'Hands-on, on your own documents and tools', 'Post-training advisory sessions'], id: ['Di kantor Anda (in-house)', 'Disampaikan dua bahasa (Bahasa Indonesia dan Inggris)', 'Praktik langsung dengan dokumen dan alat Anda sendiri', 'Sesi pendampingan pascapelatihan'] },
   },
   {
-    key: 'automation', roman: 'II', color: COLORS.green, statue: 'automation',
+    key: 'automation', brand: 'AIU Labs', roman: 'II', color: COLORS.green, statue: 'automation',
     name: { en: 'Automation & Systems', id: 'Otomasi & Sistem' },
     tag: { en: 'Build the systems your teams run', id: 'Membangun sistem yang dijalankan tim Anda' },
     title: { en: 'Systems that run inside your operations.', id: 'Sistem yang berjalan di dalam operasional Anda.' },
@@ -39,7 +39,7 @@ export const pillars = [
     formats: { en: ['Scoped build for one workflow', 'Integration with your ERP, CRM or SaaS', 'Human-in-the-loop review points', 'Handover, documentation and support'], id: ['Pembangunan terukur untuk satu alur kerja', 'Integrasi dengan ERP, CRM, atau SaaS Anda', 'Titik tinjauan manusia (human-in-the-loop)', 'Serah terima, dokumentasi, dan dukungan'] },
   },
   {
-    key: 'content', roman: 'III', color: COLORS.amber, statue: 'content',
+    key: 'content', brand: 'AIU Studio', roman: 'III', color: COLORS.amber, statue: 'content',
     name: { en: 'Content & Digital IP', id: 'Konten & Digital IP' },
     tag: { en: 'Scale what your brand can create', id: 'Memperbesar kapasitas konten brand Anda' },
     title: { en: 'More content, one consistent identity.', id: 'Lebih banyak konten, satu identitas yang konsisten.' },
@@ -50,7 +50,7 @@ export const pillars = [
     formats: { en: ['Setup fee plus monthly retainer', 'Persona and identity system', 'Channel-ready output for Reels, TikTok and LinkedIn', 'Quarterly review of what performs'], id: ['Biaya pengaturan awal ditambah retainer bulanan', 'Sistem persona dan identitas', 'Konten siap pakai untuk Reels, TikTok, dan LinkedIn', 'Evaluasi kinerja konten tiap kuartal'] },
   },
   {
-    key: 'advisory', roman: 'IV', color: COLORS.coral, statue: 'advisory',
+    key: 'advisory', brand: 'AIU Advisory', roman: 'IV', color: COLORS.coral, statue: 'advisory',
     name: { en: 'Advisory', id: 'Konsultasi' },
     tag: { en: 'Decide where AI pays off first', id: 'Menentukan di mana AI paling berdampak' },
     title: { en: 'A partner for the decisions before the build.', id: 'Mitra untuk keputusan sebelum membangun.' },
@@ -449,7 +449,7 @@ export const team = [
 export const teamLine: L = { en: 'Four partners, one job: make AI matter to your business, and make sure it works.', id: 'Empat mitra, satu tugas: memastikan AI berdampak bagi bisnis Anda, dan benar-benar berjalan.' };
 
 export const story = [
-  { y: '2025', t: { en: 'Edward Santoso, Kristian Ekachandra, Enrico Wikarsa and Rizki Malik found AI University & Agency.', id: 'Edward Santoso, Kristian Ekachandra, Enrico Wikarsa, dan Rizki Malik mendirikan AI University & Agency.' } },
+  { y: '2025', t: { en: 'Edward Santoso, Kristian Ekachandra, Enrico Wikarsa and Rizki Malik found AIU, then called AI University & Agency.', id: 'Edward Santoso, Kristian Ekachandra, Enrico Wikarsa, dan Rizki Malik mendirikan AIU, yang saat itu bernama AI University & Agency.' } },
   { y: '2025 to 2026', t: { en: 'AIU builds custom AI and ERP systems for manufacturing, chemical, insurance and automotive businesses.', id: 'AIU membangun sistem AI dan ERP khusus untuk bisnis manufaktur, kimia, asuransi, dan otomotif.' } },
   { y: '2026', t: { en: 'AIU’s training scales to 300+ companies, including Pertamina International Shipping, MDS Retailing (Matahari), Manulife and Allianz agencies, and Assegaf Hamzah & Partners.', id: 'Pelatihan AIU menjangkau 300+ perusahaan, termasuk Pertamina International Shipping, MDS Retailing (Matahari), agensi Manulife dan Allianz, serta Assegaf Hamzah & Partners.' } },
 ];

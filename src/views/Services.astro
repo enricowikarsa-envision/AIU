@@ -175,7 +175,7 @@ const colors = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
     {pillars.map((p, i) => (
       <section class="pblock" id={p.key} data-light={i} data-sc-act="flow">
         <div class="pblock__text" data-sc-in data-sc-stagger="60">
-          <span class="mono"><span class="dot" style={`background:${p.color}`}></span>{p.roman} · {p.name[lang]}</span>
+          <div class="tagrow"><span class="mono">{p.roman} · {p.name[lang]}</span><span class="brandtag" style={`--c:${p.color}`}><i></i><span>{p.brand}</span></span></div>
           <h2 class="d-lg">{p.title[lang]}</h2>
           <p class="lede">{p.desc[lang]}</p>
           <p class="pblock__who"><b style="font-weight:500;color:var(--sc-ink)">{C.forWho}.</b> {p.forWho[lang]}</p>
