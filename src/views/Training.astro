@@ -56,6 +56,7 @@ const C = {
 const faq = trainingFaq[lang];
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) };
 const courseLd = { '@context': 'https://schema.org', '@type': 'Service', name: C.label, serviceType: 'Corporate AI training', description: C.desc, provider: { '@id': `${Astro.site!.origin}/#org` }, areaServed: 'ID' };
+const modulesLd = { '@context': 'https://schema.org', '@type': 'ItemList', name: lang === 'en' ? 'AIU training modules' : 'Modul pelatihan AIU', itemListElement: modules.map((m, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Course', name: m.t[lang], description: m.d[lang], educationalLevel: m.lv[lang], inLanguage: ['id', 'en'], provider: { '@id': `${Astro.site!.origin}/#org` } } })) };
 const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
 const INC_ICONS = ['clipboard', 'doc', 'wrench', 'chat', 'route'];
 // share of a 2-day (about 14 hour) program each format covers
@@ -63,7 +64,7 @@ const share = [14, 29, 50, 100];
 const mbCfg = JSON.stringify({ ...C.mb, formats: formats.map((f) => f.t[lang]) });
 const tick = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
-<Base lang={lang} title={C.title} description={C.desc} route="training" jsonld={[courseLd, faqLd]}>
+<Base lang={lang} title={C.title} description={C.desc} route="training" jsonld={[courseLd, modulesLd, faqLd]}>
   <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="training" light={0} tex="stipple" tag={{ t: pillars[0].brand, c: pillars[0].color }}>
     <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
     <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>
@@ -141,7 +142,7 @@ const tick = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.
       <div class="head2" data-sc-in><h2 class="d-lg">{C.progH}</h2><p>{C.progP}</p></div>
       <div class="pstack" data-stack>
         {programs.map((p, i) => (
-          <article class="pcard" style={`--i:${i};--c:${p.color}`}>
+          <article class="pcard" id={`program-${p.photo.split('/').pop()!.replace('.webp', '')}`} style={`--i:${i};--c:${p.color}`}>
             <div class="pcard__txt">
               <p class="pcard__meta mono">{p.meta[lang].join(' · ')}</p>
               <h3>{p.c}</h3>
@@ -150,7 +151,7 @@ const tick = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.
               <p class="pcard__d">{p.d[lang]}</p>
               {p.out && <p class="pcard__out"><span class="mono">{C.outL}</span>{p.out[lang]}</p>}
             </div>
-            <div class="pcard__img"><img src={p.photo} width={p.w} height={p.h} alt={p.alt[lang]} loading="lazy" decoding="async" style={`object-position:${p.pos}`} /></div>
+            <div class="pcard__img"><img src={p.photo} srcset={`${p.photo.replace(/\.webp$/, '-800.webp')} 800w, ${p.photo} ${p.w}w`} sizes="(max-width: 860px) 100vw, 50vw" width={p.w} height={p.h} alt={p.alt[lang]} loading="lazy" decoding="async" style={`object-position:${p.pos}`} /></div>
           </article>
         ))}
       </div>

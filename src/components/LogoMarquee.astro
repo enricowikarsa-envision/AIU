@@ -4,8 +4,12 @@
 // so a row is always wider than the screen. Sizes come from `height` in site.ts
 // (balanced so every logo covers about the same area). Under reduced motion both rows stand still and wrap.
 import { clients, type Client } from '../data/site';
-interface Props { label: string; items?: Client[]; rows?: 1 | 2; class?: string }
-const { label, items = clients, rows: n = 2, class: cls } = Astro.props;
+import { r, type Lang } from '../i18n/ui';
+interface Props { label: string; items?: Client[]; rows?: 1 | 2; class?: string; lang?: Lang }
+const { label, items = clients, rows: n = 2, class: cls, lang = 'en' } = Astro.props;
+// Clients with a program on the Training page: their logo links to that program card (#program-<photo name>).
+const PROGRAM: Record<string, string> = { 'ahp.webp': 'ahp', 'pertamina.webp': 'pertamina', 'top-coach-indonesia.webp': 'top-coach', 'mds-retailing.webp': 'mds-retailing', 'sweef-capital.webp': 'sweef-capital' };
+const progHref = (c: Client) => (c.logo && PROGRAM[c.logo] ? `${r('training', lang)}#program-${PROGRAM[c.logo]}` : null);
 const rows = n === 1 ? [items] : [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)];
 // Copies per half of the track: enough that one half is at least ~10 logos wide. The track holds two halves.
 const reps = (row: Client[]) => Math.max(1, Math.ceil(10 / row.length));
@@ -17,7 +21,9 @@ const reps = (row: Client[]) => Math.max(1, Math.ceil(10 / row.length));
         {Array.from({ length: reps(row) * 2 }, (_, copy) => (
           <ul aria-hidden={copy ? 'true' : undefined}>
             {row.map((c) => c.logo
-              ? <li class={c.color ? undefined : 'mq__mono'} style={`--h:${c.height ?? 28}px`}><img src={`/assets/clients/${c.logo}`} width={c.w} height={c.h} alt={copy ? '' : c.name} loading="lazy" decoding="async" /></li>
+              ? <li class={c.color ? undefined : 'mq__mono'} style={`--h:${c.height ?? 28}px`}>{progHref(c)
+                  ? <a class="mq__link" href={progHref(c)} tabindex={copy ? -1 : undefined} title={copy ? undefined : `${c.name}: ${lang === 'en' ? 'see the program' : 'lihat programnya'}`}><img src={`/assets/clients/${c.logo}`} width={c.w} height={c.h} alt={copy ? '' : c.name} loading="lazy" decoding="async" /></a>
+                  : <img src={`/assets/clients/${c.logo}`} width={c.w} height={c.h} alt={copy ? '' : c.name} loading="lazy" decoding="async" />}</li>
               : <li class="mq__name">{c.name}</li>)}
           </ul>
         ))}

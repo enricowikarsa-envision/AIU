@@ -24,7 +24,7 @@ const C = {
     casesH: 'Production systems, not demonstrations.', casesP: 'Every engagement is measured by what changes in the business: hours saved, sales closed, teams that ship.',
     challenge: 'Challenge', built: 'What we built', result: 'Result',
     trH: 'Results, in our clients’ words', acrossH: 'Training across industries',
-    ownH: 'Our own proof: an AI agent office',
+    ownH: 'Our own proof: an AI agent office', faqH: 'Industry FAQ',
     clientsH: 'Trusted by teams at', of: 'of', caseL: 'Case', story: 'Story',
   },
   id: {
@@ -39,17 +39,31 @@ const C = {
     casesH: 'Sistem yang berjalan, bukan sekadar demo.', casesP: 'Setiap kerja sama diukur dari apa yang berubah di bisnis: waktu yang dihemat, penjualan yang closing, tim yang berhasil membangun.',
     challenge: 'Tantangan', built: 'Yang kami bangun', result: 'Hasil',
     trH: 'Hasil, dari kata klien kami', acrossH: 'Pelatihan lintas industri',
-    ownH: 'Bukti dari bisnis kami sendiri: kantor AI agent',
+    ownH: 'Bukti dari bisnis kami sendiri: kantor AI agent', faqH: 'FAQ industri',
     clientsH: 'Dipercaya oleh tim di', of: 'dari', caseL: 'Kasus', story: 'Cerita',
   },
 }[lang];
+const indNames = industries.map((x) => x.name[lang].toLowerCase());
+const indList = indNames.slice(0, -1).join('; ') + (lang === 'en' ? '; and ' : '; dan ') + indNames[indNames.length - 1];
+const faq: [string, string][] = lang === 'en' ? [
+  ['Which industries does AIU work with?', `Eleven so far: ${indList}. Each one has its own common challenges, use cases and recommended start on this page.`],
+  ['Is the training tailored to our industry?', 'Yes. Every program is tailored after a briefing call, so participants practise on your own workflows, documents and examples, not generic demos.'],
+  ['Where should a company in our industry start?', 'Most companies start with a one-day intensive for one department, then move to consultation and implementation for the workflows that show the most value. Each industry above lists a recommended start.'],
+  ['What if our industry is not listed?', 'The same approach works everywhere: train the people, find the workflow, build the system, make it stick. The first consultation is free, so we can look at your workflows before you commit.'],
+] : [
+  ['AIU bekerja dengan industri apa saja?', `Sejauh ini sebelas: ${indList}. Setiap industri punya tantangan umum, contoh penerapan, dan rekomendasi awal masing-masing di halaman ini.`],
+  ['Apakah pelatihan disesuaikan dengan industri kami?', 'Ya. Setiap program disesuaikan setelah briefing call, jadi peserta berlatih dengan alur kerja, dokumen, dan contoh dari perusahaan Anda sendiri, bukan demo umum.'],
+  ['Perusahaan di industri kami sebaiknya mulai dari mana?', 'Sebagian besar perusahaan mulai dengan intensif satu hari untuk satu departemen, lalu lanjut ke konsultasi dan implementasi untuk alur kerja yang paling berdampak. Setiap industri di atas punya rekomendasi awal.'],
+  ['Bagaimana jika industri kami tidak ada di daftar?', 'Pendekatan yang sama berlaku di mana saja: latih orangnya, temukan alur kerjanya, bangun sistemnya, pastikan melekat. Konsultasi pertama gratis, jadi kami bisa melihat alur kerja Anda sebelum Anda memutuskan.'],
+];
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) };
 // Case studies section hidden by request (December 2026); the data and markup stay for later use.
 const SHOW_CASES = false;
 const name = (w: any) => (typeof w === 'string' ? w : w[lang]);
 const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
 const lightOf: Record<string, number> = { [COLORS.blue]: 0, [COLORS.green]: 1, [COLORS.amber]: 2, [COLORS.coral]: 3 };
 ---
-<Base lang={lang} title={C.title} description={C.desc} route="industries">
+<Base lang={lang} title={C.title} description={C.desc} route="industries" jsonld={[faqLd]}>
   <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="content" light={2} ph2="#d9533f" tex="dotgrid" seed={1}>
     <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
     <a class="btn btn--ghost" href="#results">{C.cases}</a>
@@ -144,6 +158,13 @@ const lightOf: Record<string, number> = { [COLORS.blue]: 0, [COLORS.green]: 1, [
         <p class="lede" style="margin-top:1.6rem">{ownProof.text[lang]}</p>
         <a class="svc__more" style="display:inline-block" href="https://www.instagram.com/the7percent.co/" rel="noopener">@the7percent.co</a>
       </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="d-lg" data-sc-in>{C.faqH}</h2>
+      <div class="faq">{faq.map((f) => <details><summary>{f[0]}</summary><p>{f[1]}</p></details>)}</div>
     </div>
   </section>
 
