@@ -14,6 +14,11 @@ Results include: Top Coach Indonesia (up to 15x team productivity after training
 - [Services](https://aiuna.vercel.app/services): how we work (four stages), four service lines, ways to engage, data and trust, FAQ
 - [Industries and case studies](https://aiuna.vercel.app/industries): eleven industries with challenges, use cases, proof and recommended start; six case studies; training results
 - [About](https://aiuna.vercel.app/about): why AIU exists, story (founded 2025 by AI practitioners; a first year of AI implementation, corporate training from early 2026, AIU Masterclass and AI Boss Camp, Forward Deployed AI since the second half of 2026), Forward Deployed AI explained, founding partners, beliefs, commitments
+- [In-house AI training](https://aiuna.vercel.app/in-house-ai-training): in-house AI training for companies in Indonesia: formats, modules, how a program runs, cost range (Rp 15 million to about Rp 35 million), vendor checklist, data, cities, FAQ
+- [AI training for insurance agents](https://aiuna.vercel.app/industries/insurance): AI personal branding for agents (content, carousels, short video, motion graphics, personal landing page), programs for Manulife agencies Allstar Miracle, Team Gaspol and One Vision Finansial
+- [AI training for law firms](https://aiuna.vercel.app/industries/legal): legal research, contract review, drafting and verifying AI output; Assegaf Hamzah & Partners program
+- [AI training for retail](https://aiuna.vercel.app/industries/retail): use cases by team (finance, procurement and merchandising, creative, IT); MDS Retailing (Matahari) 2-day program, 12 of 12 teams shipped a working app
+- [AI for automotive services](https://aiuna.vercel.app/industries/automotive): Dokter Mobil, a 3-month hybrid consultation program from AI basics to ad creatives, internal reporting systems and AI search visibility
 - [Request a training proposal](https://aiuna.vercel.app/proposal)
 - [Blog](https://aiuna.vercel.app/blog)
 
@@ -21,6 +26,10 @@ Results include: Top Coach Indonesia (up to 15x team productivity after training
 - [How to choose an AI training format for your company](https://aiuna.vercel.app/blog/choosing-an-ai-training-format): keynote vs half-day workshop vs 1-day vs 2-day intensive, with real program examples
 - [What to prepare before your company's AI training](https://aiuna.vercel.app/blog/before-ai-training-starts): a 7-point checklist for HR, L&D and department heads
 - [Why most AI pilots stall, and what makes them stick](https://aiuna.vercel.app/blog/why-ai-pilots-stall): three things that decide whether an AI pilot survives
+- [How to choose an AI training vendor for your company in Indonesia](https://aiuna.vercel.app/blog/choosing-an-ai-training-vendor): nine criteria, ten questions and warning signs
+- [How much does in-house AI training cost in Indonesia?](https://aiuna.vercel.app/blog/in-house-ai-training-cost): cost range, what is included, five cost factors
+- [In-house, public class or online course: which AI training fits?](https://aiuna.vercel.app/blog/in-house-vs-public-ai-training)
+- [What AI training should cover for each department](https://aiuna.vercel.app/blog/ai-training-by-department)
 
 ## Halaman (Bahasa Indonesia)
 - [Beranda](https://aiuna.vercel.app/id)
@@ -28,6 +37,11 @@ Results include: Top Coach Indonesia (up to 15x team productivity after training
 - [Layanan](https://aiuna.vercel.app/id/layanan)
 - [Industri dan studi kasus](https://aiuna.vercel.app/id/industri)
 - [Tentang](https://aiuna.vercel.app/id/tentang)
+- [Pelatihan AI in-house](https://aiuna.vercel.app/id/pelatihan-ai-in-house)
+- [Pelatihan AI untuk agen asuransi](https://aiuna.vercel.app/id/industri/asuransi)
+- [Pelatihan AI untuk firma hukum](https://aiuna.vercel.app/id/industri/hukum)
+- [Pelatihan AI untuk ritel](https://aiuna.vercel.app/id/industri/ritel)
+- [AI untuk layanan otomotif](https://aiuna.vercel.app/id/industri/otomotif)
 - [Minta proposal pelatihan](https://aiuna.vercel.app/id/proposal)
 - [Blog](https://aiuna.vercel.app/id/blog)
 
@@ -35,3 +49,7 @@ Results include: Top Coach Indonesia (up to 15x team productivity after training
 - [Cara memilih format pelatihan AI untuk perusahaan Anda](https://aiuna.vercel.app/id/blog/memilih-format-pelatihan-ai)
 - [Apa yang perlu disiapkan sebelum pelatihan AI di perusahaan Anda](https://aiuna.vercel.app/id/blog/persiapan-sebelum-pelatihan-ai)
 - [Mengapa banyak pilot AI mandek, dan apa yang membuatnya bertahan](https://aiuna.vercel.app/id/blog/mengapa-pilot-ai-mandek)
+- [Cara memilih vendor pelatihan AI untuk perusahaan di Indonesia](https://aiuna.vercel.app/id/blog/memilih-vendor-pelatihan-ai)
+- [Berapa biaya pelatihan AI in-house di Indonesia?](https://aiuna.vercel.app/id/blog/biaya-pelatihan-ai-in-house)
+- [Pelatihan AI in-house, kelas publik, atau kursus online?](https://aiuna.vercel.app/id/blog/pelatihan-ai-in-house-vs-kelas-publik)
+- [Materi pelatihan AI untuk setiap departemen](https://aiuna.vercel.app/id/blog/materi-pelatihan-ai-per-departemen)

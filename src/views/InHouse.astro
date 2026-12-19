@@ -1,0 +1,321 @@
+---
+// Pillar page of the "in-house AI training" topic cluster (December 2026).
+// EN /in-house-ai-training, ID /id/pelatihan-ai-in-house. Facts come from src/data/site.ts;
+// the price range is the one Enrico gave (Rp 15 to about Rp 35 million, depending on module, format and location).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Num from '../components/Num.astro';
+import ClientStrip from '../components/ClientStrip.astro';
+import { t, r, wa, type Lang } from '../i18n/ui';
+import { pillars, stats, formats, modules, trust, COLORS } from '../data/site';
+import { industryPages } from '../data/industryPages';
+
+const { lang } = Astro.props as { lang: Lang };
+const u = t(lang);
+const EN_PATH = '/in-house-ai-training';
+const ID_PATH = '/id/pelatihan-ai-in-house';
+const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
+
+const C = {
+  en: {
+    title: 'In-house AI training for companies in Indonesia | AIU',
+    desc: 'In-house AI training at your office, off-site or online, built on your team’s real work, in Bahasa Indonesia or English, with 14 days of support after the session.',
+    label: 'In-house AI training',
+    h1: 'In-house AI training, built on your team’s work.',
+    lede: 'AIU runs AI training for one company at a time: at your office, off-site or online. The exercises and examples come from your own documents and workflows.',
+    whatH: 'What is in-house AI training?',
+    what: [
+      'In-house AI training is a program designed and delivered for one company. Only your people attend, the content is tailored after a briefing call, and the exercises use the work participants already do: reports, documents, spreadsheets and customer messages.',
+      'It is the right choice when:',
+    ],
+    when: [
+      ['A department needs to use AI every day,', 'not just understand it.'],
+      ['Leadership wants one shared starting point', 'for the whole company or one division.'],
+      ['Your material is confidential,', 'so exercises on real documents cannot happen in a public class.'],
+      ['Several people need the same skill at the same time,', 'which a group session does more efficiently than individual courses.'],
+    ],
+    fmtH: 'Formats', fmtP: 'Choose by the result you need, not the hours available.', fmtLink: 'How to choose a format',
+    modH: 'What the training covers', modP: 'Eight modules, mixed to fit your team. Each runs 1 to 2 hours. Most need no coding.', modLink: 'Examples by department',
+    procH: 'How an in-house program runs',
+    proc: [
+      ['Tell us about your team.', 'We send a tailored training proposal within 2 working days.'],
+      ['Briefing before the session.', 'We learn your team, tools and goals, so exercises match real tasks.'],
+      ['Materials tailored to your industry.', 'Examples from your sector, in Bahasa Indonesia, English or both.'],
+      ['Hands-on session.', 'Participants work on their own use cases and leave with something they built.'],
+      ['14 days of WhatsApp support.', 'Questions that come up in real work get answered after the session.'],
+      ['An implementation roadmap.', 'What to automate or build next. AIU can build it with you.'],
+    ],
+    costH: 'How much does in-house AI training cost?',
+    cost: [
+      'As a guide, AIU in-house programs range from Rp 15 million to about Rp 35 million, depending on the modules, the format and the location. Your proposal gives the exact figure.',
+      'The main drivers are the length of the program, how much is tailored to your workflows, the number of participants and whether the session is in Jakarta, elsewhere in Indonesia or online.',
+    ],
+    costLink: 'What drives the cost',
+    vendH: 'How to choose an AI training vendor',
+    vend: [
+      ['Ask who the program is built on.', 'Exercises should use your work, not generic demos.'],
+      ['Ask what participants leave with.', 'A workflow, a prompt library or a working tool, not just notes.'],
+      ['Ask what happens after the session.', 'Support and a roadmap decide whether the training sticks.'],
+      ['Ask how your data is handled.', 'NDA, no training of AI models on your data, UU PDP.'],
+      ['Ask for recent programs like yours.', 'Same industry, similar group size, named where the client allows.'],
+    ],
+    vendLink: 'The full vendor checklist',
+    dataH: 'Your data stays yours',
+    progH: 'Recent in-house programs',
+    prog: [
+      ['Assegaf Hamzah & Partners', '4-hour off-site workshop in Lombok on Claude for the Real Estate Practice Group, 22+ participants.'],
+      ['PT Pertamina (Persero) Asset Infrastructure', 'AI-LEARN Learning Day, 60+ participants. The team left with two AI skills for weekly project briefs and slides.'],
+      ['Top Coach Indonesia', '2-day corporate AI training for 12 people. The founder reports up to 15x team productivity.'],
+      ['MDS Retailing (Matahari)', '2-day intensive, 30 participants. All 12 teams shipped a working app.'],
+      ['Sweef Capital', '4-hour AI workshop for 10 of its portfolio companies.'],
+    ],
+    progLink: 'See all programs',
+    whereH: 'Where we train',
+    where: 'On-site in Jakarta, Tangerang, Bogor, Bandung, Surabaya, Lombok and Timika so far, and online. Delivered in Bahasa Indonesia, English or both.',
+    indH: 'In-house AI training by industry',
+    readH: 'Guides for planning in-house AI training',
+    faqH: 'In-house AI training FAQ',
+    faq: [
+      ['What is the difference between in-house and public AI training?', 'In-house training is run for one company, with content tailored to its workflows and exercises on its own documents. Public training mixes participants from different companies on a fixed syllabus. In-house suits teams; public classes suit individuals and business owners.'],
+      ['How much does in-house AI training cost in Indonesia?', 'At AIU, in-house programs range from Rp 15 million to about Rp 35 million, depending on the modules, the format and the location. The exact figure is in the proposal, which we send within 2 working days.'],
+      ['How long is an in-house AI training program?', 'From a 1 to 2 hour keynote to a 2-day intensive. A half-day workshop of about 4 hours teaches one skill to one team; a 1-day intensive of about 6 to 7 hours brings a department to daily use.'],
+      ['How many participants can join?', 'From small leadership groups of 6 to 10 people to town halls of 140+. Hands-on intensives work best with up to 30 participants.'],
+      ['Do participants need technical skills?', 'No. Most modules need no coding. Exercises use tasks participants already do, such as reports, documents, spreadsheets and customer messages.'],
+      ['Can the training be held outside Jakarta or online?', 'Yes. AIU has run on-site programs in Jakarta, Tangerang, Bogor, Bandung, Surabaya, Lombok and Timika, and trains online, in Bahasa Indonesia or English.'],
+      ['Which AI tools does the training use?', 'The tools your company uses or plans to use, often Claude, ChatGPT, Gemini or Microsoft Copilot, plus automation platforms where needed.'],
+    ],
+  },
+  id: {
+    title: 'Pelatihan AI in-house untuk perusahaan di Indonesia | AIU',
+    desc: 'Pelatihan AI in-house di kantor Anda, off-site, atau online. Dibangun dari pekerjaan nyata tim, dalam Bahasa Indonesia atau Inggris, plus pendampingan 14 hari.',
+    label: 'Pelatihan AI in-house',
+    h1: 'Pelatihan AI in-house, dibangun dari pekerjaan tim Anda.',
+    lede: 'AIU mengadakan pelatihan AI khusus untuk satu perusahaan: di kantor Anda, off-site, atau online. Latihan dan contohnya diambil dari dokumen dan alur kerja tim Anda sendiri.',
+    whatH: 'Apa itu pelatihan AI in-house?',
+    what: [
+      'Pelatihan AI in-house adalah program yang dirancang dan diadakan khusus untuk satu perusahaan. Pesertanya hanya tim Anda, materinya disesuaikan setelah sesi briefing, dan latihannya memakai pekerjaan yang sehari-hari dikerjakan peserta: laporan, dokumen, spreadsheet, dan pesan pelanggan.',
+      'Pelatihan in-house tepat ketika:',
+    ],
+    when: [
+      ['Satu departemen perlu memakai AI setiap hari,', 'bukan sekadar memahaminya.'],
+      ['Pimpinan menginginkan titik awal yang sama', 'untuk seluruh perusahaan atau satu divisi.'],
+      ['Materi Anda bersifat rahasia,', 'sehingga latihan dengan dokumen nyata tidak bisa dilakukan di kelas publik.'],
+      ['Banyak orang butuh keterampilan yang sama dalam waktu yang sama,', 'yang lebih efisien lewat satu sesi kelompok dibanding kursus perorangan.'],
+    ],
+    fmtH: 'Format', fmtP: 'Pilih berdasarkan hasil yang Anda butuhkan, bukan jam yang tersedia.', fmtLink: 'Cara memilih format',
+    modH: 'Materi pelatihan', modP: 'Delapan modul yang bisa dikombinasikan sesuai tim Anda. Setiap modul 1 sampai 2 jam, dan sebagian besar tanpa coding.', modLink: 'Contoh materi per departemen',
+    procH: 'Alur program pelatihan in-house',
+    proc: [
+      ['Ceritakan tentang tim Anda.', 'Kami kirimkan proposal pelatihan yang disesuaikan dalam 2 hari kerja.'],
+      ['Briefing sebelum sesi.', 'Kami memahami tim, tools, dan tujuan Anda, agar latihan sesuai tugas nyata.'],
+      ['Materi disesuaikan dengan industri Anda.', 'Contoh dari sektor Anda, dalam Bahasa Indonesia, Inggris, atau keduanya.'],
+      ['Sesi praktik langsung.', 'Peserta mengerjakan kasus mereka sendiri dan pulang dengan sesuatu yang mereka buat.'],
+      ['Pendampingan WhatsApp 14 hari.', 'Pertanyaan yang muncul di pekerjaan nyata tetap terjawab setelah sesi.'],
+      ['Roadmap implementasi.', 'Apa yang perlu diotomasi atau dibangun berikutnya. AIU bisa membangunnya bersama Anda.'],
+    ],
+    costH: 'Berapa biaya pelatihan AI in-house?',
+    cost: [
+      'Sebagai gambaran, program pelatihan in-house AIU berkisar dari Rp 15 juta hingga sekitar Rp 35 juta, tergantung modul, format, dan lokasi. Angka pastinya tercantum di proposal.',
+      'Faktor utamanya adalah durasi program, seberapa banyak materi disesuaikan dengan alur kerja Anda, jumlah peserta, dan lokasi sesi: Jakarta, kota lain di Indonesia, atau online.',
+    ],
+    costLink: 'Faktor yang menentukan biaya',
+    vendH: 'Cara memilih vendor pelatihan AI',
+    vend: [
+      ['Tanyakan dari mana latihannya dibangun.', 'Latihan seharusnya memakai pekerjaan Anda, bukan demo umum.'],
+      ['Tanyakan apa yang dibawa pulang peserta.', 'Alur kerja, kumpulan prompt, atau tool yang berfungsi, bukan hanya catatan.'],
+      ['Tanyakan apa yang terjadi setelah sesi.', 'Pendampingan dan roadmap menentukan apakah pelatihan membekas.'],
+      ['Tanyakan bagaimana data Anda dikelola.', 'NDA, data tidak dipakai melatih model AI, sesuai UU PDP.'],
+      ['Minta contoh program yang serupa.', 'Industri yang sama, jumlah peserta mirip, dengan nama klien bila diizinkan.'],
+    ],
+    vendLink: 'Checklist lengkap memilih vendor',
+    dataH: 'Data Anda tetap milik Anda',
+    progH: 'Program in-house terbaru',
+    prog: [
+      ['Assegaf Hamzah & Partners', 'Workshop off-site 4 jam di Lombok tentang Claude untuk Real Estate Practice Group, 22+ peserta.'],
+      ['PT Pertamina (Persero) Asset Infrastructure', 'Learning Day AI-LEARN, 60+ peserta. Tim pulang dengan dua AI skill untuk weekly project brief dan slide.'],
+      ['Top Coach Indonesia', 'Pelatihan AI korporat 2 hari untuk 12 orang. Pendirinya menyebut produktivitas tim naik hingga 15x.'],
+      ['MDS Retailing (Matahari)', 'Program intensif 2 hari, 30 peserta. Ke-12 tim berhasil membuat aplikasi yang berfungsi.'],
+      ['Sweef Capital', 'Workshop AI 4 jam untuk 10 perusahaan portofolionya.'],
+    ],
+    progLink: 'Lihat semua program',
+    whereH: 'Lokasi pelatihan',
+    where: 'Sejauh ini on-site di Jakarta, Tangerang, Bogor, Bandung, Surabaya, Lombok, dan Timika, serta online. Disampaikan dalam Bahasa Indonesia, Inggris, atau keduanya.',
+    indH: 'Pelatihan AI in-house per industri',
+    readH: 'Panduan merencanakan pelatihan AI in-house',
+    faqH: 'FAQ pelatihan AI in-house',
+    faq: [
+      ['Apa bedanya pelatihan AI in-house dengan kelas publik?', 'Pelatihan in-house diadakan untuk satu perusahaan, dengan materi yang disesuaikan alur kerjanya dan latihan memakai dokumen perusahaan itu sendiri. Kelas publik mencampur peserta dari berbagai perusahaan dengan silabus tetap. In-house cocok untuk tim, kelas publik cocok untuk individu dan pemilik bisnis.'],
+      ['Berapa biaya pelatihan AI in-house di Indonesia?', 'Di AIU, program in-house berkisar dari Rp 15 juta hingga sekitar Rp 35 juta, tergantung modul, format, dan lokasi. Angka pastinya ada di proposal, yang kami kirim dalam 2 hari kerja.'],
+      ['Berapa lama program pelatihan AI in-house?', 'Mulai dari keynote 1 sampai 2 jam hingga program intensif 2 hari. Workshop setengah hari sekitar 4 jam mengajarkan satu keterampilan untuk satu tim; intensif 1 hari sekitar 6 sampai 7 jam membawa satu departemen ke pemakaian harian.'],
+      ['Berapa jumlah peserta yang bisa ikut?', 'Mulai dari kelompok pimpinan kecil 6 sampai 10 orang hingga town hall 140+ peserta. Sesi intensif dengan praktik langsung paling efektif dengan maksimal 30 peserta.'],
+      ['Apakah peserta perlu kemampuan teknis?', 'Tidak. Sebagian besar modul tidak membutuhkan coding. Latihan memakai tugas yang sudah dikerjakan peserta, seperti laporan, dokumen, spreadsheet, dan pesan pelanggan.'],
+      ['Apakah pelatihan bisa diadakan di luar Jakarta atau online?', 'Bisa. AIU sudah mengadakan program on-site di Jakarta, Tangerang, Bogor, Bandung, Surabaya, Lombok, dan Timika, serta melatih secara online, dalam Bahasa Indonesia atau Inggris.'],
+      ['Tools AI apa yang dipakai dalam pelatihan?', 'Tools yang dipakai atau direncanakan perusahaan Anda, biasanya Claude, ChatGPT, Gemini, atau Microsoft Copilot, ditambah platform otomasi bila diperlukan.'],
+    ],
+  },
+}[lang];
+
+// Articles in this cluster, pillar first in reading order
+const reads = {
+  en: [
+    ['/blog/choosing-an-ai-training-vendor', 'How to choose an AI training vendor for your company'],
+    ['/blog/in-house-ai-training-cost', 'How much does in-house AI training cost in Indonesia?'],
+    ['/blog/in-house-vs-public-ai-training', 'In-house, public class or online course: which AI training fits?'],
+    ['/blog/ai-training-by-department', 'What AI training should cover for each department'],
+    ['/blog/choosing-an-ai-training-format', 'How to choose an AI training format for your company'],
+    ['/blog/before-ai-training-starts', 'What to prepare before your company’s AI training'],
+    ['/blog/why-ai-pilots-stall', 'Why most AI pilots stall, and what makes them stick'],
+  ],
+  id: [
+    ['/id/blog/memilih-vendor-pelatihan-ai', 'Cara memilih vendor pelatihan AI untuk perusahaan'],
+    ['/id/blog/biaya-pelatihan-ai-in-house', 'Berapa biaya pelatihan AI in-house di Indonesia?'],
+    ['/id/blog/pelatihan-ai-in-house-vs-kelas-publik', 'Pelatihan AI in-house, kelas publik, atau kursus online?'],
+    ['/id/blog/materi-pelatihan-ai-per-departemen', 'Materi pelatihan AI untuk setiap departemen'],
+    ['/id/blog/memilih-format-pelatihan-ai', 'Cara memilih format pelatihan AI untuk perusahaan Anda'],
+    ['/id/blog/persiapan-sebelum-pelatihan-ai', 'Apa yang perlu disiapkan sebelum pelatihan AI'],
+    ['/id/blog/mengapa-pilot-ai-mandek', 'Mengapa banyak pilot AI mandek, dan apa yang membuatnya bertahan'],
+  ],
+}[lang];
+const art = (en: string, id: string) => (lang === 'en' ? `/blog/${en}` : `/id/blog/${id}`);
+
+const site = Astro.site!.origin;
+const self = lang === 'en' ? EN_PATH : ID_PATH;
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: C.faq.map((f) => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) };
+const serviceLd = {
+  '@context': 'https://schema.org', '@type': 'Service', '@id': `${new URL(self, site).href}#service`,
+  name: C.label, serviceType: lang === 'en' ? 'In-house corporate AI training' : 'Pelatihan AI in-house untuk perusahaan',
+  description: C.desc, provider: { '@id': `${site}/#org` }, areaServed: { '@type': 'Country', name: 'Indonesia' },
+  availableLanguage: ['Indonesian', 'English'],
+  offers: { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'IDR', minPrice: 15000000, maxPrice: 35000000 } },
+};
+const crumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: u.home, item: new URL(lang === 'en' ? '/' : '/id', site).href },
+  { '@type': 'ListItem', position: 2, name: u.nav.training, item: new URL(r('training', lang), site).href },
+  { '@type': 'ListItem', position: 3, name: C.label, item: new URL(self, site).href },
+] };
+---
+<Base lang={lang} title={C.title} description={C.desc} enPath={EN_PATH} idPath={ID_PATH} jsonld={[serviceLd, faqLd, crumbLd]}>
+  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="training" light={0} tex="stipple" seed={3} tag={{ t: pillars[0].brand, c: pillars[0].color }}>
+    <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
+    <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>
+  </PageHero>
+
+  <section class="sec sec--tight">
+    <div class="wrap">
+      <div class="statrow" style="--cols:4" data-sc-in data-sc-stagger="60">{stats.map((s) => <div><b><Num v={s.n[lang]} /></b><span>{s.l[lang]}</span></div>)}</div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" id="what">
+    <div class="wrap split">
+      <h2 class="d-lg" data-sc-in>{C.whatH}</h2>
+      <div data-sc-in>
+        {C.what.map((p) => <p class="lede">{p}</p>)}
+        <ul class="lines">{C.when.map((x) => <li><i></i><span><b>{x[0]}</b> {x[1]}</span></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--stone" data-light="0" id="formats">
+    <div class="wrap">
+      <div class="head2" data-sc-in><h2 class="d-lg">{C.fmtH}</h2><p>{C.fmtP}</p></div>
+      <div class="cards" style="--cols:4" data-sc-in data-sc-stagger="60">
+        {formats.map((f, i) => <div class="card"><i class="bar-top" style={`background:${fc[i]}`}></i><span class="mono">{f.dur[lang]}</span><h3>{f.t[lang]}</h3><p>{f.d[lang]}</p></div>)}
+      </div>
+      <p class="note"><a class="lnk" href={art('choosing-an-ai-training-format', 'memilih-format-pelatihan-ai')}>{C.fmtLink} →</a></p>
+    </div>
+  </section>
+
+  <section class="sec" id="modules">
+    <div class="wrap split">
+      <div data-sc-in><h2 class="d-lg">{C.modH}</h2><p class="lede" style="margin-top:1rem">{C.modP}</p><p class="note"><a class="lnk" href={art('ai-training-by-department', 'materi-pelatihan-ai-per-departemen')}>{C.modLink} →</a></p></div>
+      <ul class="lines numbered" data-sc-in>{modules.map((m) => <li><i></i><span><b>{m.t[lang]}.</b> {m.d[lang]}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sec sec--stone" id="process">
+    <div class="wrap split">
+      <h2 class="d-lg" data-sc-in>{C.procH}</h2>
+      <ul class="lines numbered" data-sc-in>{C.proc.map((x) => <li><i></i><span><b>{x[0]}</b> {x[1]}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sec" id="cost">
+    <div class="wrap split">
+      <h2 class="d-lg" data-sc-in>{C.costH}</h2>
+      <div data-sc-in>
+        {C.cost.map((p) => <p class="lede">{p}</p>)}
+        <p class="note" style="margin-top:0"><a class="lnk" href={art('in-house-ai-training-cost', 'biaya-pelatihan-ai-in-house')}>{C.costLink} →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--stone" id="vendor">
+    <div class="wrap split">
+      <h2 class="d-lg" data-sc-in>{C.vendH}</h2>
+      <div data-sc-in>
+        <ul class="lines numbered">{C.vend.map((x) => <li><i></i><span><b>{x[0]}</b> {x[1]}</span></li>)}</ul>
+        <p class="note"><a class="lnk" href={art('choosing-an-ai-training-vendor', 'memilih-vendor-pelatihan-ai')}>{C.vendLink} →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="data">
+    <div class="wrap">
+      <h2 class="d-lg" data-sc-in>{C.dataH}</h2>
+      <div class="cards" style="--cols:4" data-sc-in data-sc-stagger="60">
+        {trust.slice(0, 4).map((x, i) => <div class="card"><i class="bar-top" style={`background:${fc[i]}`}></i><h3>{x.t[lang]}</h3><p>{x.d[lang]}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--stone" id="programs">
+    <div class="wrap split">
+      <div data-sc-in><h2 class="d-lg">{C.progH}</h2><p class="note"><a class="lnk" href={`${r('training', lang)}#programs`}>{C.progLink} →</a></p></div>
+      <ul class="lines" data-sc-in>{C.prog.map((x) => <li><i></i><span><b>{x[0]}.</b> {x[1]}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sec" id="where">
+    <div class="wrap split">
+      <h2 class="d-lg" data-sc-in>{C.whereH}</h2>
+      <p class="lede" data-sc-in>{C.where}</p>
+    </div>
+  </section>
+
+  <section class="sec sec--stone" id="industries">
+    <div class="wrap">
+      <h2 class="d-lg" data-sc-in>{C.indH}</h2>
+      <div class="cards" style="--cols:4" data-sc-in data-sc-stagger="50">
+        {industryPages.map((p) => { const c = lang === 'en' ? p.en_ : p.id_; return <a class="card card--link" href={lang === 'en' ? `/industries/${p.en}` : `/id/industri/${p.id}`}><i class="bar-top" style={`background:${p.color}`}></i><h3>{c.label}</h3><p>{c.h1}</p><span class="mono">{lang === 'en' ? 'View page' : 'Lihat halaman'} →</span></a>; })}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="guides">
+    <div class="wrap">
+      <h2 class="d-lg" data-sc-in>{C.readH}</h2>
+      <div class="cards" style="--cols:3" data-sc-in data-sc-stagger="50">
+        {reads.map((x, i) => <a class="card card--link" href={x[0]}><i class="bar-top" style={`background:${fc[i % 4]}`}></i><h3>{x[1]}</h3><span class="mono">{u.readMore} →</span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" id="faq">
+    <div class="wrap">
+      <h2 class="d-lg" data-sc-in>{C.faqH}</h2>
+      <div class="faq">{C.faq.map((f) => <details><summary>{f[0]}</summary><p>{f[1]}</p></details>)}</div>
+    </div>
+  </section>
+
+  <ClientStrip lang={lang} />
+  <CtaBand lang={lang} />
+</Base>
+
+<style>
+  .lnk { color: var(--blue, #2f56d9); text-decoration: underline; text-underline-offset: .2em; }
+  .card--link { text-decoration: none; color: inherit; transition: transform .25s ease, border-color .25s ease; }
+  .card--link:hover { transform: translateY(-2px); border-color: #cfccc3; }
+  .card--link .mono { margin-top: auto; padding-top: .6rem; color: var(--blue, #2f56d9); }
+</style>
