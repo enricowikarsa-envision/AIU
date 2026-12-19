@@ -5,7 +5,7 @@ import '../styles/site.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { type Lang, type RouteKey, routes, WA } from '../i18n/ui';
-import { SOCIAL } from '../data/site';
+import { SOCIAL, EMAIL, team } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -15,12 +15,13 @@ interface Props {
   altPath?: string;          // explicit alternate-language path (blog posts)
   enPath?: string; idPath?: string;
   jsonld?: object[];
+  heroImg?: string;           // preload the top-of-page image (full size on desktop, -800 copy on phones)
   solidNav?: boolean;
   footer?: boolean;
   ogType?: string;
   noindex?: boolean;
 }
-const { lang, title, description, route, jsonld = [], solidNav = true, footer = true, ogType = 'website', noindex = false, ogImage } = Astro.props;
+const { heroImg, lang, title, description, route, jsonld = [], solidNav = true, footer = true, ogType = 'website', noindex = false, ogImage } = Astro.props;
 const site = Astro.site!.origin;
 const enPath = Astro.props.enPath ?? (route ? routes[route].en : '/');
 const idPath = Astro.props.idPath ?? (route ? routes[route].id : '/id');
@@ -32,6 +33,7 @@ const org = {
   '@type': 'ProfessionalService',
   '@id': `${site}/#org`,
   name: 'AIU',
+  alternateName: ['AIU Indonesia', 'AIU Jakarta'],
   slogan: 'AI for You',
   url: site,
   logo: `${site}/assets/aiu-logo.svg`,
@@ -42,6 +44,9 @@ const org = {
   address: { '@type': 'PostalAddress', addressLocality: 'Jakarta', addressCountry: 'ID' },
   contactPoint: { '@type': 'ContactPoint', telephone: '+62-851-4728-0296', contactType: 'sales', availableLanguage: ['Indonesian', 'English'], url: WA },
   knowsLanguage: ['id', 'en'],
+  email: EMAIL,
+  foundingDate: '2025',
+  founder: team.map((m) => ({ '@type': 'Person', name: m.name, jobTitle: m.role.en, sameAs: [...m.links.map((l) => l[1]), ...Object.values(m.social).filter(Boolean)] })),
 };
 const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site}/#website`, url: site, name: 'AIU', inLanguage: lang === 'en' ? 'en' : 'id-ID', publisher: { '@id': `${site}/#org` } };
 ---
@@ -70,6 +75,8 @@ const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest?v=2">
+{heroImg && <link rel="preload" as="image" href={heroImg.replace(/\.webp$/, '-800.webp')} media="(max-width: 860px)" fetchpriority="high">}
+{heroImg && <link rel="preload" as="image" href={heroImg} media="(min-width: 861px)" fetchpriority="high">}
 <link rel="preload" href="/fonts/Geist-Light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/sc/scrollcraft.css">
@@ -101,6 +108,22 @@ if (matchMedia('(max-width: 860px)').matches) {
   [].forEach.call(document.querySelectorAll('canvas[data-bgfx-desktop]'), function (c) { c.parentNode.removeChild(c); });
 }
 ScrollCraft.mount(document.body);
+/* Statues below the top of the page: set their light mask (a CSS mask image, which would
+   otherwise download at once) only when they come within about a screen of view, so the
+   first screen loads first. See Lit.astro. */
+(function () {
+  var els = [].slice.call(document.querySelectorAll('.lit[data-mask]'));
+  function set(el) {
+    el.style.setProperty('--src', "url('" + el.getAttribute('data-mask') + "')");
+    el.style.setProperty('--src-sm', "url('" + el.getAttribute('data-mask-sm') + "')");
+    el.removeAttribute('data-mask'); el.removeAttribute('data-mask-sm');
+  }
+  if (!('IntersectionObserver' in window)) { els.forEach(set); return; }
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); set(e.target); } });
+  }, { rootMargin: '100% 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
 /* Nav: drawer and scrolled state */
 (function () {
   var bar = document.querySelector('.bar'), drawer = document.getElementById('drawer');

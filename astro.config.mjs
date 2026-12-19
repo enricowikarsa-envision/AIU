@@ -14,6 +14,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      lastmod: new Date(),
       i18n: { defaultLocale: 'en', locales: { en: 'en', id: 'id-ID' } },
     }),
   ],
