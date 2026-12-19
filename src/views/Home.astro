@@ -377,6 +377,21 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
     score.setAttribute('data-light', p);
   }
   inputs.forEach(function (i) { i.addEventListener('input', rate); }); rate();
+  // Phones: push the statue and its glass frame down until both start below the
+  // hero buttons, measured on the real page (text wrap and the phone's visible
+  // height differ). Scrolling lifts them back into place as the text fades.
+  var mqPhone = matchMedia('(max-width: 860px)'), stageEl = hero.querySelector('.hero__stage');
+  function heroClear() {
+    if (!mqPhone.matches) { stageEl.style.removeProperty('--h-clear'); return; }
+    var sub = hero.querySelector('.h-sub'), row = sub.querySelector('.row'), fr = hero.querySelector('.h-frame'), sj = hero.querySelector('.h-subject');
+    var rowBottom = sub.offsetTop + row.offsetTop + row.offsetHeight;
+    var artTop = Math.min(fr.offsetTop, sj.offsetTop + sj.offsetHeight * 0.05);
+    var gap = 28;
+    stageEl.style.setProperty('--h-clear', Math.max(0, Math.ceil(rowBottom + gap - artTop)) + 'px');
+  }
+  heroClear();
+  addEventListener('resize', heroClear);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(heroClear);
   function frame() {
     var hp = prog(hero);
     hero.style.setProperty('--push', ss(0.12, 0.62, hp).toFixed(4));
