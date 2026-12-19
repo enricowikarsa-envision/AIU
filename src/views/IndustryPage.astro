@@ -1,0 +1,149 @@
+---
+// One dedicated industry page (insurance, legal, retail, automotive). Content in src/data/industryPages.ts.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ClientStrip from '../components/ClientStrip.astro';
+import { t, r, wa, type Lang } from '../i18n/ui';
+import { COLORS } from '../data/site';
+import { industryPages } from '../data/industryPages';
+
+const { lang, k } = Astro.props as { lang: Lang; k: string };
+const u = t(lang);
+const page = industryPages.find((p) => p.key === k)!;
+const C = lang === 'en' ? page.en_ : page.id_;
+const EN_PATH = `/industries/${page.en}`;
+const ID_PATH = `/id/industri/${page.id}`;
+const self = lang === 'en' ? EN_PATH : ID_PATH;
+const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
+const L = {
+  en: { all: 'All industries', pillar: 'In-house AI training', guides: 'Plan your program', startL: 'Recommended start' },
+  id: { all: 'Semua industri', pillar: 'Pelatihan AI in-house', guides: 'Rencanakan program Anda', startL: 'Rekomendasi awal' },
+}[lang];
+const pillarHref = lang === 'en' ? '/in-house-ai-training' : '/id/pelatihan-ai-in-house';
+const site = Astro.site!.origin;
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: C.faq.map((f) => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) };
+const serviceLd = { '@context': 'https://schema.org', '@type': 'Service', name: C.title.split(' | ')[0], description: C.desc, provider: { '@id': `${site}/#org` }, areaServed: { '@type': 'Country', name: 'Indonesia' }, audience: { '@type': 'BusinessAudience', name: C.label } };
+const crumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: u.home, item: new URL(lang === 'en' ? '/' : '/id', site).href },
+  { '@type': 'ListItem', position: 2, name: u.nav.industries, item: new URL(r('industries', lang), site).href },
+  { '@type': 'ListItem', position: 3, name: C.label, item: new URL(self, site).href },
+] };
+---
+<Base lang={lang} title={C.title} description={C.desc} route="industries" enPath={EN_PATH} idPath={ID_PATH} jsonld={[serviceLd, faqLd, crumbLd]}>
+  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue={page.statue} light={0} tex="dotgrid" seed={5}>
+    <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
+    <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>
+  </PageHero>
+
+  <section class="sec" id="intro">
+    <div class="wrap split">
+      <h2 class="d-lg" data-sc-in>{C.introH}</h2>
+      <div data-sc-in>{C.intro.map((p) => <p class="lede">{p}</p>)}</div>
+    </div>
+  </section>
+
+  {C.photos.length > 0 && (
+    <section class="sec" style="padding-top:0">
+      <div class="wrap">
+        <div class:list={['igal', `igal--${Math.min(C.photos.length, 3)}`]} data-sc-in data-sc-stagger="60">
+          {C.photos.map((ph) => <figure><img src={ph.src} width={ph.w} height={ph.h} alt={ph.alt} loading="lazy" decoding="async" /><figcaption class="mono">{ph.cap}</figcaption></figure>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="sec sec--stone">
+    <div class="wrap split">
+      <h2 class="d-lg" data-sc-in>{C.painH}</h2>
+      <ul class="lines" data-sc-in>{C.pain.map((x) => <li><i style={`background:${page.color}`}></i><span>{x}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sec" id="program">
+    <div class="wrap split">
+      <div data-sc-in><h2 class="d-lg">{C.stepsH}</h2>{C.stepsP && <p class="lede" style="margin-top:1rem">{C.stepsP}</p>}</div>
+      <ul class="lines numbered" data-sc-in>{C.steps.map((x) => <li><i></i><span><b>{x[0]}</b> {x[1]}</span></li>)}</ul>
+    </div>
+  </section>
+
+  {C.format && (
+    <section class="sec sec--stone" id="format">
+      <div class="wrap">
+        <h2 class="d-lg" data-sc-in>{C.formatH}</h2>
+        <div class="cards" style="--cols:3" data-sc-in data-sc-stagger="60">
+          {C.format.map((x, i) => <div class="card"><i class="bar-top" style={`background:${fc[i % 4]}`}></i><h3>{x[0]}</h3><p>{x[1]}</p></div>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {C.groups && (
+    <section class="sec sec--stone" id="teams">
+      <div class="wrap">
+        <div class="head2" data-sc-in><h2 class="d-lg">{C.groupsH}</h2><p>{C.groupsP}</p></div>
+        <div class="cards" style="--cols:2" data-sc-in data-sc-stagger="60">
+          {C.groups.map((g, i) => (
+            <div class="card">
+              <i class="bar-top" style={`background:${fc[i % 4]}`}></i>
+              <h3>{g.t}</h3>
+              {g.built && <p>{g.built}</p>}
+              <ul class="igrp">{g.uses.map((x) => <li>{x}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="sec" id="programs">
+    <div class="wrap">
+      <h2 class="d-lg" data-sc-in>{C.sessH}</h2>
+      <div class="cards" style={`--cols:${Math.min(C.sess.length, 3)}`} data-sc-in data-sc-stagger="60">
+        {C.sess.map((s, i) => <div class="card"><i class="bar-top" style={`background:${fc[i % 4]}`}></i><span class="mono">{s.meta}</span><h3>{s.who}</h3><p><b>{s.t}.</b> {s.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--stone">
+    <div class="wrap split">
+      <h2 class="d-lg" data-sc-in>{C.rulesH}</h2>
+      <ul class="lines" data-sc-in>{C.rules.map((x) => <li><i style={`background:${page.color}`}></i><span><b>{x[0]}</b> {x[1]}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <h2 class="d-lg" data-sc-in>{C.startH}</h2>
+      <div data-sc-in>
+        <p class="lede">{C.start}</p>
+        <p class="note" style="margin-top:0"><a class="lnk" href={pillarHref}>{L.pillar} →</a> &nbsp; <a class="lnk" href={r('industries', lang)}>{L.all} →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" id="faq">
+    <div class="wrap">
+      <h2 class="d-lg" data-sc-in>{C.faqH}</h2>
+      <div class="faq">{C.faq.map((f) => <details><summary>{f[0]}</summary><p>{f[1]}</p></details>)}</div>
+    </div>
+  </section>
+
+  <ClientStrip lang={lang} />
+  <CtaBand lang={lang} />
+</Base>
+
+<style>
+  .lnk { color: var(--blue, #2f56d9); text-decoration: underline; text-underline-offset: .2em; }
+  .igal { display: grid; gap: 1rem; }
+  .igal--1 { grid-template-columns: minmax(0, 1fr); }
+  .igal--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .igal--3 { grid-template-columns: 1.4fr 1fr 1fr; }
+  .igal figure { margin: 0; }
+  .igal img { display: block; width: 100%; height: clamp(220px, 30vw, 420px); object-fit: cover; border-radius: 18px; }
+  .igal--1 img { height: clamp(240px, 40vw, 520px); }
+  .igal figcaption { margin-top: .6rem; font-size: .72rem; color: var(--sc-ink-soft, #6b6a64); }
+  @media (max-width: 760px) { .igal--2, .igal--3 { grid-template-columns: minmax(0, 1fr); } }
+  .igrp { margin: .4rem 0 0; padding-left: 1.1rem; color: var(--sc-ink-soft, #55544e); font-size: .95rem; line-height: 1.55; }
+  .igrp li + li { margin-top: .25rem; }
+</style>

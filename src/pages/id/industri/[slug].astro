@@ -1,0 +1,9 @@
+---
+import V from '../../../views/IndustryPage.astro';
+import { industryPages } from '../../../data/industryPages';
+export function getStaticPaths() {
+  return industryPages.map((p) => ({ params: { slug: p.id }, props: { k: p.key } }));
+}
+const { k } = Astro.props;
+---
+<V lang="id" k={k} />
