@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Lit from '../components/Lit.astro';
 import Logo from '../components/Logo.astro';
 import { t, r, wa, WA, WA_DISPLAY, type Lang } from '../i18n/ui';
-import { pillars, stages, levels, industries, principles, team, faqCore, stats, statsNote, ownership } from '../data/site';
+import { statues, pillars, stages, levels, industries, principles, team, faqCore, stats, statsNote, ownership } from '../data/site';
 import LogoMarquee from '../components/LogoMarquee.astro';
 import Testimonials from '../components/Testimonials.astro';
 import { icon, INDUSTRY_ICONS } from '../data/icons';
@@ -12,10 +12,10 @@ const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
 const C = {
   en: {
-    title: 'AIU · AI that works inside your business',
+    title: 'AIU · Corporate AI training and implementation in Indonesia',
     desc: 'AIU trains your teams, builds the AI systems they run, and stays until it works in production. Forward Deployed AI for Indonesian companies.',
     h1: ['AI that works', 'inside your business.'],
-    sub: 'We train your people, build the systems they run, and stay until it works in production.', subFda: 'Forward Deployed AI', subEnd: ' for Indonesian companies.',
+    sub: 'Corporate AI training and implementation for Indonesian companies. We train your people, build the systems they run, and stay until it works in production.', subHow: 'How we work:', subFda: 'Forward Deployed AI',
     score: 'Check your AI score',
     beatH: 'Not a workshop that ends on Friday.',
     beatP: 'We sit inside your team, map the work, build the system, and stay through adoption. Content, operations and growth.',
@@ -54,10 +54,10 @@ const C = {
     reasonMsg: 'Hi AIU, ',
   },
   id: {
-    title: 'AIU · AI yang benar-benar berjalan di bisnis Anda',
+    title: 'AIU · Pelatihan AI perusahaan dan implementasi AI di Indonesia',
     desc: 'AIU melatih tim Anda, membangun sistem AI yang mereka jalankan, dan mendampingi sampai benar-benar berjalan. Forward Deployed AI untuk perusahaan Indonesia.',
     h1: ['AI yang bekerja', 'di dalam bisnis Anda.'],
-    sub: 'Kami melatih tim Anda, membangun sistem yang mereka jalankan, dan mendampingi sampai benar-benar berjalan.', subFda: 'Forward Deployed AI', subEnd: ' untuk perusahaan Indonesia.',
+    sub: 'Pelatihan dan implementasi AI untuk perusahaan Indonesia. Kami melatih tim Anda, membangun sistem yang mereka jalankan, dan mendampingi sampai benar-benar berjalan.', subHow: 'Cara kerja kami:', subFda: 'Forward Deployed AI',
     score: 'Cek skor AI Anda',
     beatH: 'Bukan workshop yang selesai hari Jumat.',
     beatP: 'Kami bekerja di dalam tim Anda, memetakan pekerjaan, membangun sistemnya, dan mendampingi sampai diadopsi. Konten, operasional, dan pertumbuhan.',
@@ -102,7 +102,7 @@ const faqs: [string, string][] = [fc[4], fx[0], fx[1], fc[0], fc[1], fx[2], fc[2
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) };
 const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.startAt, names: nameNames, msg: C.scoreMsg, wa: WA };
 ---
-<Base lang={lang} title={C.title} description={C.desc} route="home" solidNav={false} jsonld={[faqLd]}>
+<Base lang={lang} title={C.title} description={C.desc} route="home" solidNav={false} jsonld={[faqLd]} heroImg={statues.hero.src}>
 <!-- 1 · HERO: pin + five planes. The peak. -->
 <section id="hero" data-sc-act="pin" data-sc-span="3.2" data-sc-span-sm="2.2" data-sc-drift="#f4f3ef" data-light="0" data-bgfx-heal>
   <div data-sc-stage class="hero__stage">
@@ -121,7 +121,8 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
     <div class="h-haze" aria-hidden="true"></div>
     <div class="h-sub">
       <span class="mono h-tag">AIU · AI for You</span>
-      <p>{C.sub} <a class="h-sub__fda" href={`${r('about', lang)}#forward-deployed`}>{C.subFda}</a>{C.subEnd}</p>
+      <p>{C.sub}</p>
+      <p class="h-sub__how">{C.subHow} <a class="h-sub__fda" href={`${r('about', lang)}#forward-deployed`}>{C.subFda}</a></p>
       <div class="row">
         <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
         <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>
@@ -148,7 +149,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
       {stats.map((st) => { const m = st.n[lang].match(/^([\d.,]+)(.*)$/); return <div class="proof__item"><span class="proof__n">{m && !m[1].includes('.') ? <span data-sc-count={`0 ${m[1]}`}>{m[1]}</span> : <span>{m ? m[1] : st.n[lang]}</span>}{m ? m[2] : ''}</span><span class="proof__l">{st.l[lang]}</span></div>; })}
     </div>
     <p class="proof__note">{statsNote[lang]}</p>
-    <LogoMarquee label={C.clientsLabel} class="mq--home" />
+    <LogoMarquee label={C.clientsLabel} class="mq--home" lang={lang} />
   </div>
 </section>
 
