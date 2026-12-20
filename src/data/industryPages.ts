@@ -234,7 +234,7 @@ export const industryPages: IndustryPage[] = [
     key: 'retail', en: 'retail', id: 'ritel', color: COLORS.amber, statue: 'automation',
     en_: {
       title: 'AI training for retail companies in Indonesia | AIU',
-      desc: 'AI training for retail teams in finance, procurement and merchandising, creative and IT. At MDS Retailing (Matahari), all 12 teams built a working app from their own SOPs in 2 days.',
+      desc: 'AI training for retail teams in finance, procurement and merchandising, creative and IT. At MDS Retailing (Matahari), 30 participants across seven functions built 12 working prototypes in two days, using fictional data.',
       label: 'Retail and consumer',
       h1: 'AI training for retail teams that turns SOPs into working tools.',
       lede: 'Retail runs on many teams with many documents. We train each team on its own work, so finance, procurement, merchandising and creative leave with tools they built themselves.',
@@ -244,7 +244,7 @@ export const industryPages: IndustryPage[] = [
       ],
       introH: 'From users to builders',
       intro: [
-        'At MDS Retailing (Matahari), with Belajarlagi, 30 managers from Finance, Sales, Merchandising, Procurement, Consignment, Creative and HR spent 2 days turning their own SOPs into AI skills and agentic workflows. All 12 groups shipped a working app.',
+        'At MDS Retailing (Matahari), with Belajarlagi, 30 managers from Finance, Sales, Merchandising, Procurement, Consignment, Creative and HR spent 2 days turning their own SOPs into AI skills and agentic workflows. The groups built 12 working prototypes using fictional data.',
         'The exercises used SOPs and made-up data in the same format as real documents, so the apps are prototypes: thresholds need adjusting before production use. The workflows and the problems they solve are real.',
       ],
       painH: 'What slows retail teams down',
@@ -267,7 +267,7 @@ export const industryPages: IndustryPage[] = [
       ],
       sessH: 'A recent retail program',
       sess: [
-        { who: 'MDS Retailing (Matahari) · with Belajarlagi', t: 'From Users to Builders: Vibe Coding and Agentic Workflows', meta: 'On-site · 2 days · 30 participants · Dec 2026', d: 'Part of the AI Transformation for Leaders and Finance program. All 12 groups shipped a working app.' },
+        { who: 'MDS Retailing (Matahari) · with Belajarlagi', t: 'From Users to Builders: Vibe Coding and Agentic Workflows', meta: 'On-site · 2 days · 30 participants · Dec 2026', d: 'Part of the AI Transformation for Leaders and Finance program. The groups built 12 working prototypes using fictional data.' },
       ],
       rulesH: 'People stay in control',
       rules: [
@@ -279,7 +279,7 @@ export const industryPages: IndustryPage[] = [
       start: 'A 2-day build program where each team ships a working tool from one of its own SOPs.',
       faqH: 'Retail AI training FAQ',
       faq: [
-        ['Can non-technical retail teams build their own tools?', 'Yes. At MDS Retailing, 30 managers from seven functions built 12 working apps in 2 days without writing code, starting from their own SOPs.'],
+        ['Can non-technical retail teams build their own tools?', 'Yes. At MDS Retailing, 30 participants across seven functions built 12 working prototypes in two days, using their own SOPs and fictional data.'],
         ['Which teams should join a retail AI program?', 'Teams with repeated, document-heavy work benefit first: finance, procurement, merchandising and consignment. Creative teams join for content, and IT for tool choice and review.'],
         ['Are the apps ready for production?', 'They are working prototypes built on made-up data in the format of real documents. Moving one into daily use means adjusting thresholds, connecting real data with the right access, and review by IT, which AIU can help implement.'],
         ['What did participants say?', 'Finance analysts Dita and Devita: “We really loved the AI training. It helps us solve our daily bottlenecks so we can be more productive, with less repetitive and time-consuming work.”'],
@@ -287,7 +287,7 @@ export const industryPages: IndustryPage[] = [
     },
     id_: {
       title: 'Pelatihan AI untuk perusahaan ritel di Indonesia | AIU',
-      desc: 'Pelatihan AI untuk tim ritel di finance, procurement dan merchandising, kreatif, serta IT. Di MDS Retailing (Matahari), ke-12 tim membuat aplikasi yang berfungsi dari SOP mereka sendiri dalam 2 hari.',
+      desc: 'Pelatihan AI untuk tim ritel di finance, procurement dan merchandising, kreatif, serta IT. Di MDS Retailing (Matahari), 30 peserta dari tujuh fungsi membuat 12 prototipe yang berfungsi dalam dua hari dengan data fiktif.',
       label: 'Ritel dan consumer',
       h1: 'Pelatihan AI untuk tim ritel yang mengubah SOP menjadi tools yang berfungsi.',
       lede: 'Ritel dijalankan banyak tim dengan banyak dokumen. Kami melatih setiap tim dengan pekerjaannya sendiri, sehingga finance, procurement, merchandising, dan kreatif pulang membawa tools yang mereka buat sendiri.',
@@ -297,7 +297,7 @@ export const industryPages: IndustryPage[] = [
       ],
       introH: 'Dari pengguna menjadi pembuat',
       intro: [
-        'Di MDS Retailing (Matahari), bersama Belajarlagi, 30 manager dari Finance, Sales, Merchandising, Procurement, Consignment, Creative, dan HR selama 2 hari mengubah SOP mereka sendiri menjadi AI skill dan alur kerja agentik. Ke-12 kelompok berhasil membuat aplikasi yang berfungsi.',
+        'Di MDS Retailing (Matahari), bersama Belajarlagi, 30 manager dari Finance, Sales, Merchandising, Procurement, Consignment, Creative, dan HR selama 2 hari mengubah SOP mereka sendiri menjadi AI skill dan alur kerja agentik. Tim menghasilkan 12 prototipe yang berfungsi dengan data fiktif.',
         'Latihan memakai SOP dan data fiktif dengan format seperti dokumen asli, sehingga aplikasinya berupa prototipe: ambang angka perlu disesuaikan sebelum dipakai di produksi. Alur kerja dan masalah yang diselesaikan nyata.',
       ],
       painH: 'Yang memperlambat tim ritel',
@@ -320,7 +320,7 @@ export const industryPages: IndustryPage[] = [
       ],
       sessH: 'Program ritel terbaru',
       sess: [
-        { who: 'MDS Retailing (Matahari) · bersama Belajarlagi', t: 'From Users to Builders: Vibe Coding and Agentic Workflows', meta: 'On-site · 2 hari · 30 peserta · Des 2026', d: 'Bagian dari program AI Transformation for Leaders and Finance. Ke-12 kelompok berhasil membuat aplikasi yang berfungsi.' },
+        { who: 'MDS Retailing (Matahari) · bersama Belajarlagi', t: 'From Users to Builders: Vibe Coding and Agentic Workflows', meta: 'On-site · 2 hari · 30 peserta · Des 2026', d: 'Bagian dari program AI Transformation for Leaders and Finance. Tim menghasilkan 12 prototipe yang berfungsi dengan data fiktif.' },
       ],
       rulesH: 'Manusia tetap memegang kendali',
       rules: [
@@ -332,7 +332,7 @@ export const industryPages: IndustryPage[] = [
       start: 'Program 2 hari di mana setiap tim menyelesaikan satu tool yang berfungsi dari salah satu SOP-nya sendiri.',
       faqH: 'FAQ pelatihan AI untuk ritel',
       faq: [
-        ['Apakah tim ritel non-teknis bisa membuat tools sendiri?', 'Bisa. Di MDS Retailing, 30 manager dari tujuh fungsi membuat 12 aplikasi yang berfungsi dalam 2 hari tanpa menulis kode, berangkat dari SOP mereka sendiri.'],
+        ['Apakah tim ritel non-teknis bisa membuat tools sendiri?', 'Bisa. Di MDS Retailing, 30 peserta dari tujuh fungsi membuat 12 prototipe yang berfungsi dalam dua hari, menggunakan SOP mereka sendiri dan data fiktif.'],
         ['Tim mana yang sebaiknya ikut program AI ritel?', 'Tim dengan pekerjaan berulang yang penuh dokumen paling cepat merasakan manfaatnya: finance, procurement, merchandising, dan consignment. Tim kreatif ikut untuk konten, dan IT untuk pemilihan tools dan review.'],
         ['Apakah aplikasinya siap dipakai di produksi?', 'Aplikasinya berupa prototipe yang berfungsi, dibangun dengan data fiktif berformat dokumen asli. Untuk dipakai harian, ambang angka perlu disesuaikan, data asli dihubungkan dengan akses yang tepat, dan direview IT. AIU bisa membantu implementasinya.'],
         ['Apa kata peserta?', 'Finance Analyst Dita dan Devita: “Suka banget dengan training AI yang dibawakan, dan ini bisa bantu solve daily bottleneck kita agar lebih produktif, reducing pekerjaan repetitif dan time consuming.”'],
