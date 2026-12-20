@@ -378,7 +378,7 @@ export const industryPages: IndustryPage[] = [
       ],
       sessH: 'Proof from the industry',
       sess: [
-        { who: 'Dokter Mobil', t: 'AI for content and internal reporting', meta: 'Consultation program · about 3 months · hybrid', d: 'Marketing use cases for creating content, and operational use cases that streamline internal reporting. Daily sales data is processed automatically, repeat customers are tagged as members, and the recap report lands in Google Drive every day.' },
+        { who: 'Dokter Mobil', t: 'AI for content and internal reporting', meta: 'Consultation program · about 3 months · hybrid', d: 'With AI, the Dokter Mobil team saved an estimated 40–50 hours per month across its content workflow, from planning to production. Separately, AIU helped streamline internal reporting. Daily sales data is processed automatically, repeat customers are tagged as members, and the recap report lands in Google Drive every day.' },
         { who: 'Fathan Mobil Sunter', t: 'Consultation', meta: 'One session', d: '“Honestly, I was skeptical at first because the rate is above average. After just one consultation, I’d learned so much, and even got results with a direct impact on the business.” Indika, Fathan Mobil Sunter.' },
       ],
       rulesH: 'How we keep it practical',
@@ -430,7 +430,7 @@ export const industryPages: IndustryPage[] = [
       ],
       sessH: 'Bukti dari industri',
       sess: [
-        { who: 'Dokter Mobil', t: 'AI untuk konten dan pelaporan internal', meta: 'Program konsultasi · sekitar 3 bulan · hybrid', d: 'Use case marketing untuk membuat konten, dan use case operasional untuk merapikan pelaporan internal. Data penjualan harian diolah otomatis, pelanggan yang kembali ditandai sebagai member, dan laporan rekap masuk ke Google Drive setiap hari.' },
+        { who: 'Dokter Mobil', t: 'AI untuk konten dan pelaporan internal', meta: 'Program konsultasi · sekitar 3 bulan · hybrid', d: 'Dengan AI, tim Dokter Mobil menghemat sekitar 40–50 jam per bulan dalam alur kerja konten, dari perencanaan hingga produksi. Secara terpisah, AIU membantu merapikan pelaporan internal. Data penjualan harian diolah otomatis, pelanggan yang kembali ditandai sebagai member, dan laporan rekap masuk ke Google Drive setiap hari.' },
         { who: 'Fathan Mobil Sunter', t: 'Konsultasi', meta: 'Satu sesi', d: '“Jujur, awalnya saya skeptis karena tarifnya di atas rata-rata. Setelah satu kali konsultasi, saya belajar banyak, bahkan langsung dapat hasil yang berdampak ke bisnis.” Indika, Fathan Mobil Sunter.' },
       ],
       rulesH: 'Cara kami menjaganya tetap praktis',
