@@ -8,6 +8,7 @@ type Pair = [string, string];
 export type IndustryCopy = {
   title: string; desc: string; label: string; h1: string; lede: string;
   photos: { src: string; w: number; h: number; alt: string; cap: string }[];
+  agenda?: { src: string; alt: string; cap: string; link: string };
   introH: string; intro: string[];
   painH: string; pain: string[];
   stepsH: string; stepsP?: string; steps: Pair[];
@@ -350,6 +351,7 @@ export const industryPages: IndustryPage[] = [
       h1: 'AI for automotive services, from the marketing desk to the workshop floor.',
       lede: 'Car service is hands-on, offline work, and that is exactly why AI fits: the content that brings customers in and the reporting that keeps the business running can largely run on their own.',
       photos: [],
+      agenda: { src: P + 'dokter-mobil-august-2026-agenda.jpg', alt: 'AIU and DOMO August 2026 agenda: four planned sessions on SEO and GEO practice, AI video creation, and evaluation', cap: 'Consulting program agenda excerpt · August 2026', link: 'View full-size agenda' },
       introH: 'A traditional industry with more AI use cases than it thinks',
       intro: [
         'Workshops and car services rarely see themselves as AI businesses. The work happens on the floor, with tools and cars, not on screens. But around that work sit two heavy jobs that AI handles well: marketing content, and the daily reporting that tells the owner how the business is doing.',
@@ -401,6 +403,7 @@ export const industryPages: IndustryPage[] = [
       h1: 'AI untuk layanan otomotif, dari meja marketing sampai lantai bengkel.',
       lede: 'Layanan mobil adalah pekerjaan offline yang serba manual, dan justru karena itu AI cocok: konten yang mendatangkan pelanggan dan laporan yang menjaga bisnis tetap berjalan sebagian besar bisa berjalan sendiri.',
       photos: [],
+      agenda: { src: P + 'dokter-mobil-august-2026-agenda.jpg', alt: 'Agenda AIU dan DOMO Agustus 2026: empat sesi yang dijadwalkan mencakup praktik SEO dan GEO, pembuatan video AI, dan evaluasi', cap: 'Cuplikan agenda pendampingan · Agustus 2026', link: 'Lihat agenda ukuran penuh' },
       introH: 'Industri tradisional dengan lebih banyak peluang AI dari yang dikira',
       intro: [
         'Bengkel dan layanan mobil jarang melihat dirinya sebagai bisnis yang butuh AI. Pekerjaannya ada di lantai bengkel, dengan alat dan mobil, bukan di layar. Tetapi di sekitar pekerjaan itu ada dua tugas berat yang cocok untuk AI: konten marketing, dan laporan harian yang memberi tahu pemilik bagaimana kondisi bisnisnya.',

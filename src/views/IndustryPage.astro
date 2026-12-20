@@ -65,6 +65,16 @@ const crumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', i
       <div data-sc-in><h2 class="d-lg">{C.stepsH}</h2>{C.stepsP && <p class="lede" style="margin-top:1rem">{C.stepsP}</p>}</div>
       <ul class="lines numbered" data-sc-in>{C.steps.map((x) => <li><i></i><span><b>{x[0]}</b> {x[1]}</span></li>)}</ul>
     </div>
+    {C.agenda && (
+      <div class="wrap">
+        <figure class="program-agenda">
+          <a href={C.agenda.src} aria-label={C.agenda.link}>
+            <img src={C.agenda.src} width="1600" height="900" alt={C.agenda.alt} loading="lazy" decoding="async" />
+          </a>
+          <figcaption><span>{C.agenda.cap}</span> <a href={C.agenda.src}>{C.agenda.link}</a></figcaption>
+        </figure>
+      </div>
+    )}
   </section>
 
   {C.format && (
@@ -139,6 +149,10 @@ const crumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', i
   .igal--1 { grid-template-columns: minmax(0, 1fr); }
   .igal--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .igal--3 { grid-template-columns: 1.4fr 1fr 1fr; }
+  .program-agenda { margin: 2.5rem 0 0; max-width: 58rem; }
+  .program-agenda img { display: block; width: 100%; height: auto; border-radius: 18px; }
+  .program-agenda figcaption { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-top: .75rem; font-size: .875rem; }
+  .program-agenda figcaption a { text-decoration: underline; }
   .igal figure { margin: 0; }
   .igal img { display: block; width: 100%; height: clamp(220px, 30vw, 420px); object-fit: cover; border-radius: 18px; }
   .igal--1 img { height: clamp(240px, 40vw, 520px); }
