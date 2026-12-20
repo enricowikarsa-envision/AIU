@@ -240,7 +240,7 @@ export const industryPages: IndustryPage[] = [
       lede: 'Retail runs on many teams with many documents. We train each team on its own work, so finance, procurement, merchandising and creative leave with tools they built themselves.',
       photos: [
         { src: '/assets/programs/mds-retailing.webp', w: 1400, h: 788, alt: 'MDS Retailing participants working in groups during the 2-day program', cap: 'MDS Retailing (Matahari), December 2026' },
-        { src: P + 'retail-mds-room.webp', w: 1000, h: 562, alt: 'The AI Transformation session room at MDS Retailing, with participants at group tables', cap: 'AI Transformation for Leaders and Finance, MDS Retailing' },
+        { src: P + 'retail-mds-side.webp', w: 1000, h: 750, alt: 'Side view of participants working during the AI Transformation workshop at MDS Retailing', cap: 'AI Transformation for Leaders and Finance, MDS Retailing' },
       ],
       introH: 'From users to builders',
       intro: [
@@ -293,7 +293,7 @@ export const industryPages: IndustryPage[] = [
       lede: 'Ritel dijalankan banyak tim dengan banyak dokumen. Kami melatih setiap tim dengan pekerjaannya sendiri, sehingga finance, procurement, merchandising, dan kreatif pulang membawa tools yang mereka buat sendiri.',
       photos: [
         { src: '/assets/programs/mds-retailing.webp', w: 1400, h: 788, alt: 'Peserta MDS Retailing bekerja dalam kelompok selama program 2 hari', cap: 'MDS Retailing (Matahari), Desember 2026' },
-        { src: P + 'retail-mds-room.webp', w: 1000, h: 562, alt: 'Ruang sesi AI Transformation di MDS Retailing, peserta duduk per kelompok', cap: 'AI Transformation for Leaders and Finance, MDS Retailing' },
+        { src: P + 'retail-mds-side.webp', w: 1000, h: 750, alt: 'Peserta workshop AI Transformation di MDS Retailing, difoto dari sudut samping', cap: 'AI Transformation for Leaders and Finance, MDS Retailing' },
       ],
       introH: 'Dari pengguna menjadi pembuat',
       intro: [
