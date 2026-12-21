@@ -459,4 +459,4 @@ export const industryHref = (key: string, lang: 'en' | 'id'): string | null => {
 };
 // Clients whose work is told on an industry page: logo file -> industry key, and proof name -> industry key.
 export const CASE_LOGOS: Record<string, string> = { 'dokter-mobil.webp': 'automotive', 'ahp.webp': 'legal', 'mds-retailing.webp': 'retail', 'one-vision.webp': 'insurance' };
-export const CASE_NAMES: Record<string, string> = { 'Dokter Mobil': 'automotive', 'Assegaf Hamzah & Partners': 'legal', 'MDS Retailing (Matahari)': 'retail' };
+export const CASE_NAMES: Record<string, string> = { 'Dokter Mobil': 'automotive', 'Assegaf Hamzah & Partners': 'legal', 'MDS Retailing (Matahari)': 'retail', 'Manulife agencies (Allstar Miracle, One Vision, Team Gaspol)': 'insurance', 'Agensi Manulife (Allstar Miracle, One Vision, Team Gaspol)': 'insurance' };
