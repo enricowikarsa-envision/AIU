@@ -202,7 +202,7 @@ export const programs = [
     tag: { en: 'Ranked No. 1 in Hukumonline’s Top 100 Indonesian Law Firms 2026', id: 'Peringkat 1 di Hukumonline Top 100 Indonesian Law Firms 2026' },
     t: { en: 'AI for Legal Professionals', id: 'AI untuk Profesional Hukum' },
     d: { en: 'Hands-on Claude training for the Real Estate Practice Group: legal research, contract review, drafting, verifying AI output and advanced workflows.', id: 'Pelatihan Claude langsung praktik untuk Real Estate Practice Group: riset hukum, review kontrak, drafting, verifikasi hasil AI, dan alur kerja lanjutan.' },
-    out: { en: 'An AI playbook for the Real Estate Practice Group, plus an LLM Council skill', id: 'AI playbook untuk Real Estate Practice Group, ditambah skill LLM Council' },
+    out: { en: 'An AI playbook for the Real Estate Practice Group, plus an LLM Council skill as an extra verification layer', id: 'AI playbook untuk Real Estate Practice Group, ditambah skill LLM Council sebagai lapisan verifikasi tambahan' },
     meta: { en: ['Off-site, Lombok', '4 hours', '22+ participants', 'Nov 2026'], id: ['Off-site, Lombok', '4 jam', '22+ peserta', 'Nov 2026'] },
     alt: { en: 'Lawyers from Assegaf Hamzah & Partners in an AIU workshop room in Lombok', id: 'Para lawyer Assegaf Hamzah & Partners di ruang workshop AIU di Lombok' } },
   { c: 'PT Pertamina (Persero) · Asset Infrastructure', photo: '/assets/programs/pertamina.webp', w: 1400, h: 935, pos: '50% 50%', color: COLORS.green,
