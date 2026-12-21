@@ -40,7 +40,7 @@ Pelatihan in-house tepat ketika:
 - perusahaan sudah atau akan menetapkan tools AI resmi
 - peserta cukup banyak sehingga satu program untuk tim lebih efisien
 
-Contohnya, di MDS Retailing (Matahari), 30 peserta mengubah SOP tim mereka sendiri menjadi aplikasi dalam program 2 hari, dan ke-12 tim berhasil membuat aplikasi yang berfungsi. Latihan seperti ini hanya bisa dilakukan in-house, karena memakai alur kerja internal perusahaan.
+Contohnya, di MDS Retailing (Matahari), 30 peserta mengubah SOP tim mereka sendiri menjadi prototipe dalam program 2 hari, dan ke-12 tim berhasil membuat prototipe yang berfungsi. Latihan seperti ini hanya bisa dilakukan in-house, karena memakai alur kerja internal perusahaan.
 
 ## Kapan kelas publik lebih cocok?
 

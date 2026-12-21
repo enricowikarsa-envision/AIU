@@ -6,7 +6,7 @@ Name: AIU (tagline "AI for You"), formerly AI University & Agency (renamed Decem
 
 Key facts (updated December 2026): 300+ companies trained and advised; 1,000+ professionals trained; 59+ sessions; 7 cities across Indonesia. Founding partners: Edward Santoso, Enrico Wikarsa, Kristian Ekachandra, Rizki Malik. Training proposals within 2 working days; the first consultation is free. Contact: WhatsApp +62 851-4728-0296, aiuniversity2025@gmail.com.
 
-Results include: Top Coach Indonesia (up to 15x team productivity after training), Chirobone Wellness (80% of sales closings handled by an AI chatbot CRM), MDS Retailing (Matahari) (12 of 12 teams shipped a working app in a 2-day program), InsurAktif (10x ROI with its first enterprise client).
+Results include: Top Coach Indonesia (up to 15x team productivity after training), Chirobone Wellness (80% of sales closings handled by an AI chatbot CRM), MDS Retailing (Matahari) (12 of 12 teams shipped a working prototype in a 2-day program), InsurAktif (10x ROI with its first enterprise client).
 
 ## Pages (English)
 - [Home](https://aiuna.vercel.app/): overview, four stages, results, AI opportunity score, FAQ
@@ -17,7 +17,7 @@ Results include: Top Coach Indonesia (up to 15x team productivity after training
 - [In-house AI training](https://aiuna.vercel.app/in-house-ai-training): in-house AI training for companies in Indonesia: formats, modules, how a program runs, cost range (Rp 15 million to about Rp 35 million), vendor checklist, data, cities, FAQ
 - [AI training for insurance agents](https://aiuna.vercel.app/industries/insurance): AI personal branding for agents (content, carousels, short video, motion graphics, personal landing page), programs for Manulife agencies Allstar Miracle, Team Gaspol and One Vision Finansial
 - [AI training for law firms](https://aiuna.vercel.app/industries/legal): legal research, contract review, drafting and verifying AI output; Assegaf Hamzah & Partners program
-- [AI training for retail](https://aiuna.vercel.app/industries/retail): use cases by team (finance, procurement and merchandising, creative, IT); MDS Retailing (Matahari) 2-day program, 12 of 12 teams shipped a working app
+- [AI training for retail](https://aiuna.vercel.app/industries/retail): use cases by team (finance, procurement and merchandising, creative, IT); MDS Retailing (Matahari) 2-day program, 12 of 12 teams shipped a working prototype
 - [AI for automotive services](https://aiuna.vercel.app/industries/automotive): Dokter Mobil, a 3-month hybrid consultation program from AI basics to ad creatives, internal reporting systems and AI search visibility
 - [Request a training proposal](https://aiuna.vercel.app/proposal)
 - [Blog](https://aiuna.vercel.app/blog)

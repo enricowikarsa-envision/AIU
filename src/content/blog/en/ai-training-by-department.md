@@ -11,7 +11,7 @@ faq:
   - q: "What AI training suits company leadership?"
     a: "Leaders need a clear view of what AI can and cannot do, how to use it for research and decisions, and how to decide where AI has the most impact. A briefing or a half-day workshop for a small group works well."
   - q: "Can non-IT employees join AI training?"
-    a: "Yes. Most AIU training modules need no coding. Even the module on building automations, websites and dashboards is designed without coding, and at MDS Retailing non-technical teams built working apps."
+    a: "Yes. Most AIU training modules need no coding. Even the module on building automations, websites and dashboards is designed without coding, and at MDS Retailing non-technical teams built working prototypes."
 ---
 
 **Short answer:** every department starts from the same foundation: how AI works, prompting and its limits. After that, AI training should follow each department's work: leadership for research and decisions, finance and procurement for documents and controls, marketing and creative for content, legal for research and review, and operations for reporting.

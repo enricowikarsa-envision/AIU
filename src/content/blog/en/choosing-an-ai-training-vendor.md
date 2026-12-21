@@ -90,7 +90,7 @@ For many companies the order is training first, then consultation and implementa
 To be fair, here are our answers to the same criteria:
 
 - **Built on real work:** every program starts with a briefing, and exercises use your team's real cases.
-- **What participants leave with:** at MDS Retailing (Matahari), all 12 teams in a 2-day intensive shipped a working app.
+- **What participants leave with:** at MDS Retailing (Matahari), all 12 teams in a 2-day intensive shipped a working prototype.
 - **Support:** a 14-day WhatsApp support group after the session, plus an implementation roadmap.
 - **Data:** NDA by default, your data is never used to train AI models, personal data handled under UU PDP.
 - **Language and location:** Bahasa Indonesia, English or both; on-site anywhere in Indonesia or online.

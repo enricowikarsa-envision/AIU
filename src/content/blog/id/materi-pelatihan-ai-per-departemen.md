@@ -11,7 +11,7 @@ faq:
   - q: "Materi pelatihan AI apa yang cocok untuk pimpinan perusahaan?"
     a: "Pimpinan butuh gambaran tentang apa yang bisa dan tidak bisa dilakukan AI, cara memakainya untuk riset dan keputusan, serta cara menentukan di mana AI paling berdampak. Format yang cocok adalah briefing atau workshop setengah hari untuk kelompok kecil."
   - q: "Apakah karyawan non-IT bisa mengikuti pelatihan AI?"
-    a: "Bisa. Sebagian besar modul pelatihan AIU tidak membutuhkan coding. Bahkan modul membuat otomasi, website, dan dashboard dirancang tanpa coding, dan di MDS Retailing tim non-teknis berhasil membuat aplikasi yang berfungsi."
+    a: "Bisa. Sebagian besar modul pelatihan AIU tidak membutuhkan coding. Bahkan modul membuat otomasi, website, dan dashboard dirancang tanpa coding, dan di MDS Retailing tim non-teknis berhasil membuat prototipe yang berfungsi."
 ---
 
 **Jawaban singkat:** semua departemen memulai dari dasar yang sama, yaitu cara kerja AI, prompting, dan batasannya. Setelah itu, materi pelatihan AI sebaiknya mengikuti pekerjaan setiap departemen: pimpinan untuk riset dan keputusan, finance dan procurement untuk dokumen dan kontrol, marketing dan kreatif untuk konten, legal untuk riset dan review, dan operasional untuk pelaporan.

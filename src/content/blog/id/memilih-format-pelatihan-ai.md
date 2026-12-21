@@ -22,7 +22,7 @@ faq:
 
 Permintaan pelatihan sering dimulai dari slot waktu: "kami punya dua jam di town hall" atau "bisa satu hari bulan depan?" Itu titik awal yang wajar, tetapi bukan pertanyaan yang tepat untuk mengambil keputusan. Format seharusnya mengikuti apa yang ingin Anda ubah dari cara kerja peserta setelahnya.
 
-Panduan ini disusun dari pengalaman AIU melatih dan mendampingi lebih dari 300 perusahaan, mulai dari sesi 1 jam untuk 96 orang hingga program intensif 2 hari di mana setiap tim berhasil membuat aplikasi yang berfungsi.
+Panduan ini disusun dari pengalaman AIU melatih dan mendampingi lebih dari 300 perusahaan, mulai dari sesi 1 jam untuk 96 orang hingga program intensif 2 hari di mana setiap tim berhasil membuat prototipe yang berfungsi.
 
 ## Empat format pelatihan AI secara ringkas
 
@@ -31,7 +31,7 @@ Panduan ini disusun dari pengalaman AIU melatih dan mendampingi lebih dari 300 p
 | Keynote atau talk | 1 sampai 2 jam | Town hall, offsite pimpinan, dan konferensi: membangun kesadaran dan urgensi | PT Istana Karang Laut: town hall perusahaan untuk 140+ orang |
 | Workshop setengah hari | Sekitar 4 jam | Satu tim atau satu topik, dengan praktik langsung | Assegaf Hamzah & Partners: workshop 4 jam tentang Claude untuk 22+ profesional hukum |
 | Intensif 1 hari | Sekitar 6 sampai 7 jam | Departemen yang perlu memakai AI dalam kerja harian | Agensi Manulife: 3,5 jam sampai 1 hari, 80+ peserta per sesi |
-| Program intensif 2 hari | 2 hari | Tim yang harus pulang dengan sesuatu yang sudah jadi dan berfungsi | MDS Retailing (Matahari): 30 peserta, ke-12 tim berhasil membuat aplikasi yang berfungsi |
+| Program intensif 2 hari | 2 hari | Tim yang harus pulang dengan sesuatu yang sudah jadi dan berfungsi | MDS Retailing (Matahari): 30 peserta, ke-12 tim berhasil membuat prototipe yang berfungsi |
 
 ## Format pelatihan AI mana yang sebaiknya Anda pilih?
 
@@ -69,7 +69,7 @@ Sesi kami bersama agensi Manulife, termasuk Allstar Miracle dan One Vision, berl
 
 Program 2 hari sepadan ketika tim harus pulang dengan sesuatu yang sudah jadi dan berfungsi: aplikasi, otomasi, prompt library, atau alur kerja yang akan mereka jalankan minggu berikutnya.
 
-Di MDS Retailing (Matahari), 30 peserta bekerja dalam 12 tim selama 2 hari, dan ke-12 tim berhasil membuat aplikasi yang berfungsi. Top Coach Indonesia menjalankan program 2 hari untuk 12 orang. Seperti kata pendirinya:
+Di MDS Retailing (Matahari), 30 peserta bekerja dalam 12 tim selama 2 hari, dan ke-12 tim berhasil membuat prototipe yang berfungsi. Top Coach Indonesia menjalankan program 2 hari untuk 12 orang. Seperti kata pendirinya:
 
 > "Setelah pelatihan dari AIU, tim kami jadi hingga 15 kali lebih produktif."
 > Tom MC Ifle, Founder, Top Coach Indonesia

@@ -90,7 +90,7 @@ Bagi banyak perusahaan, urutannya adalah pelatihan dulu, lalu konsultasi dan imp
 Agar adil, berikut jawaban kami untuk kriteria yang sama:
 
 - **Latihan dari pekerjaan nyata:** setiap program diawali briefing, dan latihan memakai kasus nyata tim Anda.
-- **Hasil yang dibawa pulang:** di MDS Retailing (Matahari), ke-12 tim dalam program intensif 2 hari berhasil membuat aplikasi yang berfungsi.
+- **Hasil yang dibawa pulang:** di MDS Retailing (Matahari), ke-12 tim dalam program intensif 2 hari berhasil membuat prototipe yang berfungsi.
 - **Pendampingan:** grup pendampingan WhatsApp 14 hari setelah sesi, plus roadmap implementasi.
 - **Data:** NDA sebagai standar, data tidak pernah dipakai untuk melatih model AI, data pribadi dikelola sesuai UU PDP.
 - **Bahasa dan lokasi:** Bahasa Indonesia, Inggris, atau keduanya; on-site di seluruh Indonesia atau online.

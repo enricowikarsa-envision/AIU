@@ -40,7 +40,7 @@ In-house training fits when:
 - your company has chosen, or will choose, official AI tools
 - there are enough participants that one program for the team is more efficient
 
-At MDS Retailing (Matahari), for example, 30 participants turned their own team SOPs into apps in a 2-day program, and all 12 teams shipped a working app. Exercises like these only work in-house, because they use the company's internal workflows.
+At MDS Retailing (Matahari), for example, 30 participants turned their own team SOPs into prototypes in a 2-day program, and all 12 teams shipped a working prototype. Exercises like these only work in-house, because they use the company's internal workflows.
 
 ## When does a public class fit better?
 

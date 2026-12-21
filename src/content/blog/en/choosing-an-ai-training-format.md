@@ -22,7 +22,7 @@ faq:
 
 Training requests often start with a time slot: "we have two hours at the town hall" or "can you do one day next month?" That is a fair place to start, but it is the wrong question to decide on. The format should follow from what you want people to do differently afterwards.
 
-This guide draws on AIU's work with more than 300 companies trained and advised, from 1-hour sessions for 96 people to 2-day intensives where every team shipped a working app.
+This guide draws on AIU's work with more than 300 companies trained and advised, from 1-hour sessions for 96 people to 2-day intensives where every team shipped a working prototype.
 
 ## The four AI training formats at a glance
 
@@ -31,7 +31,7 @@ This guide draws on AIU's work with more than 300 companies trained and advised,
 | Keynote or talk | 1 to 2 hours | Town halls, leadership offsites and conferences: building awareness and urgency | PT Istana Karang Laut: company town hall for 140+ people |
 | Half-day workshop | About 4 hours | One team or one topic, with hands-on practice | Assegaf Hamzah & Partners: 4-hour workshop on Claude for 22+ legal professionals |
 | 1-day intensive | About 6 to 7 hours | A department that needs to use AI in its daily work | Manulife agencies: 3.5 hours to 1 day, 80+ participants per session |
-| 2-day intensive program | 2 days | Teams who should leave with something built and working | MDS Retailing (Matahari): 30 participants, all 12 teams shipped a working app |
+| 2-day intensive program | 2 days | Teams who should leave with something built and working | MDS Retailing (Matahari): 30 participants, all 12 teams shipped a working prototype |
 
 ## Which AI training format should you choose?
 
@@ -69,7 +69,7 @@ Our sessions with Manulife agencies, including Allstar Miracle and One Vision, r
 
 A 2-day program pays off when the team should leave with something built and working: an app, an automation, a prompt library, a workflow they will run the next week.
 
-At MDS Retailing (Matahari), 30 participants worked in 12 teams over 2 days, and all 12 teams shipped a working app. Top Coach Indonesia ran a 2-day program for 12 people. As its founder put it:
+At MDS Retailing (Matahari), 30 participants worked in 12 teams over 2 days, and all 12 teams shipped a working prototype. Top Coach Indonesia ran a 2-day program for 12 people. As its founder put it:
 
 > "After AIU's training, our team became up to 15 times more productive."
 > Tom MC Ifle, Founder, Top Coach Indonesia
