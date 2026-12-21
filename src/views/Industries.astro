@@ -8,6 +8,7 @@ import Testimonials from '../components/Testimonials.astro';
 import { icon, INDUSTRY_ICONS } from '../data/icons';
 import { t, r, wa, type Lang } from '../i18n/ui';
 import { industries, alsoWorking, clients, cases, trainingResults, trainedAcross, ownProof, COLORS } from '../data/site';
+import { industryHref, CASE_NAMES } from '../data/industryPages';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -25,7 +26,7 @@ const C = {
     challenge: 'Challenge', built: 'What we built', result: 'Result',
     trH: 'Results, in our clients’ words', acrossH: 'Training across industries',
     ownH: 'Our own proof: an AI agent office', faqH: 'Industry FAQ',
-    clientsH: 'Trusted by teams at', of: 'of', caseL: 'Case', story: 'Story',
+    clientsH: 'Trusted by teams at', of: 'of', caseL: 'Case', story: 'Story', readCase: 'Read the case study',
   },
   id: {
     title: 'Industri dan studi kasus · AI untuk bisnis Indonesia | AIU',
@@ -40,7 +41,7 @@ const C = {
     challenge: 'Tantangan', built: 'Yang kami bangun', result: 'Hasil',
     trH: 'Hasil, dari kata klien kami', acrossH: 'Pelatihan lintas industri',
     ownH: 'Bukti dari bisnis kami sendiri: kantor AI agent', faqH: 'FAQ industri',
-    clientsH: 'Dipercaya oleh tim di', of: 'dari', caseL: 'Kasus', story: 'Cerita',
+    clientsH: 'Dipercaya oleh tim di', of: 'dari', caseL: 'Kasus', story: 'Cerita', readCase: 'Baca studi kasusnya',
   },
 }[lang];
 const indNames = industries.map((x) => x.name[lang].toLowerCase());
@@ -87,11 +88,12 @@ const lightOf: Record<string, number> = { [COLORS.blue]: 0, [COLORS.green]: 1, [
             <span class="mono">{String(i + 1).padStart(2, '0')} {C.of} {String(industries.length).padStart(2, '0')}</span>
             <h2 class="d-lg">{ind.name[lang]}</h2>
             <p class="tagline">{ind.tag[lang]}</p>
+            {industryHref(ind.key, lang) && <a class="isel__case" href={industryHref(ind.key, lang)}>{C.readCase}: {ind.name[lang]} <span aria-hidden="true">→</span></a>}
           </div>
           <div class="cols">
             <div class="full"><h3 class="mono">{C.challenges}</h3><ul class="chiplist">{ind.challenges[lang].map((x) => <li>{x}</li>)}</ul></div>
             <div><h3 class="mono">{C.uses}</h3><ul class="plain">{ind.uses[lang].map((x) => <li>{x}</li>)}</ul></div>
-            <div><h3 class="mono">{C.proof}</h3><ul class="plain">{ind.proof[lang].map((x) => <li><b>{x[0]}</b>: {x[1]}</li>)}</ul>
+            <div><h3 class="mono">{C.proof}</h3><ul class="plain">{ind.proof[lang].map((x) => { const h = CASE_NAMES[x[0]] ? industryHref(CASE_NAMES[x[0]], lang) : null; return <li>{h ? <a class="isel__proof" href={h}><b>{x[0]}</b></a> : <b>{x[0]}</b>}: {x[1]}</li>; })}</ul>
               {ind.note && <p style="margin:.9rem 0 0;color:var(--sc-ink-soft);font-size:.92rem;line-height:1.5">{ind.note[lang]}</p>}</div>
             <div class="full startbox"><span class="mono">{C.start}</span><span>{ind.start[lang]}</span></div>
             <div class="full"><a class="btn btn--ghost" href={wa(`${u.ctaMsg} (${ind.name[lang]})`)}>{C.talk}: {ind.name[lang]}</a></div>
@@ -168,7 +170,7 @@ const lightOf: Record<string, number> = { [COLORS.blue]: 0, [COLORS.green]: 1, [
     </div>
   </section>
 
-  <ClientStrip lang={lang} />
+  <ClientStrip lang={lang} prefer="case" />
 
   <CtaBand lang={lang} />
 </Base>

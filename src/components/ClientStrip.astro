@@ -2,10 +2,10 @@
 // Client logos above the footer: a label, then the two-row marquee (LogoMarquee).
 import LogoMarquee from './LogoMarquee.astro';
 import type { Lang } from '../i18n/ui';
-const { lang } = Astro.props as { lang: Lang };
+const { lang, prefer } = Astro.props as { lang: Lang; prefer?: 'program' | 'case' };
 const label = { en: 'Trusted by teams at', id: 'Dipercaya oleh tim di' }[lang];
 ---
 <section class="strip" aria-label={label}>
   <div class="wrap"><span class="mono">{label}</span></div>
-  <LogoMarquee label={label} lang={lang} />
+  <LogoMarquee label={label} lang={lang} prefer={prefer} />
 </section>

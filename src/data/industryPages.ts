@@ -450,3 +450,13 @@ export const industryPages: IndustryPage[] = [
     },
   },
 ];
+
+/* Link helpers (December 2026): where an industry has its own page, the Industries selector, its proof names and
+   the client logos link to it. */
+export const industryHref = (key: string, lang: 'en' | 'id'): string | null => {
+  const p = industryPages.find((x) => x.key === key);
+  return p ? (lang === 'en' ? `/industries/${p.en}` : `/id/industri/${p.id}`) : null;
+};
+// Clients whose work is told on an industry page: logo file -> industry key, and proof name -> industry key.
+export const CASE_LOGOS: Record<string, string> = { 'dokter-mobil.webp': 'automotive', 'ahp.webp': 'legal', 'mds-retailing.webp': 'retail', 'one-vision.webp': 'insurance' };
+export const CASE_NAMES: Record<string, string> = { 'Dokter Mobil': 'automotive', 'Assegaf Hamzah & Partners': 'legal', 'MDS Retailing (Matahari)': 'retail' };

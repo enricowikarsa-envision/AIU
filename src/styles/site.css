@@ -744,3 +744,10 @@ select::-ms-expand { display: none; }
 .mq__link { display: flex; align-items: center; border-radius: 6px; transition: transform .25s, opacity .25s; }
 .mq__link:hover, .mq__link:focus-visible { transform: translateY(-2px); }
 .pcard { scroll-margin-top: 6rem; }
+
+/* Industries selector: link to the industry's own page (case study) and linked proof names */
+.isel__case { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1rem; font-size: .98rem; color: var(--sc-ink); text-decoration: underline; text-underline-offset: .3em; text-decoration-color: var(--c, var(--blue)); text-decoration-thickness: 1.5px; }
+.isel__case span { transition: transform .25s; }
+.isel__case:hover span, .isel__case:focus-visible span { transform: translateX(3px); }
+.isel__proof { color: inherit; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--c, var(--blue)); }
+.isel__proof:hover { color: var(--c, var(--blue)); }

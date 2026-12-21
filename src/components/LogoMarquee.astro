@@ -5,11 +5,22 @@
 // (balanced so every logo covers about the same area). Under reduced motion both rows stand still and wrap.
 import { clients, type Client } from '../data/site';
 import { r, type Lang } from '../i18n/ui';
-interface Props { label: string; items?: Client[]; rows?: 1 | 2; class?: string; lang?: Lang }
-const { label, items = clients, rows: n = 2, class: cls, lang = 'en' } = Astro.props;
-// Clients with a program on the Training page: their logo links to that program card (#program-<photo name>).
+import { industryHref, CASE_LOGOS } from '../data/industryPages';
+interface Props { label: string; items?: Client[]; rows?: 1 | 2; class?: string; lang?: Lang; prefer?: 'program' | 'case' }
+const { label, items = clients, rows: n = 2, class: cls, lang = 'en', prefer = 'program' } = Astro.props;
+// Clients with a program on the Training page: their logo can link to that program card (#program-<photo name>).
 const PROGRAM: Record<string, string> = { 'ahp.webp': 'ahp', 'pertamina.webp': 'pertamina', 'top-coach-indonesia.webp': 'top-coach', 'mds-retailing.webp': 'mds-retailing', 'sweef-capital.webp': 'sweef-capital' };
 const progHref = (c: Client) => (c.logo && PROGRAM[c.logo] ? `${r('training', lang)}#program-${PROGRAM[c.logo]}` : null);
+// Clients with an industry page (case study): their logo links there. prefer="case" (Industries page) puts the
+// industry page ahead of the Training program card; elsewhere the program card wins and the industry page fills in.
+const caseHref = (c: Client) => (c.logo && CASE_LOGOS[c.logo] ? industryHref(CASE_LOGOS[c.logo], lang) : null);
+const T = { program: { en: 'see the program', id: 'lihat programnya' }, case: { en: 'see the case study', id: 'lihat studi kasusnya' } };
+const link = (c: Client): { href: string; kind: 'program' | 'case' } | null => {
+  const p = progHref(c), k = caseHref(c);
+  if (prefer === 'case' && k) return { href: k, kind: 'case' };
+  if (p) return { href: p, kind: 'program' };
+  return k ? { href: k, kind: 'case' } : null;
+};
 const rows = n === 1 ? [items] : [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)];
 // Copies per half of the track: enough that one half is at least ~10 logos wide. The track holds two halves.
 const reps = (row: Client[]) => Math.max(1, Math.ceil(10 / row.length));
@@ -21,8 +32,8 @@ const reps = (row: Client[]) => Math.max(1, Math.ceil(10 / row.length));
         {Array.from({ length: reps(row) * 2 }, (_, copy) => (
           <ul aria-hidden={copy ? 'true' : undefined}>
             {row.map((c) => c.logo
-              ? <li class={c.color ? undefined : 'mq__mono'} style={`--h:${c.height ?? 28}px`}>{progHref(c)
-                  ? <a class="mq__link" href={progHref(c)} tabindex={copy ? -1 : undefined} title={copy ? undefined : `${c.name}: ${lang === 'en' ? 'see the program' : 'lihat programnya'}`}><img src={`/assets/clients/${c.logo}`} width={c.w} height={c.h} alt={copy ? '' : c.name} loading="lazy" decoding="async" /></a>
+              ? <li class={c.color ? undefined : 'mq__mono'} style={`--h:${c.height ?? 28}px`}>{link(c)
+                  ? <a class="mq__link" href={link(c)!.href} tabindex={copy ? -1 : undefined} title={copy ? undefined : `${c.name}: ${T[link(c)!.kind][lang]}`}><img src={`/assets/clients/${c.logo}`} width={c.w} height={c.h} alt={copy ? '' : c.name} loading="lazy" decoding="async" /></a>
                   : <img src={`/assets/clients/${c.logo}`} width={c.w} height={c.h} alt={copy ? '' : c.name} loading="lazy" decoding="async" />}</li>
               : <li class="mq__name">{c.name}</li>)}
           </ul>
