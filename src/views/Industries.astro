@@ -8,7 +8,7 @@ import Testimonials from '../components/Testimonials.astro';
 import { icon, INDUSTRY_ICONS } from '../data/icons';
 import { t, r, wa, type Lang } from '../i18n/ui';
 import { industries, alsoWorking, clients, cases, trainingResults, trainedAcross, ownProof, COLORS } from '../data/site';
-import { industryHref, CASE_NAMES } from '../data/industryPages';
+import { industryHref, industryPhoto, CASE_NAMES } from '../data/industryPages';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -90,6 +90,12 @@ const lightOf: Record<string, number> = { [COLORS.blue]: 0, [COLORS.green]: 1, [
             <p class="tagline">{ind.tag[lang]}</p>
             {industryHref(ind.key, lang) && <a class="isel__case" href={industryHref(ind.key, lang)}>{C.readCase}: {ind.name[lang]} <span aria-hidden="true">→</span></a>}
           </div>
+          {industryHref(ind.key, lang) && industryPhoto(ind.key, lang) && (() => { const ph = industryPhoto(ind.key, lang)!; return (
+            <a class="isel__photo" href={industryHref(ind.key, lang)} tabindex="-1" aria-hidden="true">
+              <img src={ph.src} width={ph.w} height={ph.h} alt={ph.alt} loading="lazy" decoding="async" />
+              <span class="mono">{ph.cap}</span>
+            </a>
+          ); })()}
           <div class="cols">
             <div class="full"><h3 class="mono">{C.challenges}</h3><ul class="chiplist">{ind.challenges[lang].map((x) => <li>{x}</li>)}</ul></div>
             <div><h3 class="mono">{C.uses}</h3><ul class="plain">{ind.uses[lang].map((x) => <li>{x}</li>)}</ul></div>

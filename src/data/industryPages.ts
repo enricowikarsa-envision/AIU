@@ -350,7 +350,9 @@ export const industryPages: IndustryPage[] = [
       label: 'Automotive services',
       h1: 'AI for automotive services, from the marketing desk to the workshop floor.',
       lede: 'Car service is hands-on, offline work, and that is exactly why AI fits: the content that brings customers in and the reporting that keeps the business running can largely run on their own.',
-      photos: [],
+      photos: [
+        { src: P + 'automotive-dokter-mobil-training.webp', w: 1200, h: 900, alt: 'The Dokter Mobil team working on laptops around a meeting table during an AIU session, with workflow sketches on the whiteboard behind them', cap: 'Dokter Mobil · AI training session' },
+      ],
       agenda: { src: P + 'dokter-mobil-august-2026-agenda.jpg', alt: 'AIU and DOMO August 2026 agenda: four planned sessions on SEO and GEO practice, AI video creation, and evaluation', cap: 'Consulting program agenda excerpt · August 2026', link: 'View full-size agenda' },
       introH: 'A traditional industry with more AI use cases than it thinks',
       intro: [
@@ -402,7 +404,9 @@ export const industryPages: IndustryPage[] = [
       label: 'Layanan otomotif',
       h1: 'AI untuk layanan otomotif, dari meja marketing sampai lantai bengkel.',
       lede: 'Layanan mobil adalah pekerjaan offline yang serba manual, dan justru karena itu AI cocok: konten yang mendatangkan pelanggan dan laporan yang menjaga bisnis tetap berjalan sebagian besar bisa berjalan sendiri.',
-      photos: [],
+      photos: [
+        { src: P + 'automotive-dokter-mobil-training.webp', w: 1200, h: 900, alt: 'Tim Dokter Mobil bekerja dengan laptop di meja rapat saat sesi AIU, dengan sketsa alur kerja di whiteboard di belakang mereka', cap: 'Dokter Mobil · Sesi pelatihan AI' },
+      ],
       agenda: { src: P + 'dokter-mobil-august-2026-agenda.jpg', alt: 'Agenda AIU dan DOMO Agustus 2026: empat sesi yang dijadwalkan mencakup praktik SEO dan GEO, pembuatan video AI, dan evaluasi', cap: 'Cuplikan agenda pendampingan · Agustus 2026', link: 'Lihat agenda ukuran penuh' },
       introH: 'Industri tradisional dengan lebih banyak peluang AI dari yang dikira',
       intro: [
@@ -453,6 +457,11 @@ export const industryPages: IndustryPage[] = [
 
 /* Link helpers (December 2026): where an industry has its own page, the Industries selector, its proof names and
    the client logos link to it. */
+// First photo of an industry page, shown in that industry's panel on the Industries page.
+export const industryPhoto = (key: string, lang: 'en' | 'id') => {
+  const p = industryPages.find((x) => x.key === key);
+  return p ? (lang === 'en' ? p.en_ : p.id_).photos[0] ?? null : null;
+};
 export const industryHref = (key: string, lang: 'en' | 'id'): string | null => {
   const p = industryPages.find((x) => x.key === key);
   return p ? (lang === 'en' ? `/industries/${p.en}` : `/id/industri/${p.id}`) : null;

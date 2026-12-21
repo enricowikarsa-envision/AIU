@@ -751,3 +751,8 @@ select::-ms-expand { display: none; }
 .isel__case:hover span, .isel__case:focus-visible span { transform: translateX(3px); }
 .isel__proof { color: inherit; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--c, var(--blue)); }
 .isel__proof:hover { color: var(--c, var(--blue)); }
+.isel__photo { display: block; position: relative; border-radius: 16px; overflow: hidden; background: #ecebe6; aspect-ratio: 16 / 7; }
+.isel__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--sc-ease-out, ease); }
+.isel__photo:hover img { transform: scale(1.025); }
+.isel__photo span { position: absolute; left: .8rem; bottom: .8rem; padding: .35rem .6rem; border-radius: 6px; background: rgb(252 252 250 / .9); color: var(--sc-ink); font-size: .72rem; }
+@media (max-width: 860px) { .isel__photo { aspect-ratio: 4 / 3; } }
