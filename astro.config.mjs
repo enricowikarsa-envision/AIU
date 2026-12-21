@@ -2,9 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Change `site` when the custom domain is connected.
+// Main address: www.aiuna.id (aiuna.id and aiuna.vercel.app redirect here).
 export default defineConfig({
-  site: 'https://aiuna.vercel.app',
+  site: 'https://www.aiuna.id',
   trailingSlash: 'never',
   build: { format: 'file' },
   i18n: {

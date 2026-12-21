@@ -4,7 +4,7 @@ Context for Claude Code sessions on this repo. The site was designed and built i
 
 ## What this is
 
-The public website of AIU (formerly AI University & Agency), Jakarta: AI training, automation and systems, content and digital IP, and AI advisory for Indonesian companies. Owner: Enrico Wikarsa (co-founder). Live at https://aiuna.vercel.app (no custom domain yet).
+The public website of AIU (formerly AI University & Agency), Jakarta: AI training, automation and systems, content and digital IP, and AI advisory for Indonesian companies. Owner: Enrico Wikarsa (co-founder). Live at https://www.aiuna.id (since December 21, 2026; aiuna.id and aiuna.vercel.app redirect there with a 308).
 
 - Astro 7 static site, `build.format: 'file'`, Vercel with `cleanUrls` (`vercel.json`).
 - English at `/`, Indonesian at `/id` (formal "Anda"). Route map in `src/i18n/ui.ts` (`/training` = `/id/pelatihan`, `/services` = `/id/layanan`, `/industries` = `/id/industri`, `/proposal` = `/id/proposal`, `/about` = `/id/tentang`, `/privacy` = `/id/privasi`, `/terms` = `/id/ketentuan`, `/blog` = `/id/blog`). Nav: Training, Services, Industries, Blog, About. `/work` and `/id/studi-kasus` redirect to the case studies on the Industries page (`vercel.json`).
@@ -19,7 +19,7 @@ npm run build    # must finish with no errors before any push
 
 ## Git and deploy rules
 
-- `main` is production: every push to `main` deploys aiuna.vercel.app. Never push or merge to `main` without Enrico's explicit approval in the session.
+- `main` is production: every push to `main` deploys www.aiuna.id. Never push or merge to `main` without Enrico's explicit approval in the session.
 - Work on a branch (e.g. `astro-site` or a feature branch). Branch pushes get Vercel preview URLs, which are protected by Vercel SSO.
 - The previous production deployment stays available in Vercel for a one-click rollback.
 - The GitHub repo was renamed to `enricowikarsa-envision/AIU` (capitals); the old lowercase URL redirects.
@@ -40,7 +40,8 @@ npm run build    # must finish with no errors before any push
 - The brand is **AIU**, tagline **AI for You** (same in English and Indonesian). It is no longer spelled out: do not write "AI University & Agency" anywhere on the site, except the one history line in the About story (`story` in `site.ts`), the footer line `rights` in `src/i18n/ui.ts` ("formerly AI University & Agency", Enrico's decision, December 18, 2026) and llms.txt, which say AIU was founded as / formerly AI University & Agency. The legal firm flagged "University" as a risk, so avoid academic words for AIU itself (university, academy, institute, students, degree).
 - "AIU Group" is the umbrella name; it is not a legal entity yet. The PT is planned for January 2027: then the legal pages, the footer © and the schema `legalName` take the PT name.
 - Service names stay descriptive (Training, Automation & Systems, Content & Digital IP, Advisory). Each has a sub-brand in `brand` on `pillars`: AIU for Business, AIU Labs, AIU Studio, AIU Advisory. It shows only as a small pill (`.brandtag`, dot + label in the service colour): on the homepage service tabs (dot only on phones), the Services page service blocks and the Training hero. Nav and footer use the service names.
-- Domain: moving to aiu.co.id (expected January 2027). The contact email aiuniversity2025@gmail.com should change with it.
+- Domain: www.aiuna.id is the main address since December 21, 2026 (`site` in `astro.config.mjs`). aiuna.id redirects to it in Vercel's domain settings; aiuna.vercel.app redirects to it through the host rule at the top of `vercel.json` (preview URLs are not affected). An older note expected aiu.co.id in January 2027: ask Enrico before planning another move. The contact email aiuniversity2025@gmail.com may change with the domain.
+- IndexNow key: `public/fb76222964963db685599bdc71303f98.txt` (served at https://www.aiuna.id/fb76222964963db685599bdc71303f98.txt). Keep it; use it to submit changed URLs.
 
 ## Design rules (AIU Design System)
 

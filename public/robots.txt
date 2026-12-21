@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aiuna.vercel.app/sitemap-index.xml
+Sitemap: https://www.aiuna.id/sitemap-index.xml
