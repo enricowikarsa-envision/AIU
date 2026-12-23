@@ -10,6 +10,7 @@ The public website of AIU (formerly AI University & Agency), Jakarta: AI trainin
 - English at `/`, Indonesian at `/id` (formal "Anda"). Route map in `src/i18n/ui.ts` (`/training` = `/id/pelatihan`, `/services` = `/id/layanan`, `/industries` = `/id/industri`, `/proposal` = `/id/proposal`, `/about` = `/id/tentang`, `/privacy` = `/id/privasi`, `/terms` = `/id/ketentuan`, `/blog` = `/id/blog`). Nav: Training, Services, Industries, Blog, About. `/work` and `/id/studi-kasus` redirect to the case studies on the Industries page (`vercel.json`).
 - Blog: markdown in `src/content/blog/en` and `src/content/blog/id`, schema in `src/content.config.ts`, guide in WRITING.md. RSS at `/rss.xml` and `/id/rss.xml`. Article pages (`src/views/BlogPost.astro`) have a right-hand section tracker (stacked lines + H2 titles, active line blue, built from the H2s plus the FAQ, hidden below 1100px), optional per-article `faq` (FAQPage data) and a Person author for founding partners.
 - SEO: canonical, hreflang, OG and JSON-LD (ProfessionalService, WebSite, Service, FAQPage) in `src/layouts/Base.astro`; `public/robots.txt`, `public/llms.txt`, sitemap via `@astrojs/sitemap`.
+- The AIU schema `@id` is `ORG_ID` in `src/data/site.ts`, shared with enricowikarsa.com. Keep it unchanged, also when the domain moves.
 
 ```bash
 npm install

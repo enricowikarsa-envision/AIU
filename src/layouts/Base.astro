@@ -5,7 +5,7 @@ import '../styles/site.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { type Lang, type RouteKey, routes, WA } from '../i18n/ui';
-import { SOCIAL, EMAIL, team } from '../data/site';
+import { SOCIAL, EMAIL, team, ORG_ID } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -31,7 +31,7 @@ const canonical = new URL(selfPath, site).href;
 const org = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
-  '@id': `${site}/#org`,
+  '@id': ORG_ID,
   name: 'AIU',
   alternateName: ['AIU Indonesia', 'AIU Jakarta'],
   slogan: 'AI for You',
@@ -48,7 +48,7 @@ const org = {
   foundingDate: '2025',
   founder: team.map((m) => ({ '@type': 'Person', name: m.name, jobTitle: m.role.en, sameAs: [...m.links.map((l) => l[1]), ...Object.values(m.social).filter(Boolean)] })),
 };
-const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site}/#website`, url: site, name: 'AIU', inLanguage: lang === 'en' ? 'en' : 'id-ID', publisher: { '@id': `${site}/#org` } };
+const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site}/#website`, url: site, name: 'AIU', inLanguage: lang === 'en' ? 'en' : 'id-ID', publisher: { '@id': ORG_ID } };
 ---
 <!doctype html>
 <html lang={lang === 'en' ? 'en' : 'id'}>

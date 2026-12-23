@@ -8,7 +8,7 @@ import ClientStrip from '../components/ClientStrip.astro';
 import LogoMarquee from '../components/LogoMarquee.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
 import { icon } from '../data/icons';
-import { pillars, team, teamLine, principles, stats, statsNote, story, beliefs, ecosystem, partners, trust, COLORS } from '../data/site';
+import { pillars, team, teamLine, principles, stats, statsNote, story, beliefs, ecosystem, partners, trust, COLORS, ORG_ID } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -50,7 +50,7 @@ const C = {
     partnersH: 'Mitra ekosistem',
   },
 }[lang];
-const people = team.map((m) => ({ '@context': 'https://schema.org', '@type': 'Person', name: m.name, jobTitle: m.role.en, worksFor: { '@id': `${Astro.site!.origin}/#org` }, sameAs: [...m.links.map((l) => l[1]), ...Object.values(m.social).filter(Boolean)] }));
+const people = team.map((m) => ({ '@context': 'https://schema.org', '@type': 'Person', name: m.name, jobTitle: m.role.en, worksFor: { '@id': ORG_ID }, sameAs: [...m.links.map((l) => l[1]), ...Object.values(m.social).filter(Boolean)] }));
 const SOC = [['instagram', 'Instagram'], ['linkedin', 'LinkedIn']] as const;
 const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
 const BELIEF_ICONS = ['route', 'wrench', 'flow', 'person'];

@@ -8,7 +8,7 @@ import CtaBand from '../components/CtaBand.astro';
 import Num from '../components/Num.astro';
 import ClientStrip from '../components/ClientStrip.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
-import { pillars, stats, formats, modules, trust, COLORS } from '../data/site';
+import { pillars, stats, formats, modules, trust, COLORS, ORG_ID } from '../data/site';
 import { industryPages } from '../data/industryPages';
 
 const { lang } = Astro.props as { lang: Lang };
@@ -185,7 +185,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 const serviceLd = {
   '@context': 'https://schema.org', '@type': 'Service', '@id': `${new URL(self, site).href}#service`,
   name: C.label, serviceType: lang === 'en' ? 'In-house corporate AI training' : 'Pelatihan AI in-house untuk perusahaan',
-  description: C.desc, provider: { '@id': `${site}/#org` }, areaServed: { '@type': 'Country', name: 'Indonesia' },
+  description: C.desc, provider: { '@id': ORG_ID }, areaServed: { '@type': 'Country', name: 'Indonesia' },
   availableLanguage: ['Indonesian', 'English'],
   offers: { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'IDR', minPrice: 15000000, maxPrice: 35000000 } },
 };

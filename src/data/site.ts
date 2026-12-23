@@ -531,6 +531,9 @@ export const faqCore: Record<'en' | 'id', [string, string][]> = {
   ],
 };
 
+// Stable schema.org @id for AIU, shared with enricowikarsa.com so both sites describe one organisation. An identifier, not a link: keep it unchanged if the AIU domain moves.
+export const ORG_ID = 'https://www.enricowikarsa.com/id/aiu/#organization';
+
 // AIU company social accounts (confirmed by Enrico, December 2026)
 export const SOCIAL = {
   instagram: 'https://www.instagram.com/aiuna.co/',
