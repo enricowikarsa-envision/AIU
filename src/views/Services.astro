@@ -7,7 +7,7 @@ import CtaBand from '../components/CtaBand.astro';
 import TrustGrid from '../components/TrustGrid.astro';
 import ClientStrip from '../components/ClientStrip.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
-import { pillars, steps, COLORS, faqCore, stages, criteria, buildList, ownership, engage, paths, trust } from '../data/site';
+import { pillars, steps, COLORS, faqCore, stages, criteria, buildList, ownership, engage, paths, trust, ORG_ID } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -93,7 +93,7 @@ const C = {
 
   },
 }[lang];
-const jsonld = pillars.map((p) => ({ '@context': 'https://schema.org', '@type': 'Service', name: p.name[lang], description: p.desc[lang], provider: { '@id': `${Astro.site!.origin}/#org` }, areaServed: 'ID', serviceType: p.name.en }));
+const jsonld = pillars.map((p) => ({ '@context': 'https://schema.org', '@type': 'Service', name: p.name[lang], description: p.desc[lang], provider: { '@id': ORG_ID }, areaServed: 'ID', serviceType: p.name.en }));
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: C.faq.map((f) => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) };
 const colors = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
 ---
