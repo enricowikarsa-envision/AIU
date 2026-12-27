@@ -4,15 +4,17 @@ import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Num from '../components/Num.astro';
 import ClientStrip from '../components/ClientStrip.astro';
+import Testimonials from '../components/Testimonials.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
-import { stats, formats, modules, tracks, includes, programs, beyond, trainingFaq, trainingResults, COLORS } from '../data/site';
+import { icon } from '../data/icons';
+import { pillars, stats, formats, modules, includes, programs, beyond, ecosystem, trainingFaq, COLORS, ORG_ID } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
 const C = {
   en: {
     title: 'Corporate AI training for Indonesian teams | AIU',
-    desc: 'Hands-on corporate AI training built on your team’s real work: keynotes, workshops and 1 to 2-day intensives, on-site across Indonesia or online.',
+    desc: 'Hands-on AI training built on your team’s real work: keynotes, half-day workshops and 1 to 2 day intensives, on-site or online, in Indonesian or English.',
     label: 'Training', h1: 'Training that ends in working output.',
     lede: 'Hands-on AI programs built around your team’s real work. Your people leave able to use AI in their own jobs, not just talk about it.',
     fast: 'Proposal within 2 working days.',
@@ -22,18 +24,17 @@ const C = {
     fmtH: 'Formats', fmtP: 'On-site anywhere in Indonesia or online. Bahasa Indonesia or English.',
     modH: 'Modules', modP: 'Mix and match to fit your team. Each module runs 1 to 2 hours.',
     thN: '#', thM: 'Module', thL: 'Level',
-    tracksH: 'Tailored tracks',
     incH: 'What every program includes',
-    progH: 'Recent programs', thC: 'Client', thF: 'Format', thP: 'Participants', thO: 'Outcome',
-    resH: 'Training results',
+    progH: 'Recent programs', progP: 'What we delivered, for whom, and what changed.', outL: 'Outcome',
+    resH: 'Production systems, not demonstrations.',
     beyondH: 'Beyond corporate programs',
     faqH: 'Training FAQ',
     fmt: 'Format', day1: '1 day', day2: '2 days',
-    mb: { yours: 'Your program', hours: 'hours', pick: 'Pick at least one module', sug: 'Suggested format', note: 'Each module runs 1 to 2 hours. We confirm the final agenda in your proposal.', to: 'to', btn: 'Request a proposal with these modules' },
+    mb: { yours: 'Your program', hours: 'hours', pick: 'Pick at least one module', sug: 'Suggested format', note: 'Each module runs 1 to 2 hours. We confirm the final agenda in your proposal.', to: 'to', btn: 'Request a proposal' },
   },
   id: {
     title: 'Pelatihan AI korporat untuk tim di Indonesia | AIU',
-    desc: 'Pelatihan AI untuk perusahaan, praktik langsung dari pekerjaan nyata tim Anda: keynote, workshop, dan intensif 1 sampai 2 hari, on-site atau online.',
+    desc: 'Pelatihan AI praktik langsung dari pekerjaan nyata tim Anda: keynote, workshop setengah hari, intensif 1 sampai 2 hari, on-site atau online.',
     label: 'Pelatihan', h1: 'Pelatihan yang berakhir dengan hasil kerja nyata.',
     lede: 'Program AI praktik langsung yang dibangun dari pekerjaan nyata tim Anda. Peserta pulang dengan kemampuan memakai AI di pekerjaannya sendiri, bukan sekadar tahu teorinya.',
     fast: 'Proposal dikirim dalam 2 hari kerja.',
@@ -43,27 +44,28 @@ const C = {
     fmtH: 'Format', fmtP: 'On-site di seluruh Indonesia atau online. Bahasa Indonesia atau Inggris.',
     modH: 'Modul', modP: 'Bisa dikombinasikan sesuai kebutuhan tim. Setiap modul berdurasi 1 sampai 2 jam.',
     thN: '#', thM: 'Modul', thL: 'Level',
-    tracksH: 'Jalur khusus',
     incH: 'Yang termasuk di setiap program',
-    progH: 'Program terbaru', thC: 'Klien', thF: 'Format', thP: 'Peserta', thO: 'Hasil',
-    resH: 'Hasil pelatihan',
+    progH: 'Program terbaru', progP: 'Apa yang kami bawakan, untuk siapa, dan apa hasilnya.', outL: 'Hasil',
+    resH: 'Sistem yang berjalan, bukan sekadar demo.',
     beyondH: 'Selain program korporat',
     faqH: 'FAQ pelatihan',
     fmt: 'Format', day1: '1 hari', day2: '2 hari',
-    mb: { yours: 'Program Anda', hours: 'jam', pick: 'Pilih minimal satu modul', sug: 'Format yang disarankan', note: 'Setiap modul berdurasi 1 sampai 2 jam. Agenda final kami konfirmasi di proposal.', to: 'sampai', btn: 'Minta proposal dengan modul ini' },
+    mb: { yours: 'Program Anda', hours: 'jam', pick: 'Pilih minimal satu modul', sug: 'Format yang disarankan', note: 'Setiap modul berdurasi 1 sampai 2 jam. Agenda final kami konfirmasi di proposal.', to: 'sampai', btn: 'Minta proposal' },
   },
 }[lang];
 const faq = trainingFaq[lang];
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) };
-const courseLd = { '@context': 'https://schema.org', '@type': 'Service', name: C.label, serviceType: 'Corporate AI training', description: C.desc, provider: { '@id': `${Astro.site!.origin}/#org` }, areaServed: 'ID' };
+const courseLd = { '@context': 'https://schema.org', '@type': 'Service', name: C.label, serviceType: 'Corporate AI training', description: C.desc, provider: { '@id': ORG_ID }, areaServed: 'ID' };
+const modulesLd = { '@context': 'https://schema.org', '@type': 'ItemList', name: lang === 'en' ? 'AIU training modules' : 'Modul pelatihan AIU', itemListElement: modules.map((m, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Course', name: m.t[lang], description: m.d[lang], educationalLevel: m.lv[lang], inLanguage: ['id', 'en'], provider: { '@id': ORG_ID } } })) };
 const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
+const INC_ICONS = ['clipboard', 'doc', 'wrench', 'chat', 'route'];
 // share of a 2-day (about 14 hour) program each format covers
 const share = [14, 29, 50, 100];
 const mbCfg = JSON.stringify({ ...C.mb, formats: formats.map((f) => f.t[lang]) });
 const tick = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
-<Base lang={lang} title={C.title} description={C.desc} route="training" jsonld={[courseLd, faqLd]}>
-  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="training" light={0} tex="stipple">
+<Base lang={lang} title={C.title} description={C.desc} route="training" jsonld={[courseLd, modulesLd, faqLd]}>
+  <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="training" light={0} tex="stipple" tag={{ t: pillars[0].brand, c: pillars[0].color }}>
     <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
     <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>
   </PageHero>
@@ -125,40 +127,41 @@ const tick = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.
           <button class="btn btn--light" type="submit">{C.mb.btn}</button>
         </div>
       </form>
-      <div class="mb__tracks" data-sc-in>
-        <h3 class="mono">{C.tracksH}</h3>
-        <ul class="chiplist">{tracks[lang].map((x) => <li>{x}</li>)}</ul>
-      </div>
     </div>
   </section>
 
   <section class="sec sec--stone">
     <div class="wrap split">
       <h2 class="d-lg" data-sc-in>{C.incH}</h2>
-      <ul class="lines" data-sc-in data-sc-stagger="50">{includes[lang].map((x, i) => <li><i style={`background:${fc[i % 4]}`}></i><span>{x}</span></li>)}</ul>
+      <ul class="lines lines--contact" data-sc-in data-sc-stagger="50">{includes[lang].map((x, i) => <li><span class="lines__ic" style={`color:${fc[i % 4]}`} set:html={icon(INC_ICONS[i] || 'doc', 1.5)}></span><span>{x}</span></li>)}</ul>
     </div>
   </section>
 
   <section class="sec" id="programs">
     <div class="wrap">
-      <h2 class="d-lg" data-sc-in>{C.progH}</h2>
-      <table class="tbl" data-sc-in>
-        <thead><tr><th>{C.thC}</th><th>{C.thF}</th><th>{C.thP}</th><th>{C.thO}</th></tr></thead>
-        <tbody>{programs.map((p) => <tr><td><b>{p.c}</b></td><td data-l={C.thF}>{p.f[lang]}</td><td data-l={C.thP}>{p.p[lang]}</td><td data-l={C.thO}>{p.o[lang]}</td></tr>)}</tbody>
-      </table>
+      <div class="head2" data-sc-in><h2 class="d-lg">{C.progH}</h2><p>{C.progP}</p></div>
+      <div class="pstack" data-stack>
+        {programs.map((p, i) => (
+          <article class="pcard" id={`program-${p.photo.split('/').pop()!.replace('.webp', '')}`} style={`--i:${i};--c:${p.color}`}>
+            <div class="pcard__txt">
+              <p class="pcard__meta mono">{p.meta[lang].join(' · ')}</p>
+              <h3>{p.c}</h3>
+              <p class="pcard__tag">{p.tag[lang]}</p>
+              <p class="pcard__t">{p.t[lang]}</p>
+              <p class="pcard__d">{p.d[lang]}</p>
+              {p.out && <p class="pcard__out"><span class="mono">{C.outL}</span>{p.out[lang]}</p>}
+            </div>
+            <div class="pcard__img"><img src={p.photo} srcset={`${p.photo.replace(/\.webp$/, '-800.webp')} 800w, ${p.photo} ${p.w}w`} sizes="(max-width: 860px) 100vw, 50vw" width={p.w} height={p.h} alt={p.alt[lang]} loading="lazy" decoding="async" style={`object-position:${p.pos}`} /></div>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
   <section class="sec sec--stone">
     <div class="wrap">
-      <h2 class="d-lg" data-sc-in>{C.resH}</h2>
-      <div class="cards" style="--cols:3" data-sc-in data-sc-stagger="60">
-        {trainingResults.map((x, i) => (
-          <div class="card"><i class="bar-top" style={`background:${fc[i]}`}></i><h3>{x.h[lang]}</h3><p>{x.who[lang]}</p>
-            {x.q && <blockquote class="quote"><p>"{x.q[lang]}"</p><cite>{x.by}</cite></blockquote>}
-          </div>
-        ))}
-      </div>
+      <div class="head2" data-sc-in><h2 class="d-lg">{C.resH}</h2></div>
+      <Testimonials lang={lang} />
     </div>
   </section>
 
@@ -166,7 +169,7 @@ const tick = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.
     <div class="wrap">
       <h2 class="d-lg" data-sc-in>{C.beyondH}</h2>
       <div class="cards" style="--cols:3" data-sc-in data-sc-stagger="60">
-        {beyond.map((b, i) => <div class="card"><i class="bar-top" style={`background:${fc[(i + 1) % 4]}`}></i><h3>{b.t}</h3><p>{b.d[lang]}</p>{b.url && <a class="mono" href={b.url}>{b.link}</a>}</div>)}
+        {beyond.map((b, i) => { const e = ecosystem.find((x) => x.t === b.t); return <div class="card card--brand"><i class="bar-top" style={`background:${fc[(i + 1) % 4]}`}></i>{e?.logo && <div class="card__logo"><img src={e.logo} width={e.w} height={e.h} alt="" loading="lazy" decoding="async" style={`--h:${Math.round((e.height ?? 28) * 1.3)}px`} /></div>}<h3>{b.t}</h3><p>{b.d[lang]}</p>{b.url && <a class="mono" href={b.url} rel="noopener" target="_blank">{b.link}</a>}</div>; })}
       </div>
     </div>
   </section>

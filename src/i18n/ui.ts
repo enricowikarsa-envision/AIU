@@ -32,7 +32,7 @@ export const ui = {
     switchShort: 'ID',
     skip: 'Skip to content',
     footer: {
-      blurb: 'AI training, consultation, implementation and adoption for Indonesian companies. Jakarta, Indonesia.',
+      blurb: 'AI for You. AI training, consultation, implementation and adoption for Indonesian companies. Jakarta, Indonesia.',
       services: 'Services',
       programs: 'Programs',
       company: 'Company',
@@ -40,7 +40,7 @@ export const ui = {
       contact: 'Contact',
       privacy: 'Privacy policy',
       terms: 'Terms of use',
-      rights: '© 2026 AI University & Agency',
+      rights: '© 2026 AIU (formerly AI University & Agency)',
     },
     band: {
       title: "Let's build AI your team actually uses.",
@@ -50,6 +50,12 @@ export const ui = {
     minRead: 'min read',
     allPosts: 'All articles',
     otherLang: 'Baca dalam Bahasa Indonesia',
+    updated: 'Updated',
+    onPage: 'On this page',
+    shortAnswer: 'Short answer',
+    intro: 'Introduction',
+    faqH: 'Frequently asked questions',
+    home: 'Home',
   },
   id: {
     nav: { training: 'Pelatihan', services: 'Layanan', industries: 'Industri', blog: 'Blog', about: 'Tentang', proposal: 'Minta proposal' },
@@ -63,7 +69,7 @@ export const ui = {
     switchShort: 'EN',
     skip: 'Langsung ke konten',
     footer: {
-      blurb: 'Pelatihan, konsultasi, implementasi, dan adopsi AI untuk perusahaan Indonesia. Jakarta, Indonesia.',
+      blurb: 'AI for You. Pelatihan, konsultasi, implementasi, dan adopsi AI untuk perusahaan Indonesia. Jakarta, Indonesia.',
       services: 'Layanan',
       programs: 'Program',
       company: 'Perusahaan',
@@ -71,7 +77,7 @@ export const ui = {
       contact: 'Kontak',
       privacy: 'Kebijakan privasi',
       terms: 'Ketentuan penggunaan',
-      rights: '© 2026 AI University & Agency',
+      rights: '© 2026 AIU (sebelumnya AI University & Agency)',
     },
     band: {
       title: 'Mari bangun AI yang benar-benar dipakai tim Anda.',
@@ -81,6 +87,12 @@ export const ui = {
     minRead: 'menit baca',
     allPosts: 'Semua artikel',
     otherLang: 'Read in English',
+    updated: 'Diperbarui',
+    onPage: 'Di halaman ini',
+    shortAnswer: 'Jawaban singkat',
+    intro: 'Pendahuluan',
+    faqH: 'Pertanyaan yang sering diajukan',
+    home: 'Beranda',
   },
 } as const;
 

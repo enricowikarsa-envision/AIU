@@ -17,18 +17,18 @@ export const statues = {
 
 export const pillars = [
   {
-    key: 'training', roman: 'I', color: COLORS.blue, statue: 'training',
+    key: 'training', brand: 'AIU for Business', roman: 'I', color: COLORS.blue, statue: 'training',
     name: { en: 'Training', id: 'Pelatihan' },
     tag: { en: 'Build AI capability in your teams', id: 'Membangun kemampuan AI tim Anda' },
     title: { en: 'Teams that use AI every day, not once.', id: 'Tim yang memakai AI setiap hari, bukan sekali.' },
     desc: { en: 'Intensive programs built on your real workflows, from awareness to working competency, with advisory after the session.', id: 'Program intensif yang dibangun di atas alur kerja nyata Anda, dari pemahaman hingga kompetensi kerja, dengan pendampingan setelah sesi.' },
     items: { en: ['1 to 2 day corporate intensives', 'Leadership and board briefings', 'Department-specific use cases', 'Post-training advisory'], id: ['Program korporat intensif 1 sampai 2 hari', 'Briefing untuk pimpinan dan direksi', 'Kasus penggunaan per departemen', 'Pendampingan pascapelatihan'] },
     start: { en: 'A one-day intensive for one department.', id: 'Program intensif satu hari untuk satu departemen.' },
-    forWho: { en: 'HR and L&D leads, department heads, and leadership teams who want AI used in daily work, not just tried.', id: 'Pimpinan HR dan L&D, kepala departemen, dan jajaran pimpinan yang ingin AI dipakai dalam pekerjaan harian, bukan sekadar dicoba.' },
+    forWho: { en: 'Founders, CEOs and management, department heads and leadership teams who want AI used in daily work, not just tried.', id: 'Founder, CEO, dan jajaran manajemen, kepala departemen, serta tim pimpinan yang ingin AI dipakai dalam pekerjaan harian, bukan sekadar dicoba.' },
     formats: { en: ['In-house, at your office', 'Bilingual delivery (Bahasa Indonesia and English)', 'Hands-on, on your own documents and tools', 'Post-training advisory sessions'], id: ['Di kantor Anda (in-house)', 'Disampaikan dua bahasa (Bahasa Indonesia dan Inggris)', 'Praktik langsung dengan dokumen dan alat Anda sendiri', 'Sesi pendampingan pascapelatihan'] },
   },
   {
-    key: 'automation', roman: 'II', color: COLORS.green, statue: 'automation',
+    key: 'automation', brand: 'AIU Labs', roman: 'II', color: COLORS.green, statue: 'automation',
     name: { en: 'Automation & Systems', id: 'Otomasi & Sistem' },
     tag: { en: 'Build the systems your teams run', id: 'Membangun sistem yang dijalankan tim Anda' },
     title: { en: 'Systems that run inside your operations.', id: 'Sistem yang berjalan di dalam operasional Anda.' },
@@ -39,18 +39,18 @@ export const pillars = [
     formats: { en: ['Scoped build for one workflow', 'Integration with your ERP, CRM or SaaS', 'Human-in-the-loop review points', 'Handover, documentation and support'], id: ['Pembangunan terukur untuk satu alur kerja', 'Integrasi dengan ERP, CRM, atau SaaS Anda', 'Titik tinjauan manusia (human-in-the-loop)', 'Serah terima, dokumentasi, dan dukungan'] },
   },
   {
-    key: 'content', roman: 'III', color: COLORS.amber, statue: 'content',
+    key: 'content', brand: 'AIU Studio', roman: 'III', color: COLORS.amber, statue: 'content',
     name: { en: 'Content & Digital IP', id: 'Konten & Digital IP' },
     tag: { en: 'Scale what your brand can create', id: 'Memperbesar kapasitas konten brand Anda' },
     title: { en: 'More content, one consistent identity.', id: 'Lebih banyak konten, satu identitas yang konsisten.' },
-    desc: { en: 'Repeatable AI content pipelines and owned digital IP that keep your brand consistent across every channel.', id: 'Alur produksi konten AI yang dapat diulang dan digital IP milik sendiri yang menjaga konsistensi brand Anda di setiap kanal.' },
-    items: { en: ['AI avatars and digital IP', 'Personal and corporate branding', 'AI-generated UGC', 'Creative commercials'], id: ['Avatar AI dan digital IP', 'Personal dan corporate branding', 'UGC berbasis AI', 'Iklan kreatif'] },
+    desc: { en: 'Repeatable AI content pipelines and owned digital IP that keep your brand consistent across every channel, including AI search.', id: 'Alur produksi konten AI yang dapat diulang dan digital IP milik sendiri yang menjaga konsistensi brand Anda di setiap kanal, termasuk AI search.' },
+    items: { en: ['AI avatars and digital IP', 'Personal and corporate branding', 'Content strategy and calendar', 'AI-generated UGC and creative commercials', 'Visibility in AI search (GEO)'], id: ['Avatar AI dan digital IP', 'Personal dan corporate branding', 'Strategi dan kalender konten', 'UGC berbasis AI dan iklan kreatif', 'Visibilitas di AI search (GEO)'] },
     start: { en: 'One AI avatar and a monthly content pipeline.', id: 'Satu avatar AI dan alur konten bulanan.' },
     forWho: { en: 'Marketing teams, founders and professionals who need more content than their team can produce, without losing their identity.', id: 'Tim pemasaran, pendiri, dan profesional yang membutuhkan lebih banyak konten daripada kapasitas tim, tanpa kehilangan identitas.' },
     formats: { en: ['Setup fee plus monthly retainer', 'Persona and identity system', 'Channel-ready output for Reels, TikTok and LinkedIn', 'Quarterly review of what performs'], id: ['Biaya pengaturan awal ditambah retainer bulanan', 'Sistem persona dan identitas', 'Konten siap pakai untuk Reels, TikTok, dan LinkedIn', 'Evaluasi kinerja konten tiap kuartal'] },
   },
   {
-    key: 'advisory', roman: 'IV', color: COLORS.coral, statue: 'advisory',
+    key: 'advisory', brand: 'AIU Advisory', roman: 'IV', color: COLORS.coral, statue: 'advisory',
     name: { en: 'Advisory', id: 'Konsultasi' },
     tag: { en: 'Decide where AI pays off first', id: 'Menentukan di mana AI paling berdampak' },
     title: { en: 'A partner for the decisions before the build.', id: 'Mitra untuk keputusan sebelum membangun.' },
@@ -152,7 +152,7 @@ export const engage = [
   { t: { en: 'Training program', id: 'Program pelatihan' }, d: { en: 'Building team-wide AI capability first', id: 'Membangun kemampuan AI di seluruh tim terlebih dulu' } },
   { t: { en: 'Free consultation', id: 'Konsultasi gratis' }, d: { en: 'Not sure where to start', id: 'Belum tahu harus mulai dari mana' } },
   { t: { en: 'Implementation project', id: 'Proyek implementasi' }, d: { en: 'A specific workflow you want automated or built', id: 'Ada alur kerja spesifik yang ingin diotomasi atau dibangun' } },
-  { t: { en: 'Ongoing AI partnership', id: 'Kemitraan AI berkelanjutan' }, d: { en: 'Continuous improvement across use cases (for example Dokter Mobil)', id: 'Penyempurnaan terus-menerus di berbagai kebutuhan (contoh: Dokter Mobil)' } },
+  { t: { en: 'Ongoing AI partnership', id: 'Kemitraan AI berkelanjutan' }, d: { en: 'Continuous improvement across use cases', id: 'Penyempurnaan terus-menerus di berbagai kebutuhan' } },
 ];
 
 export const paths = [
@@ -182,37 +182,63 @@ export const modules = [
   { n: '01', t: { en: 'AI, Generative AI and LLM Fundamentals', id: 'Dasar AI, Generative AI, dan LLM' }, d: { en: 'How AI works, what it can and can’t do, prompting and context.', id: 'Cara kerja AI, kemampuan dan batasannya, prompting dan konteks.' }, lv: { en: 'Beginner', id: 'Pemula' } },
   { n: '02', t: { en: 'AI for Research, Thinking and Strategy', id: 'AI untuk Riset, Berpikir, dan Strategi' }, d: { en: 'Analysis, decision support, market research.', id: 'Analisis, pendukung keputusan, riset pasar.' }, lv: { en: 'Beginner', id: 'Pemula' } },
   { n: '03', t: { en: 'AI for Administration, Documents and Data Analysis', id: 'AI untuk Administrasi, Dokumen, dan Analisis Data' }, d: { en: 'Reports, documents, spreadsheets, summaries.', id: 'Laporan, dokumen, spreadsheet, ringkasan.' }, lv: { en: 'Beginner', id: 'Pemula' } },
-  { n: '04', t: { en: 'Build Automations, Websites and Dashboards with AI (No Coding)', id: 'Membuat Otomasi, Website, dan Dashboard dengan AI (Tanpa Coding)' }, d: { en: '', id: '' }, lv: { en: 'Intermediate', id: 'Menengah' } },
-  { n: '05', t: { en: 'Setting Up an AI Agent', id: 'Menyiapkan AI Agent' }, d: { en: 'Agents that complete multi-step tasks.', id: 'Agent yang menyelesaikan tugas multi-langkah.' }, lv: { en: 'Advanced', id: 'Lanjutan' } },
-  { n: '06', t: { en: 'Claude for Work', id: 'Claude untuk Kerja' }, d: { en: 'Chat, Cowork, Code and Design.', id: 'Chat, Cowork, Code, dan Design.' }, lv: { en: 'Beginner to intermediate', id: 'Pemula sampai menengah' } },
+  { n: '04', t: { en: 'Build Automations, Websites and Dashboards with AI (No Coding)', id: 'Membuat Otomasi, Website, dan Dashboard dengan AI (Tanpa Coding)' }, d: { en: 'From idea to prototype with vibe coding.', id: 'Dari ide ke prototipe dengan vibe coding.' }, lv: { en: 'Intermediate', id: 'Menengah' } },
+  { n: '05', t: { en: 'Setting Up an AI Agent (Hermes Agent, OpenClaw)', id: 'Menyiapkan AI Agent (Hermes Agent, OpenClaw)' }, d: { en: 'Agents that complete multi-step tasks.', id: 'Agent yang menyelesaikan tugas multi-langkah.' }, lv: { en: 'Advanced', id: 'Lanjutan' } },
+  { n: '06', t: { en: 'AI Assistants for Work (Claude, ChatGPT, Microsoft Copilot)', id: 'AI Assistant untuk Kerja (Claude, ChatGPT, Microsoft Copilot)' }, d: { en: 'Chat, code, design and docs, plus skills and connectors (plugins), on the platform your company uses.', id: 'Chat, code, design, dan docs, ditambah skills dan connector (plugin), di platform yang dipakai perusahaan Anda.' }, lv: { en: 'Beginner to intermediate', id: 'Pemula sampai menengah' } },
   { n: '07', t: { en: 'Brand Visibility in AI Search (GEO)', id: 'Visibilitas Brand di AI Search (GEO)' }, d: { en: 'Getting found in ChatGPT, Gemini and Perplexity.', id: 'Agar brand muncul di ChatGPT, Gemini, dan Perplexity.' }, lv: { en: 'Intermediate', id: 'Menengah' } },
-  { n: '08', t: { en: 'AI for Content Marketing', id: 'AI untuk Konten Marketing' }, d: { en: 'Image and video generation.', id: 'Pembuatan gambar dan video.' }, lv: { en: 'Beginner to intermediate', id: 'Pemula sampai menengah' } },
+  { n: '08', t: { en: 'AI for Content Marketing', id: 'AI untuk Konten Marketing' }, d: { en: 'Image generation (carousels), video generation, motion graphics and AI video editing.', id: 'Pembuatan gambar (carousel), pembuatan video, motion graphics, dan editing video dengan AI.' }, lv: { en: 'Beginner to intermediate', id: 'Pemula sampai menengah' } },
 ];
-
-export const tracks: LL = {
-  en: ['Leadership and C-level', 'Marketing and sales', 'Operations and admin', 'Legal and professional services', 'Insurance agents', 'Finance and procurement'],
-  id: ['Pimpinan dan C-level', 'Marketing dan sales', 'Operasional dan admin', 'Hukum dan jasa profesional', 'Agen asuransi', 'Keuangan dan procurement'],
-};
 
 export const includes: LL = {
   en: ['A pre-session briefing to understand your team, tools and goals', 'Materials tailored to your industry', 'Hands-on exercises using your real use cases', 'A 14-day WhatsApp support group after the session', 'An implementation roadmap: what to automate or build next'],
   id: ['Briefing sebelum sesi untuk memahami tim, tools, dan tujuan Anda', 'Materi yang disesuaikan dengan industri Anda', 'Latihan praktik dari kasus nyata Anda', 'Grup pendampingan WhatsApp 14 hari setelah sesi', 'Roadmap implementasi: apa yang perlu diotomasi atau dibangun berikutnya'],
 };
 
+/* Training page "Recent programs": stacked cards, in this order (confirmed by Enrico, December 2026).
+   Facts from Enrico's speaker portfolio; photos in /public/assets/programs (from enrico-website assets/speaker/portfolio).
+   pos: CSS object-position for the photo crop. */
 export const programs = [
-  { c: 'MDS Retailing (Matahari)', f: { en: '2-day program', id: 'Program 2 hari' }, p: { en: '30', id: '30' }, o: { en: 'All 12 teams shipped a working app', id: 'Ke-12 tim berhasil membuat aplikasi yang berfungsi' } },
-  { c: 'PT Istana Karang Laut', f: { en: 'Company town hall', id: 'Town hall perusahaan' }, p: { en: '140+', id: '140+' }, o: { en: 'Company-wide AI kickoff', id: 'Kickoff AI untuk seluruh perusahaan' } },
-  { c: 'Pertamina International Shipping', f: { en: '1-hour session', id: 'Sesi 1 jam' }, p: { en: '96', id: '96' }, o: { en: '', id: '' } },
-  { c: 'Manulife agencies (Allstar Miracle, One Vision)', f: { en: '3.5 hours to 1 day', id: '3,5 jam sampai 1 hari' }, p: { en: '80+ per session', id: '80+ per sesi' }, o: { en: '', id: '' } },
-  { c: 'Assegaf Hamzah & Partners', f: { en: '4-hour workshop, Lombok', id: 'Workshop 4 jam, Lombok' }, p: { en: '22+', id: '22+' }, o: { en: 'Claude for legal professionals', id: 'Claude untuk profesional hukum' } },
-  { c: 'Sweef Capital', f: { en: '4-hour workshop', id: 'Workshop 4 jam' }, p: { en: '10 portfolio companies', id: '10 perusahaan portofolio' }, o: { en: '', id: '' } },
-  { c: 'Top Coach Indonesia', f: { en: '2-day program', id: 'Program 2 hari' }, p: { en: '12', id: '12' }, o: { en: 'Up to 15x team productivity', id: 'Produktivitas tim hingga 15x' } },
+  { c: 'Assegaf Hamzah & Partners', photo: '/assets/programs/ahp.webp', w: 1400, h: 1050, pos: '50% 60%', color: COLORS.blue,
+    tag: { en: 'Ranked No. 1 in Hukumonline’s Top 100 Indonesian Law Firms 2026', id: 'Peringkat 1 di Hukumonline Top 100 Indonesian Law Firms 2026' },
+    t: { en: 'AI for Legal Professionals', id: 'AI untuk Profesional Hukum' },
+    d: { en: 'Hands-on Claude training for the Real Estate Practice Group: legal research, contract review, drafting, verifying AI output and advanced workflows.', id: 'Pelatihan Claude langsung praktik untuk Real Estate Practice Group: riset hukum, review kontrak, drafting, verifikasi hasil AI, dan alur kerja lanjutan.' },
+    out: { en: 'An AI playbook for the Real Estate Practice Group, plus an LLM Council skill as an extra verification layer', id: 'AI playbook untuk Real Estate Practice Group, ditambah skill LLM Council sebagai lapisan verifikasi tambahan' },
+    meta: { en: ['Off-site, Lombok', '4 hours', '22+ participants', 'Nov 2026'], id: ['Off-site, Lombok', '4 jam', '22+ peserta', 'Nov 2026'] },
+    alt: { en: 'Lawyers from Assegaf Hamzah & Partners in an AIU workshop room in Lombok', id: 'Para lawyer Assegaf Hamzah & Partners di ruang workshop AIU di Lombok' } },
+  { c: 'PT Pertamina (Persero) · Asset Infrastructure', photo: '/assets/programs/pertamina.webp', w: 1400, h: 935, pos: '50% 50%', color: COLORS.green,
+    tag: { en: 'One of Indonesia’s largest state-owned enterprises (SOEs)', id: 'Salah satu BUMN terbesar di Indonesia' },
+    t: { en: 'AI for Productivity and Smart Working', id: 'AI untuk Produktivitas dan Smart Working' },
+    d: { en: 'Part of AI-LEARN, the Asset Infrastructure Learning Day. ChatGPT and Claude for document analysis, weekly reporting and monitoring construction and renovation projects.', id: 'Bagian dari AI-LEARN, Learning Day Asset Infrastructure. ChatGPT dan Claude untuk analisis dokumen, laporan mingguan, dan monitoring proyek pembangunan serta renovasi gedung.' },
+    out: { en: 'Two AI skills: one drafts the weekly project brief, the other turns it into slides in the division’s own design', id: 'Dua AI skill: satu menyusun weekly project brief, satu lagi mengubahnya menjadi slide dengan desain divisi sendiri' },
+    meta: { en: ['Off-site', 'Morning session', '60+ participants', 'Dec 2026'], id: ['Off-site', 'Sesi pagi', '60+ peserta', 'Des 2026'] },
+    alt: { en: 'A full room of Pertamina participants raising their hands during the session', id: 'Ruangan penuh peserta Pertamina mengangkat tangan saat sesi' } },
+  { c: 'Top Coach Indonesia', photo: '/assets/programs/top-coach.webp', w: 960, h: 1280, pos: '50% 55%', color: COLORS.amber,
+    tag: { en: 'Founded by Tom MC Ifle, Indonesia’s #1 Business Coach', id: 'Didirikan oleh Tom MC Ifle, Business Coach #1 Indonesia' },
+    t: { en: '2-day corporate AI training', id: 'Pelatihan AI korporat 2 hari' },
+    d: { en: 'Introduction to AI and automation workflows, plus AI marketing and GEO. After the program, AIU became Top Coach Indonesia’s official partner.', id: 'Pengenalan AI dan alur kerja otomasi, ditambah AI marketing dan GEO. Setelah program ini, AIU menjadi partner resmi Top Coach Indonesia.' },
+    out: { en: 'Up to 15x team productivity', id: 'Produktivitas tim hingga 15x' },
+    meta: { en: ['On-site', '2 days', '12 participants', 'Feb 2026'], id: ['Di lokasi klien', '2 hari', '12 peserta', 'Feb 2026'] },
+    alt: { en: 'The Top Coach Indonesia team with AIU trainers after the program', id: 'Tim Top Coach Indonesia bersama trainer AIU setelah program' } },
+  { c: 'MDS Retailing (Matahari)', photo: '/assets/programs/mds-retailing.webp', w: 1400, h: 788, pos: '52% 60%', color: COLORS.coral,
+    tag: { en: 'A major Indonesian department store chain', id: 'Jaringan department store besar di Indonesia' },
+    t: { en: 'From Users to Builders: Vibe Coding and Agentic Workflows', id: 'From Users to Builders: Vibe Coding dan Agentic Workflow' },
+    d: { en: 'Part of the AI Transformation for Leaders and Finance program. Managers from Finance, Sales, Merchandising, Procurement, Consignment, Creative and HR turned their own SOPs into AI skills and agentic workflows.', id: 'Bagian dari program AI Transformation for Leaders and Finance. Manajer dari Finance, Sales, Merchandising, Procurement, Consignment, Creative, dan HR mengubah SOP mereka sendiri menjadi AI skill dan agentic workflow.' },
+    out: { en: 'All 12 teams shipped a working prototype', id: 'Ke-12 tim berhasil membuat prototipe yang berfungsi' },
+    meta: { en: ['On-site', '2 days', '30 participants', 'Dec 2026'], id: ['Di lokasi klien', '2 hari', '30 peserta', 'Des 2026'] },
+    alt: { en: 'An AIU trainer leading the AI Transformation session for MDS Retailing managers in Tangerang', id: 'Trainer AIU memandu sesi AI Transformation untuk para manajer MDS Retailing di Tangerang' } },
+  { c: 'Sweef Capital', photo: '/assets/programs/sweef-capital.webp', w: 1400, h: 934, pos: '50% 50%', color: COLORS.blue,
+    tag: { en: 'Coaching clinics for 10+ portfolio companies in green and sustainability sectors', id: 'Coaching clinic untuk 10+ perusahaan portofolio di sektor hijau dan keberlanjutan' },
+    t: { en: 'AI for Marketing, Operations and Agentic Workflows', id: 'AI untuk Marketing, Operasional, dan Agentic Workflow' },
+    d: { en: 'A practical AI session for the founders of Sweef Capital’s portfolio companies, paired with one-on-one coaching clinics for each company.', id: 'Sesi AI praktis untuk para founder perusahaan portofolio Sweef Capital, disertai coaching clinic satu per satu untuk setiap perusahaan.' },
+    out: { en: 'An AI strategy playbook for each portfolio company, covering what’s possible in its industry and where to start', id: 'AI strategy playbook untuk setiap perusahaan portofolio, berisi apa yang bisa dilakukan di industrinya dan dari mana memulai' },
+    meta: { en: ['On-site', '4 hours', '10+ portfolio companies', 'Oct 2026'], id: ['Di lokasi klien', '4 jam', '10+ perusahaan portofolio', 'Okt 2026'] },
+    alt: { en: 'Sweef Capital portfolio founders in an AIU session on AI for marketing and operations', id: 'Para founder portofolio Sweef Capital dalam sesi AIU tentang AI untuk marketing dan operasional' } },
 ];
 
 export const beyond = [
   { t: 'AIU Masterclass', d: { en: 'Online course for individuals.', id: 'Kursus online untuk individu.' }, url: 'https://aiumasterclass.web.id', link: 'aiumasterclass.web.id' },
   { t: 'AI Boss Camp', d: { en: '2-day public workshop in Jakarta for business owners, max 30 participants.', id: 'Workshop publik 2 hari di Jakarta untuk pemilik bisnis, maksimal 30 peserta.' }, url: 'https://aibosscamp.com', link: 'aibosscamp.com' },
-  { t: 'KidsPreneur', d: { en: 'AI and entrepreneurship for ages 9 to 15, ending in a Mini Shark Tank pitch.', id: 'AI dan kewirausahaan untuk usia 9 sampai 15 tahun, diakhiri dengan pitching ala Mini Shark Tank.' }, url: '', link: '' },
+  { t: 'KidsPreneur', d: { en: 'AI and entrepreneurship for ages 9 to 15, ending in a Mini Shark Tank pitch.', id: 'AI dan kewirausahaan untuk usia 9 sampai 15 tahun, diakhiri dengan pitching ala Mini Shark Tank.' }, url: 'https://www.kidspreneur.id', link: 'kidspreneur.id' },
 ];
 
 export const trainingFaq: Record<'en' | 'id', [string, string][]> = {
@@ -231,13 +257,22 @@ export const trainingFaq: Record<'en' | 'id', [string, string][]> = {
 };
 
 /* Results */
-export const results = [
-  { h: { en: 'Up to 15x more productive', id: 'Produktivitas hingga 15x' }, who: 'Top Coach Indonesia', d: { en: 'Corporate AI training for the team.', id: 'Pelatihan AI korporat untuk tim.' }, q: { en: 'After AIU’s training, our team became up to 15 times more productive.', id: 'Setelah pelatihan dari AIU, tim kami jadi hingga 15 kali lebih produktif.' }, by: 'Tom MC Ifle, Founder, Top Coach Indonesia', color: COLORS.blue },
-  { h: { en: '80% of sales closings handled by AI', id: '80% closing penjualan ditangani AI' }, who: 'Chirobone Wellness', d: { en: 'An AI chatbot CRM built and deployed by AIU.', id: 'Chatbot CRM berbasis AI, dibangun dan dijalankan oleh AIU.' }, q: null, by: '', color: COLORS.coral },
-  { h: { en: '12 of 12 teams shipped a working app in 2 days', id: '12 dari 12 tim berhasil membuat aplikasi dalam 2 hari' }, who: 'MDS Retailing (Matahari)', d: { en: '2-day intensive training program.', id: 'Program pelatihan intensif 2 hari.' }, q: null, by: '', color: COLORS.amber },
-  { h: { en: '10x ROI with the first enterprise client', id: 'ROI 10x dari klien enterprise pertama' }, who: 'InsurAktif', d: { en: 'An agent activation and gamification platform used by agencies at Allianz and Manulife.', id: 'Platform aktivasi dan gamifikasi agen, dipakai agensi Allianz dan Manulife.' }, q: null, by: '', color: COLORS.green },
+// Homepage testimonials ("Production systems, not demonstrations"). Quotes as given by Enrico (December 2026);
+// the MDS quote was written in Indonesian, the English is a translation.
+export const testimonials = [
+  { big: '15x', label: { en: 'employee productivity', id: 'produktivitas karyawan' }, color: COLORS.blue,
+    q: { en: 'Our employees became up to 15x more productive after training with the AIU team.', id: 'Karyawan kami jadi hingga 15x lebih produktif setelah pelatihan bersama tim AIU.' },
+    name: 'Tom MC Ifle', org: 'Top Coach Indonesia', photo: '/assets/testimonials/tom-mc-ifle.webp', tag: { en: 'Corporate training', id: 'Pelatihan korporat' } },
+  { big: '1', label: { en: 'session to see direct business impact', id: 'sesi untuk melihat dampak langsung ke bisnis' }, color: COLORS.coral,
+    q: { en: 'Honestly, I was skeptical at first because the rate is above average. After just one consultation, I’d learned so much, and even got results with a direct impact on the business.', id: 'Jujur, awalnya saya skeptis karena tarifnya di atas rata-rata. Setelah satu kali konsultasi, saya belajar banyak, bahkan langsung dapat hasil yang berdampak ke bisnis.' },
+    name: 'Indika', org: 'Fathan Mobil Sunter', photo: '/assets/testimonials/indika.webp', tag: { en: 'Consultation', id: 'Konsultasi' } },
+  { big: '80%', label: { en: 'of closings handled by AI', id: 'closing ditangani AI' }, color: COLORS.green,
+    q: { en: 'I was surprised to find that 80% of our closings were already handled by the AI chatbot CRM that the AIU team built.', id: 'Saya kaget ternyata 80% closing kami sudah ditangani oleh chatbot CRM berbasis AI yang dibangun tim AIU.' },
+    name: 'Reynold', org: 'Chirobone Wellness', photo: '/assets/testimonials/reynold.webp', tag: { en: 'AI chatbot CRM', id: 'Chatbot CRM AI' } },
+  { big: '12/12', label: { en: 'teams shipped a working prototype', id: 'tim berhasil membuat prototipe' }, color: COLORS.amber,
+    q: { en: 'We really loved the AI training. It helps us solve our daily bottlenecks so we can be more productive, with less repetitive and time-consuming work, because manual work can be automated with AI. The trainer’s message was great too: not every task needs to depend on AI.', id: 'Suka banget dengan training AI yang dibawakan, dan ini bisa bantu solve daily bottleneck kita agar lebih produktif, reducing pekerjaan repetitif dan time consuming. Kerjaan manual bisa di-automate dengan AI. Pesan dari trainer juga sangat bagus, bahwa enggak semua pekerjaan perlu depends on AI.' },
+    name: 'Dita & Devita', role: { en: 'Finance Analysts', id: 'Finance Analyst' }, org: 'MDS Retailing', photo: '', photos: ['/assets/testimonials/dita.webp', '/assets/testimonials/devita.webp'], initials: 'DD', tag: { en: 'Corporate training', id: 'Pelatihan korporat' } },
 ];
-
 export const cases = [
   {
     n: '01', big: { en: '80%', id: '80%' }, color: COLORS.coral, h: { en: '80% of sales closings handled by AI', id: '80% closing penjualan ditangani AI' },
@@ -245,7 +280,7 @@ export const cases = [
     challenge: { en: 'More WhatsApp inquiries than the team could answer and follow up on quickly.', id: 'Chat WhatsApp yang masuk lebih banyak daripada yang bisa dijawab dan di-follow-up tim dengan cepat.' },
     built: { en: 'An AI chatbot CRM that handles inquiries, follows up and closes sales.', id: 'Chatbot CRM berbasis AI yang menangani pertanyaan, melakukan follow-up, dan membantu closing.' },
     result: { en: '80% of closings handled by the AI chatbot.', id: '80% closing ditangani oleh chatbot AI.' },
-    q: { en: '80% of our closings are now handled by the AI chatbot CRM that Edward and his team built.', id: '80% closing kami sekarang ditangani oleh chatbot CRM berbasis AI yang dibangun Edward dan timnya.' }, by: 'Reynold, Chirobone Wellness',
+    q: { en: '80% of our closings are now handled by the AI chatbot CRM that the AIU team built.', id: '80% closing kami sekarang ditangani oleh chatbot CRM berbasis AI yang dibangun tim AIU.' }, by: 'Reynold, Chirobone Wellness',
   },
   {
     n: '02', big: { en: '10x', id: '10x' }, color: COLORS.green, h: { en: '10x ROI with the first enterprise client', id: 'ROI 10x dari klien enterprise pertama' },
@@ -265,7 +300,7 @@ export const cases = [
   },
   {
     n: '04', big: { en: 'Seconds', id: 'Hitungan detik' }, color: COLORS.amber, h: { en: 'Complex B2B pricing, answered in seconds', id: 'Harga B2B yang rumit, terjawab dalam hitungan detik' },
-    who: { en: 'Chemical trading and distribution company', id: 'Perusahaan distribusi dan perdagangan kimia' }, sector: { en: 'Trading and distribution', id: 'Perdagangan dan distribusi' }, kind: { en: 'AI sales pricing assistant', id: 'Asisten AI untuk penawaran harga' },
+    who: 'PT Adimitra Prima Lestari', sector: { en: 'Trading and distribution', id: 'Perdagangan dan distribusi' }, kind: { en: 'AI sales pricing assistant', id: 'Asisten AI untuk penawaran harga' },
     challenge: { en: 'Sales teams waited on back-office checks to answer pricing questions.', id: 'Tim sales harus menunggu pengecekan back office untuk menjawab pertanyaan harga.' },
     built: { en: 'An AI assistant for complex B2B pricing inquiries, plus warehouse and inventory systems.', id: 'Asisten AI untuk pertanyaan harga B2B yang kompleks, plus sistem gudang dan inventaris.' },
     result: { en: 'Sales teams answer complex pricing questions in seconds.', id: 'Tim sales menjawab pertanyaan harga yang rumit dalam hitungan detik.' },
@@ -280,10 +315,10 @@ export const cases = [
     q: null, by: '',
   },
   {
-    n: '06', big: { en: 'Every day', id: 'Setiap hari' }, color: COLORS.coral, h: { en: 'Ongoing AI partnership', id: 'Kemitraan AI berkelanjutan' },
-    who: 'Dokter Mobil', sector: { en: 'Automotive services', id: 'Layanan otomotif' }, kind: { en: 'AI partnership and consulting', id: 'Kemitraan dan konsultasi AI' },
+    n: '06', big: { en: 'Every day', id: 'Setiap hari' }, color: COLORS.coral, h: { en: 'AI for content and internal reporting', id: 'AI untuk konten dan pelaporan internal' },
+    who: 'Dokter Mobil', sector: { en: 'Automotive services', id: 'Layanan otomotif' }, kind: { en: 'AI implementation project', id: 'Proyek implementasi AI' },
     challenge: { en: 'Sales data spread across daily exports, with no clear view of repeat customers.', id: 'Data penjualan tersebar di ekspor harian, tanpa gambaran jelas soal pelanggan yang kembali.' },
-    built: { en: 'Continuous AI advisory and implementation across operations and sales.', id: 'Pendampingan dan implementasi AI berkelanjutan di operasional dan penjualan.' },
+    built: { en: 'Marketing use cases for creating content, and operational use cases that streamline internal reporting.', id: 'Use case marketing untuk membuat konten, dan use case operasional untuk merapikan pelaporan internal.' },
     result: { en: 'Daily sales data is processed automatically, repeat customers are tagged as members, and the recap report lands in Google Drive every day.', id: 'Data penjualan harian diolah otomatis, pelanggan yang kembali ditandai sebagai member, dan laporan rekap masuk ke Google Drive setiap hari.' },
     q: null, by: '',
   },
@@ -291,7 +326,7 @@ export const cases = [
 
 export const trainingResults = [
   { h: { en: 'Up to 15x more productive', id: 'Produktivitas hingga 15x' }, who: { en: 'Top Coach Indonesia · 2-day corporate training, 12 participants', id: 'Top Coach Indonesia · Pelatihan korporat 2 hari, 12 peserta' }, q: { en: 'After AIU’s training, our team became up to 15 times more productive.', id: 'Setelah pelatihan dari AIU, tim kami jadi hingga 15 kali lebih produktif.' }, by: 'Tom MC Ifle, Founder, Top Coach Indonesia' },
-  { h: { en: '12 of 12 teams shipped a working app in 2 days', id: '12 dari 12 tim berhasil membuat aplikasi dalam 2 hari' }, who: { en: 'MDS Retailing (Matahari) · 2-day intensive, 30 participants', id: 'MDS Retailing (Matahari) · Program intensif 2 hari, 30 peserta' }, q: null, by: '' },
+  { h: { en: '12 of 12 teams shipped a working prototype in 2 days', id: '12 dari 12 tim berhasil membuat prototipe dalam 2 hari' }, who: { en: 'MDS Retailing (Matahari) · 2-day intensive, 30 participants', id: 'MDS Retailing (Matahari) · Program intensif 2 hari, 30 peserta' }, q: null, by: '' },
   { h: { en: 'Company-wide AI kickoff for 140+ employees', id: 'Kickoff AI untuk 140+ karyawan' }, who: { en: 'PT Istana Karang Laut · Hybrid town hall', id: 'PT Istana Karang Laut · Town hall hybrid' }, q: null, by: '' },
 ];
 export const trainedAcross: LL = {
@@ -304,7 +339,7 @@ export const ownProof = {
   text: { en: '@the7percent.co, the AI-first business media company founded by Edward Santoso, runs on a multi-agent system. AI agents set priorities, prepare content and handle operations, with humans reviewing the output. The audience it builds converts into sales of its own digital products. We use the same methods we teach.', id: '@the7percent.co, perusahaan media bisnis AI-first yang didirikan Edward Santoso, dijalankan oleh sistem multi-agent. AI agent menyusun prioritas, menyiapkan konten, dan menangani operasional, sementara manusia me-review hasilnya. Audiens yang dibangunnya terkonversi menjadi penjualan produk digital miliknya sendiri. Kami memakai metode yang sama dengan yang kami ajarkan.' },
 };
 
-/* Industries: eight sectors, each with challenges, uses, proof and a recommended start */
+/* Industries: eleven sectors, each with challenges, uses, proof and a recommended start */
 export const industries = [
   { key: 'insurance', color: COLORS.blue, name: { en: 'Insurance', id: 'Asuransi' }, tag: { en: 'Keep agents active, visible and selling.', id: 'Agen tetap aktif, dikenal, dan terus menjual.' },
     short: { en: 'Agent activation, personal branding and lead follow-up', id: 'Aktivasi agen, personal branding, dan follow-up prospek' },
@@ -312,6 +347,12 @@ export const industries = [
     uses: { en: ['Agent activation, missions and leaderboards', 'AI personal-branding systems for agents (content, profiles, posts)', 'Lead follow-up and prospect communication', 'Proposal and policy explanation support', 'Agency performance dashboards'], id: ['Aktivasi agen, misi, dan leaderboard', 'Sistem personal branding berbasis AI untuk agen (konten, profil, postingan)', 'Follow-up prospek dan komunikasi dengan calon nasabah', 'Bantuan menjelaskan proposal dan polis', 'Dashboard kinerja agensi'] },
     proof: { en: [['InsurAktif', 'agent activation and gamification platform built by AIU’s founders, used by agencies at Allianz and Manulife. 10x ROI with the first enterprise client.'], ['400+ insurance agents', 'trained on AI personal-branding systems.'], ['Manulife agencies (Allstar Miracle, One Vision, Team Gaspol)', '80+ agents per session.']], id: [['InsurAktif', 'platform aktivasi dan gamifikasi agen yang dibangun oleh pendiri AIU, dipakai agensi Allianz dan Manulife. ROI 10x dari klien enterprise pertama.'], ['400+ agen asuransi', 'dilatih sistem personal branding berbasis AI.'], ['Agensi Manulife (Allstar Miracle, One Vision, Team Gaspol)', '80+ agen per sesi.']] },
     start: { en: 'A 1-day agent program on AI personal branding, then an InsurAktif rollout for agency leaders.', id: 'Program 1 hari untuk agen tentang personal branding dengan AI, lalu rollout InsurAktif untuk pimpinan agensi.' } },
+  { key: 'finance', color: COLORS.amber, name: { en: 'Financial services and investment', id: 'Jasa keuangan dan investasi' }, tag: { en: 'Faster research, sharper deal and portfolio synthesis, lighter internal reporting.', id: 'Riset lebih cepat, sintesis deal dan portofolio lebih tajam, pelaporan internal lebih ringan.' },
+    short: { en: 'Deal research, reporting and knowledge retrieval', id: 'Riset deal, pelaporan, dan pencarian pengetahuan internal' },
+    challenges: { en: ['Analysts spend hours gathering and summarizing information for every deal', 'Portfolio updates arrive in a different format from every company', 'Strict confidentiality and compliance requirements'], id: ['Analis menghabiskan berjam-jam mengumpulkan dan merangkum informasi untuk setiap deal', 'Update portofolio datang dalam format berbeda dari setiap perusahaan', 'Persyaratan kerahasiaan dan kepatuhan yang ketat'] },
+    uses: { en: ['Company, market and deal research with summarized sources', 'First drafts of investment memos and committee decks', 'Portfolio and fund reporting from scattered updates', 'Knowledge retrieval across past deals, reports and policies', 'AI training for portfolio companies'], id: ['Riset perusahaan, pasar, dan deal dengan ringkasan sumber', 'Draf awal memo investasi dan materi komite', 'Pelaporan portofolio dan fund dari update yang tersebar', 'Pencarian pengetahuan dari deal, laporan, dan kebijakan sebelumnya', 'Pelatihan AI untuk perusahaan portofolio'] },
+    proof: { en: [['Sweef Capital', '4-hour AI workshop for 10 of its portfolio companies.'], ['Kayella Consumer Partners', 'website and owned-media content work.']], id: [['Sweef Capital', 'workshop AI 4 jam untuk 10 perusahaan portofolionya.'], ['Kayella Consumer Partners', 'pekerjaan website dan konten owned-media.']] },
+    start: { en: 'A half-day workshop for the investment team on research and memo drafting, using your own (anonymized) materials.', id: 'Workshop setengah hari untuk tim investasi tentang riset dan penyusunan memo, memakai materi Anda sendiri (yang sudah dianonimkan).' } },
   { key: 'legal', color: COLORS.coral, name: { en: 'Legal and professional services', id: 'Hukum dan jasa profesional' }, tag: { en: 'Faster research, drafting and review, with lawyers in control.', id: 'Riset, drafting, dan review lebih cepat, dengan lawyer tetap memegang kendali.' },
     short: { en: 'Research, drafting and document review', id: 'Riset, drafting, dan review dokumen' },
     challenges: { en: ['Hours spent on research, first drafts and document review', 'Confidentiality concerns slow adoption', 'Each practice group works differently'], id: ['Waktu berjam-jam untuk riset, draf awal, dan review dokumen', 'Kekhawatiran soal kerahasiaan memperlambat adopsi', 'Setiap practice group punya cara kerja berbeda'] },
@@ -325,12 +366,24 @@ export const industries = [
     uses: { en: ['Internal knowledge assistants for procedures and manuals', 'Operational report drafting and summarization', 'Data analysis for operations and safety reporting', 'Workforce-wide AI literacy at scale'], id: ['Asisten pengetahuan internal untuk prosedur dan manual', 'Penyusunan dan ringkasan laporan operasional', 'Analisis data untuk pelaporan operasional dan keselamatan', 'Literasi AI untuk seluruh karyawan dalam skala besar'] },
     proof: { en: [['Pertamina International Shipping', 'AI session for 96 participants.'], ['PT Istana Karang Laut', 'company-wide AI town hall for 140+ employees (hybrid).']], id: [['Pertamina International Shipping', 'sesi AI untuk 96 peserta.'], ['PT Istana Karang Laut', 'town hall AI untuk 140+ karyawan (hybrid).']] },
     start: { en: 'A company-wide keynote or town hall, then targeted 1-day intensives per department.', id: 'Keynote atau town hall untuk seluruh perusahaan, lalu intensif 1 hari per departemen.' } },
+  { key: 'real-estate', color: COLORS.blue, name: { en: 'Real estate, property and construction', id: 'Real estate, properti, dan konstruksi' }, tag: { en: 'Tighter project coordination, faster sales follow-up, smoother property operations.', id: 'Koordinasi proyek lebih rapi, follow-up penjualan lebih cepat, operasional properti lebih lancar.' },
+    short: { en: 'Project tracking, lead follow-up and reporting', id: 'Pemantauan proyek, follow-up prospek, dan pelaporan' },
+    challenges: { en: ['Project progress scattered across site reports, chats and spreadsheets', 'Buyer and tenant leads go cold before anyone follows up', 'Reporting to owners and management takes hours every week'], id: ['Progres proyek tersebar di laporan lapangan, chat, dan spreadsheet', 'Prospek pembeli dan penyewa keburu dingin sebelum di-follow-up', 'Pelaporan ke pemilik dan manajemen memakan waktu berjam-jam setiap minggu'] },
+    uses: { en: ['Project progress tracking and weekly report drafting', 'Lead qualification and follow-up for sales teams', 'Tenant and building-management inquiries on WhatsApp', 'Proposal, brochure and listing content', 'AI literacy for office and site teams'], id: ['Pemantauan progres proyek dan penyusunan laporan mingguan', 'Kualifikasi dan follow-up prospek untuk tim sales', 'Pertanyaan penyewa dan pengelolaan gedung lewat WhatsApp', 'Konten proposal, brosur, dan listing', 'Literasi AI untuk tim kantor dan lapangan'] },
+    proof: { en: [['PT Istana Karang Laut', 'company-wide AI town hall for 140+ employees (hybrid).'], ['Menara Santosa', 'AIU client.'], ['Pertamina', 'AIU client.']], id: [['PT Istana Karang Laut', 'town hall AI untuk 140+ karyawan (hybrid).'], ['Menara Santosa', 'klien AIU.'], ['Pertamina', 'klien AIU.']] },
+    start: { en: 'A company-wide keynote, then a consultation to map project reporting and sales follow-up.', id: 'Keynote untuk seluruh perusahaan, lalu konsultasi untuk memetakan pelaporan proyek dan follow-up penjualan.' } },
   { key: 'retail', color: COLORS.amber, name: { en: 'Retail and consumer', id: 'Ritel dan consumer' }, tag: { en: 'Turn every team into a team that builds.', id: 'Jadikan setiap tim mampu membangun sendiri.' },
     short: { en: 'Team productivity and internal apps', id: 'Produktivitas tim dan aplikasi internal' },
     challenges: { en: ['Fast-moving operations across many stores and teams', 'Manual reporting', 'Ideas that wait months in the IT queue'], id: ['Operasional cepat di banyak toko dan tim', 'Pelaporan masih manual', 'Ide yang menunggu berbulan-bulan di antrean IT'] },
     uses: { en: ['No-code internal apps and dashboards built by business teams', 'Sales and inventory reporting', 'Marketing content at scale (image, video, copy)', 'Brand visibility in AI search (GEO)'], id: ['Aplikasi internal dan dashboard tanpa coding, dibuat oleh tim bisnis', 'Pelaporan penjualan dan stok', 'Konten marketing dalam skala besar (gambar, video, copy)', 'Visibilitas brand di AI search (GEO)'] },
-    proof: { en: [['MDS Retailing (Matahari)', '2-day intensive, 30 participants. All 12 teams shipped a working app.'], ['Kayella Consumer Partners and IT’s Buah', 'website and owned-media content work.']], id: [['MDS Retailing (Matahari)', 'program intensif 2 hari, 30 peserta. Ke-12 tim berhasil membuat aplikasi yang berfungsi.'], ['Kayella Consumer Partners dan IT’s Buah', 'pekerjaan website dan konten owned-media.']] },
+    proof: { en: [['MDS Retailing (Matahari)', '2-day intensive, 30 participants. All 12 teams shipped a working prototype.'], ['Kayella Consumer Partners and IT’s Buah', 'website and owned-media content work.']], id: [['MDS Retailing (Matahari)', 'program intensif 2 hari, 30 peserta. Ke-12 tim berhasil membuat prototipe yang berfungsi.'], ['Kayella Consumer Partners dan IT’s Buah', 'pekerjaan website dan konten owned-media.']] },
     start: { en: 'A 2-day build program where each team ships a working tool.', id: 'Program 2 hari di mana setiap tim menyelesaikan satu tool yang berfungsi.' } },
+  { key: 'media', color: COLORS.green, name: { en: 'Media, marketing and creative agencies', id: 'Media, marketing, dan agensi kreatif' }, tag: { en: 'Scale client delivery, pitches and production without burning out your creatives.', id: 'Perbanyak delivery klien, pitch, dan produksi tanpa membuat tim kreatif kelelahan.' },
+    short: { en: 'Campaign reporting, content pipelines and pitch workflows', id: 'Laporan kampanye, pipeline konten, dan alur kerja pitch' },
+    challenges: { en: ['More clients, channels and formats with the same team', 'Campaign reports rebuilt by hand every month', 'Pitches and proposals written from scratch on tight deadlines'], id: ['Lebih banyak klien, kanal, dan format dengan tim yang sama', 'Laporan kampanye disusun ulang secara manual setiap bulan', 'Pitch dan proposal ditulis dari nol dengan tenggat yang ketat'] },
+    uses: { en: ['Content pipelines for image, video and copy, with human review', 'Automated campaign and performance reporting', 'Pitch research, decks and proposal drafts', 'Brand visibility in AI search (GEO) for clients', 'AI training for creative and account teams'], id: ['Pipeline konten untuk gambar, video, dan copy, dengan review manusia', 'Laporan kampanye dan performa otomatis', 'Riset pitch, deck, dan draf proposal', 'Visibilitas brand klien di AI search (GEO)', 'Pelatihan AI untuk tim kreatif dan account'] },
+    proof: { en: [['Lumino Kreativ (PT Folago Global Nusantara Tbk)', 'AIU client.'], ['SYCA (Start Your Content Academy)', 'a custom AI tool that builds an AI storytelling calendar.']], id: [['Lumino Kreativ (PT Folago Global Nusantara Tbk)', 'klien AIU.'], ['SYCA (Start Your Content Academy)', 'tool AI khusus untuk menyusun kalender storytelling dengan AI.']] },
+    start: { en: 'A half-day workshop for creative and account teams, then a content pipeline built around your review process.', id: 'Workshop setengah hari untuk tim kreatif dan account, lalu pipeline konten yang dibangun sesuai proses review Anda.' } },
   { key: 'manufacturing', color: COLORS.blue, name: { en: 'Manufacturing', id: 'Manufaktur' }, tag: { en: 'Production planning that keeps up with change.', id: 'Perencanaan produksi yang mampu mengikuti perubahan.' },
     short: { en: 'Production scheduling and PPIC automation', id: 'Penjadwalan produksi dan otomasi PPIC' },
     challenges: { en: ['Frequent schedule changes', 'PPIC teams working in spreadsheets', 'Operational knowledge scattered across people and systems'], id: ['Jadwal sering berubah', 'Tim PPIC bekerja di spreadsheet', 'Pengetahuan operasional tersebar di orang dan sistem'] },
@@ -341,7 +394,7 @@ export const industries = [
     short: { en: 'Pricing assistants, CRM automation and proposal generation', id: 'Asisten harga, otomasi CRM, dan pembuatan proposal' },
     challenges: { en: ['Complex B2B pricing that depends on product, volume and market', 'Slow quotes', 'Leads and follow-ups lost in WhatsApp and spreadsheets'], id: ['Harga B2B yang rumit, tergantung produk, volume, dan pasar', 'Penawaran harga lambat', 'Prospek dan follow-up hilang di WhatsApp dan spreadsheet'] },
     uses: { en: ['AI pricing assistants for sales teams', 'Lead qualification and CRM workflow automation', 'Proposal and quotation generation', 'Call scheduling and follow-up', 'Warehouse and inventory systems'], id: ['Asisten harga berbasis AI untuk tim sales', 'Kualifikasi prospek dan otomasi alur kerja CRM', 'Pembuatan proposal dan penawaran harga', 'Penjadwalan telepon dan follow-up', 'Sistem gudang dan inventaris'] },
-    proof: { en: [['Chemical trading and distribution company', 'sales teams answer complex B2B pricing questions in seconds instead of waiting on back-office checks.'], ['Precious-metals trading company', 'positions, trades and settlements managed in one system instead of scattered spreadsheets.']], id: [['Perusahaan distribusi dan perdagangan kimia', 'tim sales menjawab pertanyaan harga B2B yang rumit dalam hitungan detik, tanpa menunggu pengecekan back office.'], ['Perusahaan perdagangan logam mulia', 'posisi, transaksi, dan settlement dikelola dalam satu sistem, tidak lagi tersebar di banyak spreadsheet.']] },
+    proof: { en: [['PT Adimitra Prima Lestari (chemical trading and distribution)', 'sales teams answer complex B2B pricing questions in seconds instead of waiting on back-office checks.'], ['Precious-metals trading company', 'positions, trades and settlements managed in one system instead of scattered spreadsheets.']], id: [['PT Adimitra Prima Lestari (distribusi dan perdagangan kimia)', 'tim sales menjawab pertanyaan harga B2B yang rumit dalam hitungan detik, tanpa menunggu pengecekan back office.'], ['Perusahaan perdagangan logam mulia', 'posisi, transaksi, dan settlement dikelola dalam satu sistem, tidak lagi tersebar di banyak spreadsheet.']] },
     start: { en: 'A consultation on the quote-to-close process, then an AI sales assistant.', id: 'Konsultasi proses dari penawaran sampai closing, lalu asisten sales berbasis AI.' } },
   { key: 'healthcare', color: COLORS.coral, name: { en: 'Healthcare and wellness', id: 'Kesehatan dan wellness' }, tag: { en: 'More patients served, without more admin.', id: 'Melayani lebih banyak pasien, tanpa menambah beban admin.' },
     short: { en: 'Patient communication, reminders and AI sales chat', id: 'Komunikasi pasien, pengingat, dan chat penjualan berbasis AI' },
@@ -350,100 +403,112 @@ export const industries = [
     proof: { en: [['Chirobone Wellness', 'AI chatbot CRM. 80% of sales closings handled by AI.'], ['Buteyko Indonesia', 'partner.']], id: [['Chirobone Wellness', 'chatbot CRM berbasis AI. 80% closing penjualan ditangani AI.'], ['Buteyko Indonesia', 'partner.']] },
     start: { en: 'An AI chatbot CRM implementation, plus training for the front-desk team.', id: 'Implementasi chatbot CRM berbasis AI, plus pelatihan untuk tim front desk.' } },
   { key: 'automotive', color: COLORS.amber, name: { en: 'Automotive services', id: 'Layanan otomotif' }, tag: { en: 'Daily operations that report themselves.', id: 'Operasional harian yang membuat laporannya sendiri.' },
-    short: { en: 'Ongoing AI partnership', id: 'Kemitraan AI berkelanjutan' },
+    short: { en: 'AI for content and reporting', id: 'AI untuk konten dan pelaporan' },
     challenges: { en: ['Sales data spread across daily exports', 'No clear view of repeat customers', 'Time-consuming manual reporting'], id: ['Data penjualan tersebar di ekspor harian', 'Tidak ada gambaran jelas soal pelanggan yang kembali', 'Pelaporan manual yang memakan waktu'] },
-    uses: { en: ['Automated daily sales recaps and reports', 'Customer and member identification', 'Service reminders and customer follow-up', 'Ongoing AI advisory across operations and sales'], id: ['Rekap dan laporan penjualan harian otomatis', 'Identifikasi pelanggan dan member', 'Pengingat servis dan follow-up pelanggan', 'Pendampingan AI berkelanjutan di operasional dan penjualan'] },
-    proof: { en: [['Dokter Mobil', 'ongoing AI partnership. Daily sales data is processed automatically, repeat customers are tagged as members, and the recap report lands in Google Drive every day.'], ['Fathan Mobil Sunter', 'one consultation session to see direct business impact.']], id: [['Dokter Mobil', 'kemitraan AI berkelanjutan. Data penjualan harian diolah otomatis, pelanggan yang kembali ditandai sebagai member, dan laporan rekap masuk ke Google Drive setiap hari.'], ['Fathan Mobil Sunter', 'cukup satu sesi konsultasi untuk melihat dampak langsung ke bisnis.']] },
-    start: { en: 'An ongoing AI partnership with monthly improvements.', id: 'Kemitraan AI berkelanjutan dengan penyempurnaan setiap bulan.' } },
+    uses: { en: ['Automated daily sales recaps and reports', 'Customer and member identification', 'Service reminders and customer follow-up', 'Marketing content created with AI'], id: ['Rekap dan laporan penjualan harian otomatis', 'Identifikasi pelanggan dan member', 'Pengingat servis dan follow-up pelanggan', 'Konten marketing yang dibuat dengan AI'] },
+    proof: { en: [['Dokter Mobil', 'marketing content use cases and streamlined internal reporting. Daily sales data is processed automatically, repeat customers are tagged as members, and the recap report lands in Google Drive every day.'], ['Fathan Mobil Sunter', 'one consultation session to see direct business impact.']], id: [['Dokter Mobil', 'use case konten marketing dan pelaporan internal yang lebih rapi. Data penjualan harian diolah otomatis, pelanggan yang kembali ditandai sebagai member, dan laporan rekap masuk ke Google Drive setiap hari.'], ['Fathan Mobil Sunter', 'cukup satu sesi konsultasi untuk melihat dampak langsung ke bisnis.']] },
+    start: { en: 'A project covering one marketing content use case and one internal reporting use case.', id: 'Proyek dengan satu use case konten marketing dan satu use case pelaporan internal.' } },
 ];
 
 export const alsoWorking: LL = {
-  en: ['Investment and finance: Sweef Capital (10 portfolio companies trained)', 'Coaching and education: Top Coach Indonesia (up to 15x productivity), Teras Consulting, Trihita Alam Eco School', 'Non-profits: Yayasan Sisi Baik', 'Media and community: The Seven Percent, CryptoGen'],
-  id: ['Investasi dan keuangan: Sweef Capital (10 perusahaan portofolio dilatih)', 'Coaching dan pendidikan: Top Coach Indonesia (produktivitas hingga 15x), Teras Consulting, Trihita Alam Eco School', 'Organisasi nirlaba: Yayasan Sisi Baik', 'Media dan komunitas: The Seven Percent, CryptoGen'],
+  en: ['Coaching and education: Top Coach Indonesia (up to 15x productivity), Teras Consulting, Trihita Alam Eco School', 'Non-profits: Yayasan Sisi Baik'],
+  id: ['Coaching dan pendidikan: Top Coach Indonesia (produktivitas hingga 15x), Teras Consulting, Trihita Alam Eco School', 'Organisasi nirlaba: Yayasan Sisi Baik'],
 };
 
 /* Client strip: logo files in public/assets/clients, then names that have no logo yet.
-   height: display height in px on desktop (about 85% on mobile), tuned so logos look even.
+   height: display height in px on desktop (smaller on mobile). Clients are sized so every logo covers about the same
+   visual area: height = 58 / sqrt(width / height), nudged by ink density (thin wordmarks a little taller, solid ones
+   a little shorter), clamped to 18 to 52 (Menara Santosa, a narrow mark, 58). Recompute with the same rule when a logo is added or replaced.
    color: true = full-colour logo shown as is; otherwise a white file, shown grey via CSS until a colour version arrives. */
 export type Client = { name: string; logo?: string; w?: number; h?: number; height?: number; color?: boolean };
 export const clients: Client[] = [
-  { name: 'Pertamina', logo: 'pertamina.webp', w: 900, h: 210, height: 24, color: true },
-  { name: 'Pertamina International Shipping', logo: 'pertamina-international-shipping.webp', w: 672, h: 134, height: 26, color: true },
-  { name: 'MDS Retailing (Matahari)', logo: 'mds-retailing.webp', w: 281, h: 185, height: 32, color: true },
-  { name: 'Manulife', logo: 'manulife.webp', w: 600, h: 110, height: 22, color: true },
-  { name: 'Allianz', logo: 'allianz.webp', w: 600, h: 156, height: 26, color: true },
-  { name: 'Coursera', logo: 'coursera.png', w: 294, h: 42, height: 16, color: true },
-  { name: 'Assegaf Hamzah & Partners', logo: 'ahp.webp', w: 900, h: 289, height: 38, color: true },
-  { name: 'Sweef Capital', logo: 'sweef-capital.webp', w: 464, h: 358, height: 40, color: true },
-  { name: 'Menara Santosa', logo: 'menara-santosa.webp', w: 143, h: 340, height: 48, color: true },
-  { name: 'Dokter Mobil', logo: 'dokter-mobil.webp', w: 314, h: 148, height: 40, color: true },
-  { name: 'Top Coach Indonesia', logo: 'top-coach-indonesia.webp', w: 600, h: 116, height: 26, color: true },
-  { name: 'Buteyko Indonesia', logo: 'buteyko-indonesia.webp', w: 327, h: 346, height: 46, color: true },
-  { name: 'Indevco', logo: 'indevco.webp', w: 196, h: 58, height: 24, color: true },
-  { name: 'Kayella Consumer Partners', logo: 'kayella.webp', w: 299, h: 163, height: 40, color: true },
-  { name: 'PT Adimitra Prima Lestari', logo: 'adimitra.webp', w: 600, h: 182, height: 38, color: true },
-  { name: 'PT Sagateknindo Sejati', logo: 'sagateknindo.webp', w: 600, h: 595, height: 48, color: true },
+  { name: 'Pertamina', logo: 'pertamina.webp', w: 514, h: 120, height: 30, color: true },
+  { name: 'Pertamina International Shipping', logo: 'pertamina-international-shipping.webp', w: 602, h: 120, height: 29, color: true },
+  { name: 'MDS Retailing (Matahari)', logo: 'mds-retailing.webp', w: 182, h: 120, height: 44, color: true },
+  { name: 'Manulife', logo: 'manulife.webp', w: 600, h: 110, height: 25, color: true },
+  { name: 'Allianz', logo: 'allianz.webp', w: 462, h: 120, height: 29, color: true },
+  { name: 'Coursera', logo: 'coursera.webp', w: 294, h: 42, height: 18, color: true },
+  { name: 'Assegaf Hamzah & Partners', logo: 'ahp.webp', w: 374, h: 120, height: 36, color: true },
+  { name: 'Sweef Capital', logo: 'sweef-capital.webp', w: 156, h: 120, height: 50, color: true },
+  { name: 'Menara Santosa', logo: 'menara-santosa.webp', w: 50, h: 120, height: 58, color: true },
+  { name: 'Dokter Mobil', logo: 'dokter-mobil.webp', w: 255, h: 120, height: 40, color: true },
+  { name: 'Top Coach Indonesia', logo: 'top-coach-indonesia.webp', w: 600, h: 116, height: 23, color: true },
+  { name: 'Buteyko Indonesia', logo: 'buteyko-indonesia.webp', w: 113, h: 120, height: 52, color: true },
+  { name: 'Indevco', logo: 'indevco.webp', w: 196, h: 58, height: 34, color: true },
+  { name: 'Kayella Consumer Partners', logo: 'kayella.webp', w: 220, h: 120, height: 51, color: true },
+  { name: 'SYCA (Start Your Content Academy)', logo: 'syca.webp', w: 202, h: 120, height: 46, color: true },
+  { name: 'PT Adimitra Prima Lestari', logo: 'adimitra.webp', w: 396, h: 120, height: 31, color: true },
+  { name: 'PT Sagateknindo Sejati', logo: 'sagateknindo.webp', w: 121, h: 120, height: 52, color: true },
   { name: 'PT Istana Karang Laut', logo: 'istana-karang-laut.webp', w: 200, h: 93, height: 40, color: true },
-  { name: 'Folago', logo: 'folago.webp', w: 900, h: 226, height: 28, color: true },
-  { name: 'InsurAktif', logo: 'insuraktif.webp', w: 338, h: 73, height: 24, color: true },
-  { name: 'CryptoGen', logo: 'cryptogen.webp', w: 561, h: 137, height: 26, color: true },
-  { name: 'IT’s Buah', logo: 'its-buah.webp', w: 430, h: 458, height: 48, color: true },
-  { name: 'One Vision', logo: 'one-vision.webp', w: 235, h: 256, height: 46, color: true },
+  { name: 'Folago', logo: 'folago.webp', w: 478, h: 120, height: 28, color: true },
+  { name: 'InsurAktif', logo: 'insuraktif.webp', w: 338, h: 73, height: 28, color: true },
+  { name: 'CryptoGen', logo: 'cryptogen.webp', w: 491, h: 120, height: 32, color: true },
+  { name: 'IT’s Buah', logo: 'its-buah.webp', w: 113, h: 120, height: 52, color: true },
+  { name: 'One Vision', logo: 'one-vision.webp', w: 110, h: 120, height: 52, color: true },
 ];
 
-/* Ecosystem partners (About page), not clients. Same shape as Client. IDMC's white-on-black logo is shown with dark letters and the colour svo.ai mark. */
+/* Ecosystem partners (About page), not clients. Same shape and sizing rule as Client. IDMC's white-on-black logo is shown with dark letters and the colour svo.ai mark. */
 export const partners: Client[] = [
-  { name: 'Exabytes', logo: 'exabytes.webp', w: 752, h: 162, height: 24, color: true },
-  { name: 'Hostinger', logo: 'hostinger.webp', w: 563, h: 316, height: 40, color: true },
-  { name: 'IDMC (powered by svo.ai)', logo: 'idmc.webp', w: 650, h: 292, height: 36, color: true },
-  { name: 'Denka Robotics', logo: 'denka-robotics.webp', w: 147, h: 152, height: 46, color: true },
+  { name: 'Exabytes', logo: 'exabytes.webp', w: 557, h: 120, height: 28, color: true },
+  { name: 'Hostinger', logo: 'hostinger.webp', w: 214, h: 120, height: 48, color: true },
+  { name: 'IDMC (powered by svo.ai)', logo: 'idmc.webp', w: 267, h: 120, height: 36, color: true },
+  { name: 'Denka Robotics', logo: 'denka-robotics.webp', w: 116, h: 120, height: 52, color: true },
 ];
 
 /* Founding partners. social: personal Instagram and LinkedIn URLs; an empty string shows the icon without a link until the URL is filled in. */
 export const team = [
   { i: 'ES', photo: '/assets/team/edward-santoso.webp', name: 'Edward Santoso', color: COLORS.blue,
     role: { en: 'Founding Partner · Chief AI Officer', id: 'Founding Partner · Chief AI Officer' },
-    short: { en: 'Founder of The Seven Percent (500K+ community) and host of the Game of Life podcast. Has trained and advised 300+ companies on bringing AI into their work.', id: 'Founder The Seven Percent (komunitas 500K+) dan host podcast Game of Life. Telah melatih dan mendampingi 300+ perusahaan dalam membawa AI ke pekerjaan sehari-hari.' },
-    bio: { en: ['Founder of The Seven Percent (500K+ community) and host of the Game of Life podcast (586K+ YouTube views).', 'Edward has trained and advised 300+ companies on bringing AI into their work, and speaks at events such as Top Coach Indonesia and BrainBoost. He runs his own media business on a team of AI agents.'], id: ['Founder The Seven Percent (komunitas 500K+) dan host podcast Game of Life (586K+ views di YouTube).', 'Edward telah melatih dan mendampingi 300+ perusahaan dalam membawa AI ke pekerjaan sehari-hari, dan menjadi pembicara di berbagai acara seperti Top Coach Indonesia dan BrainBoost. Ia menjalankan bisnis medianya sendiri dengan tim AI agent.'] },
-    links: [['edvvardsantoso.com', 'https://edvvardsantoso.com'], ['@the7percent.co', 'https://www.instagram.com/the7percent.co/']],
-    social: { instagram: '', linkedin: '' } },
+    short: { en: 'Founder of <a href="https://www.instagram.com/the7percent.co/" target="_blank" rel="noopener">The Seven Percent</a> (500K+ community) and host of the Game of Life podcast. Has trained and advised 300+ companies on bringing AI into their work.', id: 'Founder <a href="https://www.instagram.com/the7percent.co/" target="_blank" rel="noopener">The Seven Percent</a> (komunitas 500K+) dan host podcast Game of Life. Telah melatih dan mendampingi 300+ perusahaan dalam membawa AI ke pekerjaan sehari-hari.' },
+    bio: { en: ['Founder of <a href="https://www.instagram.com/the7percent.co/" target="_blank" rel="noopener">The Seven Percent</a> (500K+ community) and host of the Game of Life podcast (586K+ YouTube views).', 'Edward has trained and advised 300+ companies on bringing AI into their work, and speaks at events such as Top Coach Indonesia and BrainBoost. He runs his own media business on a team of AI agents.'], id: ['Founder <a href="https://www.instagram.com/the7percent.co/" target="_blank" rel="noopener">The Seven Percent</a> (komunitas 500K+) dan host podcast Game of Life (586K+ views di YouTube).', 'Edward telah melatih dan mendampingi 300+ perusahaan dalam membawa AI ke pekerjaan sehari-hari, dan menjadi pembicara di berbagai acara seperti Top Coach Indonesia dan BrainBoost. Ia menjalankan bisnis medianya sendiri dengan tim AI agent.'] },
+    links: [['edvvardsantoso.com', 'https://edvvardsantoso.com']],
+    social: { instagram: 'https://www.instagram.com/edvvardsantoso/', linkedin: 'https://www.linkedin.com/in/edward-santoso/' } },
   { i: 'EW', photo: '/assets/team/enrico-wikarsa.webp', name: 'Enrico Wikarsa', color: COLORS.green,
     role: { en: 'Founding Partner · AI-Ready System Architect', id: 'Founding Partner · AI-Ready System Architect' },
-    short: { en: 'Former tech investment banker ($115M+ in growth-stage deals). Builds AI systems, ERP integrations and SaaS for manufacturing, distribution and insurance. Holds Anthropic Academy certifications.', id: 'Mantan tech investment banker (transaksi growth-stage senilai $115M+). Membangun sistem AI, integrasi ERP, dan SaaS untuk manufaktur, distribusi, dan asuransi. Bersertifikasi Anthropic Academy.' },
-    bio: { en: ['Former tech investment banker at Favour Capital ($115M+ in Series B and C transactions across Southeast Asia).', 'Enrico builds AI systems, ERP integrations and SaaS platforms for manufacturing, distribution and insurance, including InsurAktif. He holds Anthropic Academy certifications and studied Finance at The Chinese University of Hong Kong, Shenzhen.'], id: ['Mantan tech investment banker di Favour Capital (transaksi Series B dan C senilai $115M+ di Asia Tenggara).', 'Enrico membangun sistem AI, integrasi ERP, dan platform SaaS untuk manufaktur, distribusi, dan asuransi, termasuk InsurAktif. Bersertifikasi Anthropic Academy, lulusan Finance dari The Chinese University of Hong Kong, Shenzhen.'] },
+    // short is shown on the homepage and may contain links (rendered as HTML)
+    short: { en: 'Former tech investment banker ($100M+ in APAC growth-stage deals) turned serial product builder. Has shipped custom ERP and operational systems for manufacturing, <a href="https://insuraktif.site" target="_blank" rel="noopener">InsurAktif</a> and <a href="https://geoready.id" target="_blank" rel="noopener">GEOReady</a>, backed by Anthropic Academy certifications.', id: 'Mantan tech investment banker ($100M+ dalam transaksi growth-stage di APAC) yang kini menjadi serial product builder. Telah membangun sistem ERP dan operasional khusus untuk manufaktur, <a href="https://insuraktif.site" target="_blank" rel="noopener">InsurAktif</a> dan <a href="https://geoready.id" target="_blank" rel="noopener">GEOReady</a>, didukung sertifikasi Anthropic Academy.' },
+    bio: { en: ['Former tech investment banker at Favour Capital ($115M+ in Series B and C transactions across Southeast Asia).', 'Enrico builds AI systems, ERP integrations and SaaS platforms for manufacturing, distribution and insurance, including InsurAktif. He holds Anthropic Academy certifications and studied Finance at CUHK-Shenzhen.'], id: ['Mantan tech investment banker di Favour Capital (transaksi Series B dan C senilai $115M+ di Asia Tenggara).', 'Enrico membangun sistem AI, integrasi ERP, dan platform SaaS untuk manufaktur, distribusi, dan asuransi, termasuk InsurAktif. Bersertifikasi Anthropic Academy, lulusan Finance dari CUHK-Shenzhen.'] },
     links: [['enricowikarsa.com', 'https://enricowikarsa.com']],
-    social: { instagram: '', linkedin: '' } },
+    social: { instagram: 'https://www.instagram.com/enricowikarsa/', linkedin: 'https://www.linkedin.com/in/enricowikarsa/' } },
   { i: 'KE', photo: '/assets/team/kristian-ekachandra.webp', name: 'Kristian Ekachandra', color: COLORS.amber,
     role: { en: 'Founding Partner · AI Automation & Agents', id: 'Founding Partner · AI Automation & Agents' },
-    short: { en: 'AI solutions builder and creator of @aichandre (49K+ audience). Builds AI automations, WhatsApp chatbots and AI agents; founder of Sambungan.', id: 'AI solutions builder dan kreator @aichandre (audiens 49K+). Membangun otomasi AI, chatbot WhatsApp, dan AI agent; pendiri Sambungan.' },
-    bio: { en: ['AI solutions builder, trainer and creator of @aichandre (49K+ audience across YouTube, Instagram and TikTok; 105+ tutorial videos).', 'Kristian builds AI automations, WhatsApp chatbots, document assistants and AI agents, and founded Sambungan, a WhatsApp Business API and Instagram DM platform. As a Bangkit Academy mentor, he guided 50+ students to a graduation rate above 90%.'], id: ['AI solutions builder, trainer, dan kreator @aichandre (audiens 49K+ di YouTube, Instagram, dan TikTok; 105+ video tutorial).', 'Kristian membangun otomasi AI, chatbot WhatsApp, asisten dokumen, dan AI agent, serta mendirikan Sambungan, platform WhatsApp Business API dan Instagram DM. Sebagai mentor Bangkit Academy, ia membimbing 50+ mahasiswa dengan tingkat kelulusan di atas 90%.'] },
+    short: { en: 'AI solutions builder and creator of @aichandre (49K+ audience). Builds AI automations, WhatsApp chatbots and AI agents; founder of <a href="https://sambungan.com" target="_blank" rel="noopener">Sambungan</a>.', id: 'AI solutions builder dan kreator @aichandre (audiens 49K+). Membangun otomasi AI, chatbot WhatsApp, dan AI agent; pendiri <a href="https://sambungan.com" target="_blank" rel="noopener">Sambungan</a>.' },
+    bio: { en: ['AI solutions builder, trainer and creator of @aichandre (49K+ audience, 105+ tutorial videos).', 'Kristian builds AI automations, WhatsApp chatbots and AI agents, and founded <a href="https://sambungan.com" target="_blank" rel="noopener">Sambungan</a>, a WhatsApp Business API and Instagram DM platform. As a Bangkit Academy mentor, he guided 50+ students to a graduation rate above 90%.'], id: ['AI solutions builder, trainer, dan kreator @aichandre (audiens 49K+, 105+ video tutorial).', 'Kristian membangun otomasi AI, chatbot WhatsApp, dan AI agent, serta mendirikan <a href="https://sambungan.com" target="_blank" rel="noopener">Sambungan</a>, platform WhatsApp Business API dan Instagram DM. Sebagai mentor Bangkit Academy, ia membimbing 50+ mahasiswa dengan tingkat kelulusan di atas 90%.'] },
     links: [['aichandre.com', 'https://aichandre.com']],
-    social: { instagram: '', linkedin: '' } },
+    social: { instagram: 'https://www.instagram.com/aichandre/', linkedin: 'https://www.linkedin.com/in/kristian-ekachandra/' } },
   { i: 'RM', photo: '/assets/team/rizki-malik.webp', name: 'Rizki Malik', color: COLORS.coral,
     role: { en: 'Founding Partner · AI Creative & Marketing Specialist', id: 'Founding Partner · AI Creative & Marketing Specialist' },
     short: { en: 'AI trainer and creator known as Malikustik. Has produced AI content and product videos for 21 clients and brands, and builds AI agents for business teams.', id: 'AI trainer dan kreator yang dikenal sebagai Malikustik. Telah memproduksi konten dan video produk berbasis AI untuk 21 klien dan brand, serta membangun AI agent untuk tim bisnis.' },
-    bio: { en: ['AI trainer, coach and content creator known as Malikustik (14K+ Instagram followers).', 'Rizki has produced AI content and product videos for 21 clients and brands, including Top Coach Indonesia and IT’s Buah, and built a five-agent AI virtual office for MOC Group. He created an AI content e-course on Kuncie and was part of the AIU team for the Claude for Legal Professionals workshop at Assegaf Hamzah & Partners.'], id: ['AI trainer, coach, dan kreator konten yang dikenal sebagai Malikustik (14K+ followers Instagram).', 'Rizki telah memproduksi konten dan video produk berbasis AI untuk 21 klien dan brand, termasuk Top Coach Indonesia dan IT’s Buah, serta membangun AI virtual office berisi lima AI agent untuk MOC Group. Ia membuat e-course konten AI di Kuncie dan menjadi bagian dari tim AIU untuk workshop Claude untuk Profesional Hukum di Assegaf Hamzah & Partners.'] },
+    bio: { en: ['AI trainer, coach and creator behind Malikustik (14K+ Instagram followers).', 'Rizki has made AI content for 21 clients, including Top Coach Indonesia and IT’s Buah, and built a five-agent AI virtual office for MOC Group. He created a Kuncie e-course and helped run AIU’s Claude for Legal Professionals workshop at Assegaf Hamzah & Partners.'], id: ['AI trainer, coach, dan kreator di balik Malikustik (14K+ followers Instagram).', 'Rizki telah membuat konten AI untuk 21 klien, termasuk Top Coach Indonesia dan IT’s Buah, serta membangun AI virtual office lima agent untuk MOC Group. Ia membuat e-course di Kuncie dan turut membawakan workshop Claude untuk Profesional Hukum dari AIU di Assegaf Hamzah & Partners.'] },
     links: [['malikustik.id', 'https://malikustik.id']],
-    social: { instagram: '', linkedin: '' } },
+    social: { instagram: 'https://www.instagram.com/malikustik/', linkedin: 'https://www.linkedin.com/in/malikustik/' } },
 ];
 export const teamLine: L = { en: 'Four partners, one job: make AI matter to your business, and make sure it works.', id: 'Empat mitra, satu tugas: memastikan AI berdampak bagi bisnis Anda, dan benar-benar berjalan.' };
 
+/* About timeline (confirmed by Enrico, December 2026). y: big label, h: chapter title, t: text. */
 export const story = [
-  { y: '2025', t: { en: 'Edward Santoso, Kristian Ekachandra, Enrico Wikarsa and Rizki Malik found AI University & Agency.', id: 'Edward Santoso, Kristian Ekachandra, Enrico Wikarsa, dan Rizki Malik mendirikan AI University & Agency.' } },
-  { y: '2025 to 2026', t: { en: 'AIU builds custom AI and ERP systems for manufacturing, chemical, insurance and automotive businesses.', id: 'AIU membangun sistem AI dan ERP khusus untuk bisnis manufaktur, kimia, asuransi, dan otomotif.' } },
-  { y: '2026', t: { en: 'AIU’s training scales to 300+ companies, including Pertamina International Shipping, MDS Retailing (Matahari), Manulife and Allianz agencies, and Assegaf Hamzah & Partners.', id: 'Pelatihan AIU menjangkau 300+ perusahaan, termasuk Pertamina International Shipping, MDS Retailing (Matahari), agensi Manulife dan Allianz, serta Assegaf Hamzah & Partners.' } },
+  { y: '2025', h: { en: 'Four specialties, one team', id: 'Empat keahlian, satu tim' },
+    t: { en: 'Edward and Enrico met at a global AI conference in Bali and began building projects together. Kristian and Rizki joined through their work teaching AI online. AIU, founded as AI University & Agency, has focused on AI full time since day one.', id: 'Edward dan Enrico bertemu di sebuah konferensi AI global di Bali, lalu mulai mengerjakan proyek bersama. Kristian dan Rizki bergabung lewat karya mereka mengajarkan AI secara online. AIU, yang didirikan dengan nama AI University & Agency, fokus penuh pada AI sejak hari pertama.' } },
+  { y: 'Year one', yid: 'Tahun pertama', h: { en: 'Building for clients', id: 'Membangun untuk klien' },
+    t: { en: 'Our first year was hands-on implementation: AI marketing and digital products, automation workflows, and custom CRM and software for manufacturing, automotive and wellness businesses.', id: 'Tahun pertama kami berisi implementasi langsung: AI marketing dan produk digital, workflow otomasi, serta CRM dan software khusus untuk bisnis manufaktur, otomotif, dan wellness.' } },
+  { y: '2026', h: { en: 'Clients asked us to teach', id: 'Klien meminta kami mengajar' },
+    t: { en: 'Clients then asked us to train their own teams. Top Coach Indonesia was our first major program, and AIU became its official partner. Our training has since reached 300+ companies, alongside the AIU Masterclass online course and AI Boss Camp public workshops.', id: 'Klien kemudian meminta kami melatih tim mereka sendiri. Top Coach Indonesia menjadi program besar pertama kami, dan AIU menjadi partner resminya. Pelatihan kami kini telah menjangkau 300+ perusahaan, didukung kursus online AIU Masterclass dan workshop publik AI Boss Camp.' } },
+  { y: 'Today', yid: 'Hari ini', h: { en: 'Forward Deployed AI', id: 'Forward Deployed AI' },
+    t: { en: 'Since the second half of 2026 we work as a forward deployed team: we start with leadership, train from the top down, set the strategy, then build it with you.', id: 'Sejak paruh kedua 2026 kami bekerja sebagai tim forward deployed: dimulai dari pimpinan, melatih dari atas ke bawah, menyusun strategi, lalu membangunnya bersama Anda.' } },
 ];
 
 export const beliefs: LL = {
   en: ['Strategy is not deployment. A prototype is not production.', 'The goal isn’t tool familiarity. It’s operational competency.', 'The underlying AI may be similar. The workflow never is.', 'People stay in control. Every system has a human review point where it matters.'],
-  id: ['Strategi bukan implementasi. Prototipe bukan produksi.', 'Tujuannya bukan sekadar kenal tool, tapi mampu menjalankan operasional dengan AI.', 'AI-nya mungkin mirip. Alur kerjanya tidak pernah sama.', 'Manusia tetap memegang kendali. Setiap sistem punya titik review manusia di keputusan penting.'],
+  id: ['Strategi bukan implementasi. Prototipe bukan produksi.', 'Tujuannya bukan sekadar kenal tool, tapi mampu menjalankan operasional dengan AI.', 'AI-nya mirip. Alur kerjanya selalu berbeda.', 'Manusia tetap memegang kendali. Setiap sistem punya titik review manusia di keputusan penting.'],
 };
 
-export const ecosystem = [
-  { t: 'AIU Masterclass', url: 'https://aiumasterclass.web.id' },
-  { t: 'AI Boss Camp', url: 'https://aibosscamp.com' },
-  { t: 'KidsPreneur', url: '' },
-  { t: 'InsurAktif', url: '' },
+/* AIU's own products and ventures (About, Ecosystem row). logo: path under /public; height uses the same sizing rule
+   as Client. Without a logo the name shows as text. */
+export type Eco = { t: string; url: string; logo?: string; w?: number; h?: number; height?: number };
+export const ecosystem: Eco[] = [
+  { t: 'AIU Masterclass', url: 'https://aiumasterclass.web.id', logo: '/assets/ecosystem/aiu-masterclass.png', w: 900, h: 98, height: 17 },
+  { t: 'AI Boss Camp', url: 'https://aibosscamp.com', logo: '/assets/ecosystem/ai-boss-camp.png', w: 704, h: 208, height: 37 },
+  { t: 'KidsPreneur', url: 'https://www.kidspreneur.id', logo: '/assets/ecosystem/kidspreneur.png', w: 900, h: 229, height: 32 },
 ];
 
 export const EMAIL = 'aiuniversity2025@gmail.com';
@@ -464,4 +529,13 @@ export const faqCore: Record<'en' | 'id', [string, string][]> = {
     ['Bagaimana dengan data kami?', 'Setiap kerja sama dilindungi NDA, dan data Anda tidak pernah dipakai untuk melatih model AI. Data pribadi dikelola sesuai UU Pelindungan Data Pribadi (UU PDP), dan untuk data sensitif sistem bisa dijalankan secara private atau di server Anda sendiri.'],
     ['Bagaimana kerja sama dimulai?', 'Dengan proposal pelatihan atau konsultasi gratis. Ceritakan tentang tim Anda dan kami kirimkan proposal yang disesuaikan dalam 2 hari kerja, atau kami petakan satu alur kerja bersama Anda terlebih dulu.'],
   ],
+};
+
+// Stable schema.org @id for AIU, shared with enricowikarsa.com so both sites describe one organisation. An identifier, not a link: keep it unchanged if the AIU domain moves.
+export const ORG_ID = 'https://www.enricowikarsa.com/id/aiu/#organization';
+
+// AIU company social accounts (confirmed by Enrico, December 2026)
+export const SOCIAL = {
+  instagram: 'https://www.instagram.com/aiuna.co/',
+  linkedin: 'https://www.linkedin.com/company/aiuniversity-agency/',
 };

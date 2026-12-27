@@ -52,8 +52,8 @@
     var once = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); once.unobserve(e.target); } });
     }, { threshold: 0.35 });
-    $$('.fcard, .vault').forEach(function (el) { once.observe(el); });
-  } else $$('.fcard, .vault').forEach(function (el) { el.classList.add('is-in'); });
+    $$('.fcard, .vault, .ind__rows').forEach(function (el) { once.observe(el); });
+  } else $$('.fcard, .vault, .ind__rows').forEach(function (el) { el.classList.add('is-in'); });
 
   /* 3. program builder: hours, suggested format, and the format index sent to the proposal form */
   $$('form[data-mb]').forEach(function (form) {

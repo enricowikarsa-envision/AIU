@@ -3,33 +3,35 @@ import Base from '../layouts/Base.astro';
 import Lit from '../components/Lit.astro';
 import Logo from '../components/Logo.astro';
 import { t, r, wa, WA, WA_DISPLAY, type Lang } from '../i18n/ui';
-import { pillars, stages, levels, industries, principles, team, faqCore, stats, statsNote, results, ownership } from '../data/site';
-import LogoRow from '../components/LogoRow.astro';
+import { statues, pillars, stages, levels, industries, principles, team, faqCore, stats, statsNote, ownership } from '../data/site';
+import LogoMarquee from '../components/LogoMarquee.astro';
+import Testimonials from '../components/Testimonials.astro';
+import { icon, INDUSTRY_ICONS } from '../data/icons';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
 const C = {
   en: {
-    title: 'AIU · AI training and AI systems for Indonesian companies',
-    desc: 'AI University & Agency trains your teams, builds the AI systems they run, and stays until it works in production. Forward-deployed AI for Indonesian companies.',
+    title: 'AIU · Corporate AI training and implementation in Indonesia',
+    desc: 'AIU trains your teams, builds the AI systems they run, and stays until it works in production. Forward Deployed AI for Indonesian companies.',
     h1: ['AI that works', 'inside your business.'],
-    sub: 'We train your people, build the systems they run, and stay until it works in production. Forward-deployed AI for Indonesian companies.',
+    sub: 'Corporate AI training and implementation for Indonesian companies. We train your people, build the systems they run, and stay until it works in production.', subHow: 'How we work:', subFda: 'Forward Deployed AI',
     score: 'Check your AI score',
     beatH: 'Not a workshop that ends on Friday.',
     beatP: 'We sit inside your team, map the work, build the system, and stay through adoption. Content, operations and growth.',
-    gapA: 'AI adoption is easy.', gapB: 'Making it part of how your company runs is not.',
+    gapA: 'AI adoption is easy.', gapB: 'Making it how your company runs is not.',
     gapLede: 'Access stopped being the problem. The hard part is fitting AI into real workflows, internal data, existing systems and the people who run them.',
     symptoms: [['Fragmented usage', 'Every team experiments alone, with no shared way of working.'], ['Manual bottlenecks', 'Your best people still spend the week on repetitive work.'], ['Disconnected data', 'Knowledge sits in documents, spreadsheets, CRMs and inboxes.'], ['Pilots that stall', 'The demo impressed. Nobody uses it three months later.']],
     clientsLabel: 'Trusted by teams at',
     svcLabel: 'What we do', svcA: 'Training is where we start.', svcB: 'Systems are what we leave behind.',
     typical: 'Typical start', allServices: 'All services in detail',
     methodH: 'From the first training to everyday use.',
-    methodP: 'Most providers do one piece. Some only train, some only build. AIU covers all four stages, so nothing is lost between them. Tap a stage to see what you leave with.',
-    leaveWith: 'You leave with', tap: 'Tap to see the outcome', again: 'We build it with you, hand you the keys, and move to your next use case.', howMore: 'See how we work',
-    capLabel: 'Capability building', capA: 'The objective is not tool familiarity.', capB: 'It is operational competency.',
+    methodP: 'AIU covers all four stages with one team, so nothing is lost between them.',
+    leaveWith: 'You leave with', again: 'We build it with you, hand you the keys, and move to your next use case.', howMore: 'See how we work',
+    capLabel: 'Capability building', capA: 'Not tool familiarity.', capB: 'Operational competency.',
     capFoot: '1 to 2 day intensives · Real business use cases · Automation and creative AI · Post-training advisory',
-    indH: 'The AI may be similar. The workflow never is.', indP: 'Every industry runs on different rules, data and people. We design training and systems around how yours actually works.', indMore: 'See industries and case studies',
-    resH: 'Production systems, not demonstrations.', resMore: 'See all case studies',
+    indH: 'The AI may be similar. The workflow never is.', indP: 'Every industry runs on different rules, data and people. We design training and systems around how yours actually works.', indMore: 'See industries and case studies', indAll: 'See all {n} industries',
+    resH: 'Production systems, not demonstrations.', resMore: 'See industries',
     scoreLabel: 'AI opportunity score', scoreH: 'Where will AI pay off first?', scoreP: 'Pick one workflow you would like to improve. Rate it on the six factors we use in every assessment.',
     factors: [['Business impact', 'How much revenue, cost, speed or quality is at stake?'], ['Process readiness', 'Is the workflow clear, repeated and standardized?'], ['Data readiness', 'Is the information it needs available and structured?'], ['Integration ease', 'How easy is it to connect the systems involved?'], ['Human oversight', 'Are review, approval and escalation points clear?'], ['Deployment feasibility', 'Are effort, risk and team adoption manageable?']],
     bands: ['Ready to build', 'Pilot-ready, with some preparation', 'Map before you build'],
@@ -41,37 +43,37 @@ const C = {
     prinH: 'Six principles behind every engagement.', prinP: 'We do not engineer AI around the tool. We engineer it around how your business actually operates.',
     faqH: 'Questions we get asked', faqP: 'Still unsure? Ask us directly in a free consultation.', faqMore: 'How we work',
     faqExtra: [
-      ['How much does it cost?', 'It depends on the scope: how many people take part, the format, and which workflows and systems are involved. After a short call we send a tailored proposal within 2 working days, covering program design, format, agenda and investment, before any work starts.'],
+      ['How much does it cost?', 'As a rough guide, training programs start from Rp 15 million and go up to about Rp 35 million. The exact price depends on the modules, the format and the location, plus which workflows and systems are involved. After a short call we send a tailored proposal within 2 working days, covering program design, format, agenda and investment, before any work starts.'],
       ['How long does it take?', 'Training runs from a 1 to 2 hour keynote to a half-day workshop, a 1-day intensive or a 2-day intensive program. For automation and internal systems, the timeline depends on the workflow and the systems involved, and we agree it in the proposal before we build.'],
-      ['Which industries do you work with?', 'Insurance, legal and professional services, energy and shipping, retail and consumer, manufacturing, trading and distribution, healthcare and wellness, and automotive services, plus finance, education, non-profits and media.'],
+      ['Which industries do you work with?', 'We work in depth across 11 sectors: insurance; financial services and investment; legal and professional services; energy, shipping and industrial; real estate, property and construction; retail and consumer; media, marketing and creative agencies; manufacturing; trading and distribution; healthcare and wellness; and automotive services. We also work with coaching and education companies and non-profits.'],
     ],
-    teamH: 'Built by operators, not just presenters.', teamMore: 'About AIU',
+    teamH: 'Four specialties, one team.', teamP: 'We spent our first year building AI systems for clients. Corporate training came after, when clients asked us to teach their teams.', teamMore: 'Our story',
     closeH: "Let's build AI your team actually uses.", closeP: "Tell us about your team and we'll send a training proposal tailored to your workflows within 2 working days. Or start with a free consultation, in Bahasa Indonesia or English.",
     reasonsLabel: 'Or start with what is pushing you',
     reasons: ['Our team has AI licenses nobody really uses', 'Leadership is asking what AI is delivering', 'One manual workflow eats hours every week', 'We need more content than our team can make', 'We are not sure where to start'],
     reasonMsg: 'Hi AIU, ',
   },
   id: {
-    title: 'AIU · Pelatihan AI dan sistem AI untuk perusahaan Indonesia',
-    desc: 'AI University & Agency melatih tim Anda, membangun sistem AI yang mereka jalankan, dan mendampingi sampai benar-benar berjalan di perusahaan Anda.',
+    title: 'AIU · Pelatihan AI perusahaan dan implementasi AI di Indonesia',
+    desc: 'AIU melatih tim Anda, membangun sistem AI yang mereka jalankan, dan mendampingi sampai benar-benar berjalan. Forward Deployed AI untuk perusahaan Indonesia.',
     h1: ['AI yang bekerja', 'di dalam bisnis Anda.'],
-    sub: 'Kami melatih tim Anda, membangun sistem yang mereka jalankan, dan mendampingi sampai benar-benar berjalan. AI forward-deployed untuk perusahaan Indonesia.',
+    sub: 'Pelatihan dan implementasi AI untuk perusahaan Indonesia. Kami melatih tim Anda, membangun sistem yang mereka jalankan, dan mendampingi sampai benar-benar berjalan.', subHow: 'Cara kerja kami:', subFda: 'Forward Deployed AI',
     score: 'Cek skor AI Anda',
     beatH: 'Bukan workshop yang selesai hari Jumat.',
     beatP: 'Kami bekerja di dalam tim Anda, memetakan pekerjaan, membangun sistemnya, dan mendampingi sampai diadopsi. Konten, operasional, dan pertumbuhan.',
-    gapA: 'Mengadopsi AI itu mudah.', gapB: 'Menjadikannya bagian dari cara perusahaan berjalan, tidak.',
+    gapA: 'Adopsi AI itu mudah.', gapB: 'Menjalankannya tiap hari, tidak.',
     gapLede: 'Akses bukan lagi masalah. Tantangannya adalah memasukkan AI ke dalam alur kerja nyata, data internal, sistem yang sudah ada, dan orang-orang yang menjalankannya.',
     symptoms: [['Penggunaan terpecah', 'Setiap tim bereksperimen sendiri, tanpa cara kerja bersama.'], ['Hambatan manual', 'Orang terbaik Anda masih menghabiskan minggunya untuk pekerjaan berulang.'], ['Data terpisah-pisah', 'Pengetahuan tersebar di dokumen, spreadsheet, CRM, dan kotak masuk.'], ['Pilot yang mandek', 'Demonya mengesankan. Tiga bulan kemudian, tidak ada yang memakainya.']],
     clientsLabel: 'Dipercaya oleh tim di',
-    svcLabel: 'Layanan kami', svcA: 'Pelatihan adalah titik awal kami.', svcB: 'Sistem adalah yang kami tinggalkan.',
+    svcLabel: 'Layanan kami', svcA: 'Pelatihan titik awalnya.', svcB: 'Sistem yang kami tinggalkan.',
     typical: 'Biasanya dimulai dari', allServices: 'Lihat detail semua layanan',
-    methodH: 'Dari pelatihan pertama sampai dipakai setiap hari.',
-    methodP: 'Kebanyakan penyedia hanya mengerjakan satu bagian: ada yang hanya melatih, ada yang hanya membangun. AIU mengerjakan keempat tahap, jadi tidak ada yang hilang di tengah jalan. Ketuk tiap tahap untuk melihat hasilnya.',
-    leaveWith: 'Hasil untuk Anda', tap: 'Ketuk untuk melihat hasil', again: 'Kami bangun bersama Anda, serahkan kuncinya, lalu lanjut ke kebutuhan Anda berikutnya.', howMore: 'Lihat cara kerja kami',
-    capLabel: 'Pengembangan kapabilitas', capA: 'Tujuannya bukan sekadar mengenal alat.', capB: 'Tujuannya kompetensi operasional.',
+    methodH: 'Dari pelatihan ke pemakaian harian.',
+    methodP: 'AIU mengerjakan keempat tahap dengan satu tim, jadi tidak ada yang hilang di tengah jalan.',
+    leaveWith: 'Hasil untuk Anda', again: 'Kami bangun bersama Anda, serahkan kuncinya, lalu lanjut ke kebutuhan Anda berikutnya.', howMore: 'Lihat cara kerja kami',
+    capLabel: 'Pengembangan kapabilitas', capA: 'Bukan sekadar kenal alat,', capB: 'tapi kompetensi operasional.',
     capFoot: 'Program intensif 1 sampai 2 hari · Kasus bisnis nyata · AI untuk otomasi dan kreatif · Pendampingan pascapelatihan',
-    indH: 'AI-nya mungkin mirip. Alur kerjanya tidak pernah sama.', indP: 'Setiap industri punya aturan, data, dan orang yang berbeda. Kami merancang pelatihan dan sistem sesuai cara kerja industri Anda.', indMore: 'Lihat industri dan studi kasus',
-    resH: 'Sistem yang berjalan, bukan sekadar demo.', resMore: 'Lihat semua studi kasus',
+    indH: 'AI-nya mirip. Alur kerjanya selalu berbeda.', indP: 'Setiap industri punya aturan, data, dan orang yang berbeda. Kami merancang pelatihan dan sistem sesuai cara kerja industri Anda.', indMore: 'Lihat industri dan studi kasus', indAll: 'Lihat semua {n} industri',
+    resH: 'Sistem yang berjalan, bukan sekadar demo.', resMore: 'Lihat industri',
     scoreLabel: 'Skor peluang AI', scoreH: 'Di mana AI paling cepat memberi hasil?', scoreP: 'Pilih satu alur kerja yang ingin Anda perbaiki. Nilai dengan enam faktor yang kami gunakan di setiap asesmen.',
     factors: [['Dampak bisnis', 'Seberapa besar pendapatan, biaya, kecepatan, atau kualitas yang dipertaruhkan?'], ['Kesiapan proses', 'Apakah alur kerjanya jelas, berulang, dan terstandar?'], ['Kesiapan data', 'Apakah informasi yang dibutuhkan tersedia dan terstruktur?'], ['Kemudahan integrasi', 'Seberapa mudah menghubungkan sistem yang terlibat?'], ['Pengawasan manusia', 'Apakah titik tinjauan, persetujuan, dan eskalasi sudah jelas?'], ['Kelayakan implementasi', 'Apakah upaya, risiko, dan adopsi tim masih terkelola?']],
     bands: ['Siap dibangun', 'Siap untuk pilot, dengan sedikit persiapan', 'Petakan dulu sebelum membangun'],
@@ -83,11 +85,11 @@ const C = {
     prinH: 'Enam prinsip di balik setiap kerja sama.', prinP: 'Kami tidak merancang AI di sekitar alatnya. Kami merancangnya di sekitar cara bisnis Anda benar-benar berjalan.',
     faqH: 'Pertanyaan yang sering diajukan', faqP: 'Masih ragu? Tanyakan langsung di konsultasi gratis.', faqMore: 'Cara kerja kami',
     faqExtra: [
-      ['Berapa biayanya?', 'Tergantung cakupannya: berapa banyak peserta, alur kerja mana yang dilibatkan, dan sistem apa yang perlu dihubungkan. Setelah panggilan gratis 20 menit, kami mengirim proposal tertulis untuk langkah pertama, lengkap dengan harganya, sebelum pekerjaan dimulai.'],
+      ['Berapa biayanya?', 'Sebagai gambaran, program pelatihan mulai dari Rp 15 juta hingga sekitar Rp 35 juta. Harga pastinya tergantung modul, format, dan lokasi, serta alur kerja dan sistem yang dilibatkan. Setelah panggilan gratis 20 menit, kami mengirim proposal tertulis untuk langkah pertama, lengkap dengan harganya, sebelum pekerjaan dimulai.'],
       ['Berapa lama prosesnya?', 'Program pelatihan berjalan sebagai intensif 1 sampai 2 hari. Untuk otomasi dan sistem internal, durasinya tergantung pada alur kerja dan sistem yang terlibat, dan kami sepakati dalam proposal sebelum mulai membangun.'],
-      ['Industri apa saja yang Anda tangani?', 'Terutama manufaktur, perdagangan dan distribusi, serta kesehatan. Kami juga pernah bekerja dengan brand konsumen dan ritel, jasa profesional, logistik, otomotif, asuransi, dan bisnis keluarga, di antaranya.'],
+      ['Industri apa saja yang Anda tangani?', 'Kami bekerja secara mendalam di 11 sektor: asuransi; jasa keuangan dan investasi; hukum dan jasa profesional; energi, pelayaran, dan industri; real estate, properti, dan konstruksi; ritel dan consumer; media, marketing, dan agensi kreatif; manufaktur; perdagangan dan distribusi; kesehatan dan wellness; serta layanan otomotif. Kami juga bekerja dengan perusahaan coaching dan pendidikan serta organisasi nirlaba.'],
     ],
-    teamH: 'Dibangun oleh praktisi, bukan sekadar pembicara.', teamMore: 'Tentang AIU',
+    teamH: 'Empat keahlian, satu tim.', teamP: 'Tahun pertama kami habiskan untuk membangun sistem AI bagi klien. Pelatihan korporat datang setelahnya, ketika klien meminta kami melatih tim mereka.', teamMore: 'Perjalanan kami',
     closeH: 'Mari bangun AI yang benar-benar dipakai tim Anda.', closeP: 'Ceritakan tentang tim Anda dan kami kirimkan proposal pelatihan yang disesuaikan dengan alur kerja Anda dalam 2 hari kerja. Atau mulai dengan konsultasi gratis, dalam Bahasa Indonesia atau Inggris.',
     reasonsLabel: 'Atau mulai dari yang paling mendesak',
     reasons: ['Tim kami punya lisensi AI, tapi jarang dipakai', 'Pimpinan menanyakan hasil nyata dari AI', 'Satu alur kerja manual menyita berjam-jam setiap minggu', 'Kami butuh konten lebih banyak dari kapasitas tim', 'Kami belum tahu harus mulai dari mana'],
@@ -100,9 +102,9 @@ const faqs: [string, string][] = [fc[4], fx[0], fx[1], fc[0], fc[1], fx[2], fc[2
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) };
 const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.startAt, names: nameNames, msg: C.scoreMsg, wa: WA };
 ---
-<Base lang={lang} title={C.title} description={C.desc} route="home" solidNav={false} footer={false} jsonld={[faqLd]}>
+<Base lang={lang} title={C.title} description={C.desc} route="home" solidNav={false} jsonld={[faqLd]} heroImg={statues.hero.src}>
 <!-- 1 · HERO: pin + five planes. The peak. -->
-<section id="hero" data-sc-act="pin" data-sc-span="3.2" data-sc-drift="#f4f3ef" data-light="0" data-bgfx-heal>
+<section id="hero" data-sc-act="pin" data-sc-span="3.2" data-sc-span-sm="2.2" data-sc-drift="#f4f3ef" data-light="0" data-bgfx-heal>
   <div data-sc-stage class="hero__stage">
     <div class="h-aura aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <canvas class="h-aura bgfx" data-bgfx="smear" data-bg="#f1f0ec" aria-hidden="true"></canvas>
@@ -111,14 +113,16 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
       <div class="glass"></div>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="50,0.5 99.5,99.8 0.5,99.8" fill="none" stroke="rgb(255 255 255 / .95)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
     </div>
-    <h1 class="h-title d-xl"><span>{C.h1[0]}</span> <span>{C.h1[1]}</span></h1>
+    <h1 class="h-title d-xl"><span>{C.h1[0]}</span><span>{C.h1[1]}</span></h1>
     <Lit name="hero" lang={lang} class="h-subject" eager />
     <div class="h-fore" aria-hidden="true">
       {['a', 'b', 'c'].map((k) => <div class={`shard shard--${k}`}><div class="glass"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="50,0.5 99.5,99.5 0.5,99.5" fill="none" stroke="rgb(255 255 255 / .9)" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg></div>)}
     </div>
     <div class="h-haze" aria-hidden="true"></div>
     <div class="h-sub">
+      <span class="mono h-tag">AIU · AI for You</span>
       <p>{C.sub}</p>
+      <p class="h-sub__how">{C.subHow} <a class="h-sub__fda" href={`${r('about', lang)}#forward-deployed`}>{C.subFda}</a></p>
       <div class="row">
         <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
         <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>
@@ -145,18 +149,18 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
       {stats.map((st) => { const m = st.n[lang].match(/^([\d.,]+)(.*)$/); return <div class="proof__item"><span class="proof__n">{m && !m[1].includes('.') ? <span data-sc-count={`0 ${m[1]}`}>{m[1]}</span> : <span>{m ? m[1] : st.n[lang]}</span>}{m ? m[2] : ''}</span><span class="proof__l">{st.l[lang]}</span></div>; })}
     </div>
     <p class="proof__note">{statsNote[lang]}</p>
-    <LogoRow label={C.clientsLabel} />
+    <LogoMarquee label={C.clientsLabel} class="mq--home" lang={lang} />
   </div>
 </section>
 
 <!-- 3 · SERVICES: pinned explorer -->
-<section id="services" data-sc-act="pin" data-sc-span="2.6" data-sc-drift="#efeee8" data-light="0">
+<section id="services" data-sc-act="pin" data-sc-span="2.6" data-sc-span-sm="2" data-sc-drift="#efeee8" data-light="0">
   <div data-sc-stage class="svc__stage">
     <div class="svc__left">
       <span class="mono">{C.svcLabel}</span>
       <h2 class="d-lg">{C.svcA} <span class="soft">{C.svcB}</span></h2>
       <div class="tabs" role="tablist" aria-label={C.svcLabel}>
-        {pillars.map((p, i) => <button class="tab" role="tab" id={`t${i}`} aria-controls={`p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><span class="mono">{p.roman}</span><b>{p.name[lang]}</b><i style={`background:${p.color}`}></i></button>)}
+        {pillars.map((p, i) => <button class="tab" role="tab" id={`t${i}`} aria-controls={`p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><span class="mono">{p.roman}</span><b>{p.name[lang]}</b><span class="brandtag tab__tag" style={`--c:${p.color}`}><i></i><span>{p.brand}</span></span></button>)}
       </div>
       <a class="svc__more" href={r('services', lang)}>{C.allServices} →</a>
     </div>
@@ -180,7 +184,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
 </section>
 
 <!-- 4 · METHOD: pan -->
-<section id="approach" data-sc-act="pan" data-sc-span="2.4" data-sc-drift="#f4f3ef">
+<section id="approach" data-sc-act="pan" data-sc-span="2.4" data-sc-act-sm="flow" data-sc-drift="#f4f3ef">
   <div data-sc-stage class="method__stage">
     <div class="rail" data-sc-pan="0.04">
       <div class="rail__lead">
@@ -188,7 +192,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
         <p>{C.methodP}</p>
       </div>
       {stages.map((s, i) => (
-        <button class="step step--fx" aria-expanded="false"><canvas class="bgfx" data-bgfx="stipple" data-bg="#fcfcfa" data-seed={i} aria-hidden="true"></canvas><span class="step__n">{s.n}</span><span class="step__t">{s.t[lang]}</span><p class="step__d">{s.d[lang]}</p><span class="step__out"><span class="mono">{C.leaveWith}</span><span>{s.out[lang]}</span></span><span class="step__hint">{C.tap}</span></button>
+        <article class="step step--fx"><canvas class="bgfx" data-bgfx="stipple" data-bg="#fcfcfa" data-seed={i} data-bgfx-desktop aria-hidden="true"></canvas><span class="step__n">{s.n}</span><span class="step__t">{s.t[lang]}</span><p class="step__d">{s.d[lang]}</p><span class="step__out"><span class="mono">{C.leaveWith}</span><span>{s.out[lang]}</span></span></article>
       ))}
       <div class="rail__note">
         <p class="arcline">{ownership[lang].join(' → ')}</p>
@@ -202,7 +206,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
 <!-- 5 · CAPABILITY: iris into night -->
 <section class="cap" data-sc-act="flow" data-sc-drift="#f4f3ef">
   <div class="night night--light" data-sc-reveal="iris" data-sc-reveal-at="0.04 0.36">
-    <canvas class="bgfx" data-bgfx="prism" data-bg="#f7f6f2" aria-hidden="true"></canvas>
+    <canvas class="bgfx" data-bgfx="prism" data-bg="#f7f6f2" data-bgfx-desktop aria-hidden="true"></canvas>
     <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="grain grain--night" aria-hidden="true"></div>
     <div class="night__in wrap">
@@ -222,10 +226,10 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
     <div class="ind__head" data-sc-in>
       <h2 class="d-lg">{C.indH}</h2>
       <p>{C.indP}</p>
-      <p style="margin-top:1.6rem"><a class="btn btn--ghost" href={r('industries', lang)}>{C.indMore}</a></p>
+      <p class="ind__all"><a class="btn btn--ghost" href={r('industries', lang)}>{C.indAll.replace('{n}', String(industries.length))}</a></p>
     </div>
     <div class="ind__rows" data-sc-in data-sc-stagger="80">
-      {industries.map((i) => <a class="ind__row" href={`${r('industries', lang)}#${i.key}`}><div><h3 class="d-sm">{i.name[lang]}</h3><small>{i.tag[lang]}</small></div><p>{i.short[lang]}</p></a>)}
+      {industries.map((i, k) => <a class="ind__row" href={`${r('industries', lang)}#${i.key}`} style={`--c:${i.color};--i:${k}`}><div class="ind__name"><span class="ind__ico" set:html={icon(INDUSTRY_ICONS[i.key], 1.2)}></span><div><h3 class="d-sm">{i.name[lang]}</h3><small>{i.tag[lang]}</small></div></div><p>{i.short[lang]}</p></a>)}
     </div>
   </div>
 </section>
@@ -233,14 +237,8 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
 <!-- 6b · RESULTS -->
 <section class="sc-section" data-sc-act="flow" data-sc-drift="#f4f3ef" style="border-top:1px solid var(--line)">
   <div class="wrap">
-    <div class="head2" data-sc-in><h2 class="d-lg">{C.resH}</h2><p><a class="btn btn--ghost" href={`${r('industries', lang)}#cases`}>{C.resMore}</a></p></div>
-    <div class="cards" data-sc-in data-sc-stagger="60">
-      {results.map((x) => (
-        <div class="card"><i class="bar-top" style={`background:${x.color}`}></i><h3>{x.h[lang]}</h3><span class="mono">{x.who}</span><p>{x.d[lang]}</p>
-          {x.q && <blockquote class="quote"><p>"{x.q[lang]}"</p><cite>{x.by}</cite></blockquote>}
-        </div>
-      ))}
-    </div>
+    <div class="head2" data-sc-in><h2 class="d-lg">{C.resH}</h2></div>
+    <Testimonials lang={lang} />
   </div>
 </section>
 
@@ -291,9 +289,9 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
 <!-- 9 · TEAM -->
 <section id="team" class="sc-section" data-sc-act="flow" data-sc-drift="#f4f3ef" style="padding-top:clamp(2rem,4vw,4rem)">
   <div class="wrap">
-    <div class="head2" data-sc-in><h2 class="d-lg" style="max-width:50rem">{C.teamH}</h2><p><a class="btn btn--ghost" href={r('about', lang)}>{C.teamMore}</a></p></div>
+    <div class="head2" data-sc-in><h2 class="d-lg" style="max-width:50rem">{C.teamH}</h2><div><p>{C.teamP}</p><a class="btn btn--ghost" style="margin-top:1.4rem" href={r('about', lang)}>{C.teamMore}</a></div></div>
     <div class="team__grid" data-sc-in data-sc-stagger="60">
-      {team.map((m) => <div class="person"><div class="person__tile person__tile--photo" style={`--pc:${m.color}`}><img src={m.photo} alt={m.name} width="720" height="960" loading="lazy" decoding="async" /></div><h3>{m.name}</h3><p>{m.role[lang]}</p><p class="person__bio">{m.short[lang]}</p></div>)}
+      {team.map((m) => <div class="person"><div class="person__tile person__tile--photo" style={`--pc:${m.color}`}><img src={m.photo} alt={m.name} width="720" height="960" loading="lazy" decoding="async" /><span class="person__soc"><a href={m.links[0][1]} target="_blank" rel="noopener" aria-label={`${m.name}: ${m.links[0][0]}`} title={m.links[0][0]} set:html={icon('globe', 1.5)} /><a href={m.social.instagram} target="_blank" rel="noopener" aria-label={`${m.name} on Instagram`} title="Instagram" set:html={icon('instagram', 1.5)} /><a href={m.social.linkedin} target="_blank" rel="noopener" aria-label={`${m.name} on LinkedIn`} title="LinkedIn" set:html={icon('linkedin', 1.5)} /></span></div><h3>{m.name}</h3><p>{m.role[lang]}</p><p class="person__bio" set:html={m.short[lang]}></p></div>)}
     </div>
   </div>
 </section>
@@ -310,7 +308,7 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
   </div>
 </section>
 
-<!-- 10 · CLOSE: pin + magnet, footer inside the stage -->
+<!-- 10 · CLOSE: pin + magnet; the site footer follows, as on every page -->
 <section id="start" data-sc-act="pin" data-sc-span="1.3" data-sc-drift="#f4f3ef">
   <div data-sc-stage class="close__stage">
     <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -326,10 +324,6 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
         {C.reasons.map((x) => <a class="reason" href={wa(C.reasonMsg + x.charAt(0).toLowerCase() + x.slice(1) + '.')}>{x} <span>→</span></a>)}
       </nav>
     </div>
-    <footer class="foot">
-      <span><Logo class="foot__logo" /> {u.footer.rights} · Jakarta, Indonesia</span>
-      <nav aria-label="Footer"><a href={r('training', lang)}>{u.nav.training}</a><a href={r('services', lang)}>{u.nav.services}</a><a href={r('industries', lang)}>{u.nav.industries}</a><a href={r('blog', lang)}>{u.nav.blog}</a><a href={r('privacy', lang)}>{u.footer.privacy}</a><a href={WA}>WhatsApp {WA_DISPLAY}</a></nav>
-    </footer>
   </div>
 </section>
 
@@ -346,6 +340,12 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
     tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
     panels.forEach(function (p, k) { p.classList.toggle('is-on', k === i); if (k === i) p.removeAttribute('aria-hidden'); else p.setAttribute('aria-hidden', 'true'); });
     panel.style.setProperty('--pc2', SECOND[i]); svc.setAttribute('data-light', i);
+    // On phones the tab row scrolls sideways: bring the active tab into view.
+    var row = tabs[i].parentNode;
+    if (row.scrollWidth > row.clientWidth + 1) {
+      var d = tabs[i].getBoundingClientRect().left - row.getBoundingClientRect().left - 16;
+      row.scrollBy({ left: d, behavior: reduce ? 'auto' : 'smooth' });
+    }
   }
   tabs.forEach(function (t, k) {
     t.addEventListener('click', function () {
@@ -358,16 +358,13 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
       if (!d) return; e.preventDefault(); var n = (k + d + 4) % 4; tabs[n].focus(); tabs[n].click();
     });
   });
-  [].forEach.call(document.querySelectorAll('.step'), function (b) {
-    b.addEventListener('click', function () { b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); });
-  });
   // AI opportunity score
   var form = document.getElementById('scoreForm'), D = JSON.parse(form.getAttribute('data-score'));
   var inputs = [0, 1, 2, 3, 4, 5].map(function (i) { return document.getElementById('f' + i); });
   var REC = [3, 3, 3, 1, 0, 0], RGB = ['47 86 217', '46 138 87', '226 167 46', '217 83 63'];
   function rate() {
     var v = inputs.map(function (i) { return +i.value; });
-    v.forEach(function (n, i) { form.querySelector('output[for="f' + i + '"]').textContent = n + ' / 5'; });
+    v.forEach(function (n, i) { form.querySelector('output[for="f' + i + '"]').textContent = n + ' / 5'; inputs[i].style.setProperty('--fill', ((n - 1) / 4 * 100) + '%'); });
     var s = Math.round((v.reduce(function (a, b) { return a + b; }, 0) - 6) / 24 * 100), low = 0;
     v.forEach(function (n, i) { if (n < v[low]) low = i; });
     var p = s >= 75 ? 1 : REC[low], txt = s >= 75 ? D.strong : D.recs[low];
@@ -381,6 +378,21 @@ const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.s
     score.setAttribute('data-light', p);
   }
   inputs.forEach(function (i) { i.addEventListener('input', rate); }); rate();
+  // Phones: push the statue and its glass frame down until both start below the
+  // hero buttons, measured on the real page (text wrap and the phone's visible
+  // height differ). Scrolling lifts them back into place as the text fades.
+  var mqPhone = matchMedia('(max-width: 860px)'), stageEl = hero.querySelector('.hero__stage');
+  function heroClear() {
+    if (!mqPhone.matches) { stageEl.style.removeProperty('--h-clear'); return; }
+    var sub = hero.querySelector('.h-sub'), row = sub.querySelector('.row'), fr = hero.querySelector('.h-frame'), sj = hero.querySelector('.h-subject');
+    var rowBottom = sub.offsetTop + row.offsetTop + row.offsetHeight;
+    var artTop = Math.min(fr.offsetTop, sj.offsetTop + sj.offsetHeight * 0.05);
+    var gap = 28;
+    stageEl.style.setProperty('--h-clear', Math.max(0, Math.ceil(rowBottom + gap - artTop)) + 'px');
+  }
+  heroClear();
+  addEventListener('resize', heroClear);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(heroClear);
   function frame() {
     var hp = prog(hero);
     hero.style.setProperty('--push', ss(0.12, 0.62, hp).toFixed(4));

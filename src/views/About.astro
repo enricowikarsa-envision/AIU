@@ -5,52 +5,55 @@ import CtaBand from '../components/CtaBand.astro';
 import Num from '../components/Num.astro';
 import TrustGrid from '../components/TrustGrid.astro';
 import ClientStrip from '../components/ClientStrip.astro';
-import LogoRow from '../components/LogoRow.astro';
+import LogoMarquee from '../components/LogoMarquee.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
 import { icon } from '../data/icons';
-import { team, teamLine, principles, stats, statsNote, story, beliefs, ecosystem, partners, trust, COLORS } from '../data/site';
+import { pillars, team, teamLine, principles, stats, statsNote, story, beliefs, ecosystem, partners, trust, COLORS, ORG_ID } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
 const C = {
   en: {
-    title: 'About AIU · AI University & Agency, Jakarta',
-    desc: 'AIU is a Jakarta-based AI training and implementation partner, founded by Edward Santoso, Enrico Wikarsa, Kristian Ekachandra and Rizki Malik.',
-    label: 'About', h1: 'Built by operators, for businesses that need AI to actually work.',
-    lede: 'AI University & Agency (AIU) is an end-to-end AI implementation partner based in Jakarta. We help Indonesian companies go from AI curiosity to AI in daily operations.',
+    title: 'About AIU · AI for You, Jakarta',
+    desc: 'AIU is a Jakarta AI training and implementation partner built by AI practitioners. Forward Deployed AI for Indonesian companies.',
+    label: 'About', h1: 'We didn’t pivot into AI. We started in it.',
+    lede: 'AIU was built by operators and practitioners who work in AI every day. We build the systems, run the training, and stay with your team until AI is part of how your business runs.',
     whyH: 'Why we exist',
-    why: ['Access to AI is no longer the problem. Every team can open ChatGPT tomorrow.', 'The hard part is everything after: choosing where AI matters, teaching people to use it well, building systems that fit existing operations, and making sure the change sticks.', 'Most providers cover one piece. Trainers train. Developers build. Consultants advise. We started AIU because Indonesian businesses need one partner who carries the work all the way through.'],
-    nameH: 'The name says what we do:',
-    name: [['University:', 'we build your team’s capability.'], ['Agency:', 'we build and run the systems.']],
+    why: ['AI changes every week. New models, new tools, new promises. Most teams don’t have time to keep up, and the wrong choices quietly add cost instead of removing it.', 'We use these tools every day, for clients and in our own businesses. So we can tell you which AI to use and which to skip, how to set up the workflow, and how to make it raise productivity, grow revenue or cut costs.', 'Our mission is to push AI adoption in Indonesian businesses, the right way, and to keep your team up to date without the hassle.'],
+    nameH: 'One AIU. Four practices.',
     storyH: 'Our story',
-    teamH: 'Founding partners', teamP: 'Built by operators, not just presenters.',
+    teamH: 'Founding partners', teamP: 'Four backgrounds, four specialties, one team. Each of us covers a part of the work the others don’t.',
+    fdaH: 'Forward Deployed AI, explained.', fdaP: 'Our forward deployed engineers work inside your company, not from a distance. Every engagement follows the same order.',
+    fda: [['Leadership first', 'We start with management and show leaders what AI can do in their business, using their own workflows.'], ['Train from the top down', 'We train the organisation from the leadership level down, so every team works from the same playbook.'], ['Plan, then build', 'We lay out the strategy and implementation plan, then build and deploy it with your team.']],
     beliefH: 'What we believe',
     prinH: 'How we build', prinP: 'Six principles behind every engagement.',
     commitH: 'Our commitments', commitMore: 'Read more about data and trust',
-    ecoH: 'Ecosystem',
+    ecoH: 'Our network',
     partnersH: 'Ecosystem partners',
   },
   id: {
-    title: 'Tentang AIU · AI University & Agency, Jakarta',
-    desc: 'AIU adalah partner pelatihan dan implementasi AI di Jakarta, didirikan oleh Edward Santoso, Enrico Wikarsa, Kristian Ekachandra, dan Rizki Malik.',
-    label: 'Tentang', h1: 'Dibangun oleh praktisi, untuk bisnis yang butuh AI benar-benar berjalan.',
-    lede: 'AI University & Agency (AIU) adalah partner implementasi AI end-to-end yang berbasis di Jakarta. Kami membantu perusahaan Indonesia bergerak dari sekadar penasaran soal AI menjadi memakai AI dalam operasional sehari-hari.',
+    title: 'Tentang AIU · AI for You, Jakarta',
+    desc: 'AIU adalah partner pelatihan dan implementasi AI di Jakarta yang dibangun oleh praktisi AI. Forward Deployed AI untuk perusahaan Indonesia.',
+    label: 'Tentang', h1: 'Kami tidak beralih ke AI. Kami mulai dari sana.',
+    lede: 'AIU dibangun oleh operator dan praktisi yang bekerja dengan AI setiap hari. Kami membangun sistemnya, menjalankan pelatihannya, dan mendampingi tim Anda sampai AI menjadi bagian dari cara bisnis Anda berjalan.',
     whyH: 'Kenapa kami ada',
-    why: ['Akses ke AI bukan lagi masalah. Setiap tim bisa membuka ChatGPT besok pagi.', 'Bagian yang sulit adalah setelahnya: memilih di mana AI paling berdampak, mengajari tim memakainya dengan benar, membangun sistem yang cocok dengan operasional yang ada, dan memastikan perubahannya bertahan.', 'Kebanyakan penyedia hanya mengerjakan satu bagian. Trainer melatih. Developer membangun. Konsultan memberi saran. Kami mendirikan AIU karena bisnis di Indonesia butuh satu partner yang mengawal pekerjaan sampai tuntas.'],
-    nameH: 'Nama kami menjelaskan apa yang kami lakukan:',
-    name: [['University:', 'kami membangun kemampuan tim Anda.'], ['Agency:', 'kami membangun dan menjalankan sistemnya.']],
+    why: ['AI berubah setiap minggu. Model baru, tool baru, janji baru. Kebanyakan tim tidak punya waktu untuk mengikutinya, dan pilihan yang keliru diam-diam menambah biaya, bukan menguranginya.', 'Kami memakai tool ini setiap hari, untuk klien dan untuk bisnis kami sendiri. Karena itu kami bisa memberi tahu AI mana yang perlu dipakai dan mana yang tidak, bagaimana menyusun alur kerjanya, dan bagaimana membuatnya meningkatkan produktivitas, menambah pendapatan, atau memangkas biaya.', 'Misi kami adalah mendorong adopsi AI di bisnis Indonesia dengan cara yang benar, dan menjaga tim Anda tetap mengikuti perkembangan tanpa repot.'],
+    nameH: 'Satu AIU. Empat lini layanan.',
     storyH: 'Perjalanan kami',
-    teamH: 'Mitra pendiri', teamP: 'Dibangun oleh praktisi, bukan sekadar pembicara.',
+    teamH: 'Mitra pendiri', teamP: 'Empat latar belakang, empat keahlian, satu tim. Masing-masing mengisi bagian pekerjaan yang tidak dipegang yang lain.',
+    fdaH: 'Apa itu Forward Deployed AI.', fdaP: 'Forward deployed engineer kami bekerja di dalam perusahaan Anda, bukan dari jauh. Setiap kerja sama mengikuti urutan yang sama.',
+    fda: [['Dimulai dari pimpinan', 'Kami mulai dari manajemen dan menunjukkan apa yang bisa dilakukan AI di bisnis mereka, dengan alur kerja mereka sendiri.'], ['Pelatihan dari atas ke bawah', 'Kami melatih organisasi mulai dari level pimpinan ke bawah, sehingga setiap tim bekerja dengan panduan yang sama.'], ['Susun rencana, lalu bangun', 'Kami menyusun strategi dan rencana implementasi, lalu membangun dan menjalankannya bersama tim Anda.']],
     beliefH: 'Yang kami yakini',
     prinH: 'Cara kami membangun', prinP: 'Enam prinsip di balik setiap kerja sama.',
     commitH: 'Komitmen kami', commitMore: 'Selengkapnya tentang data dan kepercayaan',
-    ecoH: 'Ekosistem',
+    ecoH: 'Jaringan kami',
     partnersH: 'Mitra ekosistem',
   },
 }[lang];
-const people = team.map((m) => ({ '@context': 'https://schema.org', '@type': 'Person', name: m.name, jobTitle: m.role.en, worksFor: { '@id': `${Astro.site!.origin}/#org` }, sameAs: [...m.links.map((l) => l[1]), ...Object.values(m.social).filter(Boolean)] }));
+const people = team.map((m) => ({ '@context': 'https://schema.org', '@type': 'Person', name: m.name, jobTitle: m.role.en, worksFor: { '@id': ORG_ID }, sameAs: [...m.links.map((l) => l[1]), ...Object.values(m.social).filter(Boolean)] }));
 const SOC = [['instagram', 'Instagram'], ['linkedin', 'LinkedIn']] as const;
 const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
+const BELIEF_ICONS = ['route', 'wrench', 'flow', 'person'];
 ---
 <Base lang={lang} title={C.title} description={C.desc} route="about" jsonld={people}>
   <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="advisory" light={3} tex="prism" seed={4}>
@@ -74,8 +77,7 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
   <section class="merge" data-sc-act="pin" data-sc-span="2.2" aria-label={C.nameH}>
     <div data-sc-stage class="merge__stage">
       <p class="merge__h">{C.nameH}</p>
-      <div class="merge__w merge__w--u"><b>University</b><span>{C.name[0][1]}</span></div>
-      <div class="merge__w merge__w--a"><b>Agency</b><span>{C.name[1][1]}</span></div>
+      {pillars.map((p, i) => <div class="merge__w" style={`--c:${p.color};--sx:${i % 2 ? 1 : -1};--sy:${i < 2 ? -1 : 1}`}><b>{p.brand}</b><span>{p.name[lang]}</span></div>)}
       <svg class="merge__logo" viewBox="0 0 487 172" role="img" aria-label="AIU"><g fill="currentColor"><path d="M64 0h31l62 168h-35L79 46 36 168H0Z"/><path d="M234 0h35v168h-35Z"/><path d="M358 0h35v116c0 19 8 28 29 28s30-10 30-28V0h35v118c0 35-24 53-64 54-40 0-65-21-65-54Z"/></g></svg>
     </div>
   </section>
@@ -84,9 +86,18 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
     <div data-sc-stage class="tline__stage">
       <div class="wrap"><h2 class="d-lg">{C.storyH}</h2></div>
       <ol class="tline__rail" data-sc-pan="0">
-        {story.map((s, i) => <li style={`--c:${fc[i % 4]}`}><span class:list={['tline__y', { 'tline__y--long': s.y.length > 4 }]}>{lang === 'id' ? s.y.replace(' to ', ' sampai ') : s.y}</span><p>{s.t[lang]}</p></li>)}
+        {story.map((s, i) => { const y = (lang === 'id' && s.yid) || s.y; return <li style={`--c:${fc[i % 4]}`}><span class:list={['tline__y', { 'tline__y--long': y.length > 5 }]}>{y}</span><h3>{s.h[lang]}</h3><p>{s.t[lang]}</p></li>; })}
       </ol>
       <div class="wrap"><div class="tline__bar" aria-hidden="true"><i></i></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="forward-deployed">
+    <div class="wrap">
+      <div class="head2" data-sc-in><h2 class="d-lg">{C.fdaH}</h2><p>{C.fdaP}</p></div>
+      <ol class="fda" data-sc-in data-sc-stagger="70">
+        {C.fda.map(([h, p], i) => <li style={`--c:${fc[i]}`}><i aria-hidden="true"></i><h3>{h}</h3><p>{p}</p></li>)}
+      </ol>
     </div>
   </section>
 
@@ -96,14 +107,12 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
       <div class="bios">
         {team.map((m) => (
           <article class="bio" data-sc-in>
-            <div class="person__tile person__tile--photo" style={`--pc:${m.color}`}><img src={m.photo} alt={m.name} width="720" height="960" loading="lazy" decoding="async" /></div>
+            <div class="person__tile person__tile--photo" style={`--pc:${m.color}`}><img src={m.photo} alt={m.name} width="720" height="960" loading="lazy" decoding="async" /><span class="person__soc"><a href={m.links[0][1]} target="_blank" rel="noopener" aria-label={`${m.name}: ${m.links[0][0]}`} title={m.links[0][0]} set:html={icon('globe', 1.5)} />{SOC.map(([k, label]) => m.social[k] && <a href={m.social[k]} target="_blank" rel="noopener" aria-label={`${m.name} on ${label}`} title={label} set:html={icon(k, 1.5)} />)}</span></div>
             <div class="bio__body">
               <h3>{m.name}</h3>
               <p class="role">{m.role[lang]}</p>
-              {m.bio[lang].map((p) => <p>{p}</p>)}
-              <p class="links">{m.links.map((l) => <a href={l[1]} rel="noopener">{l[0]}</a>)}<span class="soc">{SOC.map(([k, label]) => m.social[k]
-                ? <a href={m.social[k]} rel="noopener" aria-label={`${m.name} on ${label}`} title={label} set:html={icon(k, 1.5)} />
-                : <span aria-hidden="true" set:html={icon(k, 1.5)} />)}</span></p>
+              {m.bio[lang].map((p) => <p set:html={p}></p>)}
+              
             </div>
           </article>
         ))}
@@ -115,7 +124,7 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
   <section class="sec sec--stone">
     <div class="wrap split">
       <h2 class="d-lg" data-sc-in>{C.beliefH}</h2>
-      <ul class="lines" data-sc-in data-sc-stagger="50">{beliefs[lang].map((x, i) => <li><i style={`background:${fc[i]}`}></i><span><b>{x}</b></span></li>)}</ul>
+      <ul class="lines lines--contact" data-sc-in data-sc-stagger="50">{beliefs[lang].map((x, i) => <li><span class="lines__ic" style={`color:${fc[i % 4]}`} set:html={icon(BELIEF_ICONS[i] || 'doc', 1.5)}></span><span><b>{x}</b></span></li>)}</ul>
     </div>
   </section>
 
@@ -136,16 +145,21 @@ const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
   </section>
 
   <section class="sec sec--tight" id="partners">
-    <div class="wrap" data-sc-in>
+    <div class="wrap partners" data-sc-in>
       <h2 class="d-md">{C.partnersH}</h2>
-      <LogoRow items={partners} label={C.partnersH} />
+      <LogoMarquee items={partners} rows={1} label={C.partnersH} class="mq--partners" />
     </div>
   </section>
 
   <section class="sec sec--tight">
-    <div class="wrap jumpnav" data-sc-in>
-      <span class="mono" style="margin-right:.6rem">{C.ecoH}</span>
-      {ecosystem.map((e, i) => e.url ? <a class="btn btn--ghost" href={e.url} rel="noopener"><span class="dot" style={`background:${fc[i]}`}></span>{e.t}</a> : <span class="btn btn--ghost" style="cursor:default"><span class="dot" style={`background:${fc[i]}`}></span>{e.t}</span>)}
+    <div class="wrap eco" data-sc-in>
+      <span class="mono">{C.ecoH}</span>
+      <ul class="eco__row" aria-label={C.ecoH}>
+        {ecosystem.map((e) => {
+          const mark = e.logo ? <img src={e.logo} width={e.w} height={e.h} alt={e.t} loading="lazy" decoding="async" style={`--h:${e.height ?? 28}px`} /> : <span class="eco__name">{e.t}</span>;
+          return <li>{e.url ? <a href={e.url} rel="noopener" target="_blank">{mark}</a> : mark}</li>;
+        })}
+      </ul>
     </div>
   </section>
 

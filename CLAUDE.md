@@ -4,12 +4,13 @@ Context for Claude Code sessions on this repo. The site was designed and built i
 
 ## What this is
 
-The public website of AI University & Agency (AIU), Jakarta: AI training, automation and systems, content and digital IP, and AI advisory for Indonesian companies. Owner: Enrico Wikarsa (co-founder). Live at https://aiuna.vercel.app (no custom domain yet).
+The public website of AIU (formerly AI University & Agency), Jakarta: AI training, automation and systems, content and digital IP, and AI advisory for Indonesian companies. Owner: Enrico Wikarsa (co-founder). Live at https://www.aiuna.id (since December 21, 2026; aiuna.id and aiuna.vercel.app redirect there with a 308).
 
 - Astro 7 static site, `build.format: 'file'`, Vercel with `cleanUrls` (`vercel.json`).
 - English at `/`, Indonesian at `/id` (formal "Anda"). Route map in `src/i18n/ui.ts` (`/training` = `/id/pelatihan`, `/services` = `/id/layanan`, `/industries` = `/id/industri`, `/proposal` = `/id/proposal`, `/about` = `/id/tentang`, `/privacy` = `/id/privasi`, `/terms` = `/id/ketentuan`, `/blog` = `/id/blog`). Nav: Training, Services, Industries, Blog, About. `/work` and `/id/studi-kasus` redirect to the case studies on the Industries page (`vercel.json`).
-- Blog: markdown in `src/content/blog/en` and `src/content/blog/id`, schema in `src/content.config.ts`, guide in WRITING.md. RSS at `/rss.xml` and `/id/rss.xml`.
+- Blog: markdown in `src/content/blog/en` and `src/content/blog/id`, schema in `src/content.config.ts`, guide in WRITING.md. RSS at `/rss.xml` and `/id/rss.xml`. Article pages (`src/views/BlogPost.astro`) have a right-hand section tracker (stacked lines + H2 titles, active line blue, built from the H2s plus the FAQ, hidden below 1100px), optional per-article `faq` (FAQPage data) and a Person author for founding partners.
 - SEO: canonical, hreflang, OG and JSON-LD (ProfessionalService, WebSite, Service, FAQPage) in `src/layouts/Base.astro`; `public/robots.txt`, `public/llms.txt`, sitemap via `@astrojs/sitemap`.
+- The AIU schema `@id` is `ORG_ID` in `src/data/site.ts`, shared with enricowikarsa.com. Keep it unchanged, also when the domain moves.
 
 ```bash
 npm install
@@ -19,21 +20,29 @@ npm run build    # must finish with no errors before any push
 
 ## Git and deploy rules
 
-- `main` is production: every push to `main` deploys aiuna.vercel.app. Never push or merge to `main` without Enrico's explicit approval in the session.
+- `main` is production: every push to `main` deploys www.aiuna.id. Never push or merge to `main` without Enrico's explicit approval in the session.
 - Work on a branch (e.g. `astro-site` or a feature branch). Branch pushes get Vercel preview URLs, which are protected by Vercel SSO.
 - The previous production deployment stays available in Vercel for a one-click rollback.
 - The GitHub repo was renamed to `enricowikarsa-envision/AIU` (capitals); the old lowercase URL redirects.
 
 ## Where things live
 
-- `src/data/site.ts`: shared bilingual content. Pillars, build steps, levels, principles, plus everything adopted from the December 2026 draft: `stats`, the four `stages` (Training, Consultation, Implementation, Adoption; AIU starts from training), consultation `criteria`, `trust` commitments, training `formats`/`modules`/`tracks`/`includes`/`programs`, `results`, `cases`, 8 `industries`, `clients`, the 4 founding partners in `team`, `story`, `faqCore`. These facts come from AIU and are confirmed by Enrico.
-- Pages: Home; Training (formats, modules, programs, results, FAQ); Services (how we work, ownership, service lines, ways to engage, data and trust `#trust`, FAQ); Industries (8 industries, case studies `#cases`, training results, own proof); About (story, founding partners, beliefs, commitments); Proposal (form that opens WhatsApp with the answers, nothing stored).
+- `src/data/site.ts`: shared bilingual content. Pillars, build steps, levels, principles, plus everything adopted from the December 2026 draft: `stats`, the four `stages` (Training, Consultation, Implementation, Adoption; AIU starts from training), consultation `criteria`, `trust` commitments, training `formats`/`modules`/`includes`/`programs`, `results`, `cases`, 11 `industries`, `clients`, the 4 founding partners in `team`, `story`, `faqCore`. These facts come from AIU and are confirmed by Enrico.
+- Pages: Home; Training (formats, module builder without tailored tracks, programs, results, FAQ); Services (how we work, ownership, service lines, ways to engage, data and trust `#trust`, FAQ); Industries (11 industries, case studies `#cases`, training results, own proof); About (story, founding partners, beliefs, commitments); Proposal (form that opens WhatsApp with the answers, nothing stored).
 - CTAs: "Request a training proposal" goes to `/proposal`; "Book a free consultation" opens WhatsApp. Both appear in heroes and the CTA band.
 - `src/views/*.astro`: one view per page, page copy in an `{ en, id }` object at the top; `src/pages` and `src/pages/id` just render a view with `lang`.
 - `src/styles/global.css`: homepage (scroll-craft) styles and the live texture rules; `site.css`: inner pages (nav, drawer, footer, page hero, FAQ accordion, blog, legal); `fonts.css`: self-hosted Geist (OFL, `public/fonts`).
 - `public/sc/scrollcraft.js|css`: scroll engine. Do not edit; drive it with data attributes (`data-sc-act="pin|pan|flow"`, `data-sc-span`, `data-sc-cue`, `data-sc-kinetic`, `data-sc-pan`, `data-sc-reveal`, `data-sc-parallax`, `data-sc-count`, `data-sc-in`, `data-sc-stagger`, `data-sc-magnet`, `data-sc-drift`). It publishes `--sc-p` (0 to 1) per act.
 - `public/sc/bgfx.js`: live WebGL background textures (see below).
 - `public/assets`: transparent marble statue WebPs (hero, training, automation, content, advisory) and the logo SVG; `public/assets/team`: transparent founding partner cutouts (720x960 WebP), referenced by `photo` in `team`.
+
+## Name and sub-brands (December 2026)
+
+- The brand is **AIU**, tagline **AI for You** (same in English and Indonesian). It is no longer spelled out: do not write "AI University & Agency" anywhere on the site, except the one history line in the About story (`story` in `site.ts`), the footer line `rights` in `src/i18n/ui.ts` ("formerly AI University & Agency", Enrico's decision, December 18, 2026) and llms.txt, which say AIU was founded as / formerly AI University & Agency. The legal firm flagged "University" as a risk, so avoid academic words for AIU itself (university, academy, institute, students, degree).
+- "AIU Group" is the umbrella name; it is not a legal entity yet. The PT is planned for January 2027: then the legal pages, the footer © and the schema `legalName` take the PT name.
+- Service names stay descriptive (Training, Automation & Systems, Content & Digital IP, Advisory). Each has a sub-brand in `brand` on `pillars`: AIU for Business, AIU Labs, AIU Studio, AIU Advisory. It shows only as a small pill (`.brandtag`, dot + label in the service colour): on the homepage service tabs (dot only on phones), the Services page service blocks and the Training hero. Nav and footer use the service names.
+- Domain: www.aiuna.id is the main address since December 21, 2026 (`site` in `astro.config.mjs`). aiuna.id redirects to it in Vercel's domain settings; aiuna.vercel.app redirects to it through the host rule at the top of `vercel.json` (preview URLs are not affected). An older note expected aiu.co.id in January 2027: ask Enrico before planning another move. The contact email aiuniversity2025@gmail.com may change with the domain.
+- IndexNow key: `public/fb76222964963db685599bdc71303f98.txt` (served at https://www.aiuna.id/fb76222964963db685599bdc71303f98.txt). Keep it; use it to submit changed URLs.
 
 ## Design rules (AIU Design System)
 
@@ -70,8 +79,10 @@ The Gap section has no texture by request. The principles section has a soft AIU
 
 - `public/sc/inner.js`: stacking cards (`[data-stack]`), the Training program builder (`form[data-mb]`, submits `?m=01&m=04&f=2` to the proposal form, which prefills modules and format), the Services stage stepper (`[data-stepper]`, a pinned act), the Industries selector (`[data-isel]`, deep links like `/industries#legal` still work), case study story tabs, and icons that draw in.
 - `TrustGrid.astro`: Data and trust, light prism, used on Services `#trust` and About commitments. `ClientStrip.astro`: client names drifting above the CTA band on Training, Services, Industries and About (swap in logos when the files arrive). `Num.astro`: count-up numbers. Line icons live in `src/data/icons.ts`.
-- About: the University and Agency words merge into the AIU wordmark (pinned, CSS driven by `--sc-p`), then the story timeline moves sideways (`data-sc-act="pan"`; starts at 2025, the 2023 entry was removed by request). Founding partners are four tall cards with the large photo on top (2 per row under 1100px, 1 under 600px); each shows Instagram and LinkedIn icons next to the website link, from `social` in `team` (empty URL = icon shown without a link).
+- About: the four sub-brand names ("One AIU. Four practices.") merge into the AIU wordmark (pinned, CSS driven by `--sc-p`), then the story timeline moves sideways (`data-sc-act="pan"`). Positioning (December 2026, confirmed by Enrico): AIU was built by AI practitioners and operators, not a company that pivoted into AI; never mention competitors. Timeline in `story` (`y`, optional Indonesian `yid`, chapter title `h`, text `t`): 2025 founded (Edward and Enrico met at a global AI conference in Bali; Kristian and Rizki found through their AI content), Year one implementation (AI marketing, n8n automations, AI CRM and custom software), 2026 training (Top Coach Indonesia first, AIU its official partner; AIU Masterclass online course; AI Boss Camp public workshops from Q4), Today Forward Deployed AI (since the second half of 2026). Below it, `#forward-deployed` explains Forward Deployed AI in three steps (leadership first, train top down, plan then build). Founding partners are four tall cards with the large photo on top (2 per row under 1100px, 1 under 600px); each shows Instagram and LinkedIn icons next to the website link, from `social` in `team` (empty URL = icon shown without a link).
 - Cases have a short headline figure `big` in `site.ts`, taken from each case's stated result.
+- Industries page: the case studies section ("Production systems, not demonstrations", `#cases`) is hidden with `SHOW_CASES = false` in `src/views/Industries.astro`; the markup and `cases` data stay for later. In its place the page shows the homepage testimonial cards (`src/components/Testimonials.astro`, data `testimonials` in `site.ts`) under "Results, in our clients' words" (`#results`). `/work`, the footer "Client results" link and the Industries hero button point to `#results`.
+- Training "Recent programs" (`#programs`) are stacked photo cards (`.pstack`/`.pcard`, `[data-stack]`; a plain list under 860px), from `programs` in `site.ts`, in Enrico's order: Assegaf Hamzah & Partners (No. 1 in Hukumonline's Top 100 Indonesian Law Firms 2026), PT Pertamina (Persero) Asset Infrastructure, Top Coach Indonesia, MDS Retailing (Matahari), Sweef Capital. Facts and photos come from Enrico's speaker portfolio (enrico-website `assets/speaker/portfolio`, Top Coach from `assets/logos/tci-3.jpeg`; the MDS photo is a later upload from Enrico), resized to WebP in `public/assets/programs`.
 - Blog articles take an optional `cover` and `coverAlt` (see WRITING.md).
 - Reduced motion: stacking becomes a plain list, the merge and timeline lay out statically, the strip stops.
 
@@ -81,13 +92,13 @@ Confirmed by Enrico (December 2026): headline numbers (300+, 1,000+, 59+, 7 citi
 
 Still Claude-written drafts: service line "typical start", "who it is for" and "how it is delivered" lines, the combos, the homepage gap and symptom copy. Privacy policy and terms are templates (they cite UU No. 27 Tahun 2022), not legal advice; the entity name should change once the PT is incorporated (January 2027).
 
-Placeholders still to replace: founding partner Instagram and LinkedIn URLs (`social` in `team`, `src/data/site.ts`).
+Founding partner Instagram and LinkedIn URLs are filled in (`social` in `team`, `src/data/site.ts`, December 2026).
 
-Client logos: data in `clients` in `src/data/site.ts`, rendered by `src/components/ClientStrip.astro` (the drifting strip above the footer on About, Industries, Services and Training) and `src/components/LogoRow.astro` (static row on Home, and the partners row on About); files in `public/assets/clients`, files in `public/assets/clients`, from the enrico-website repo and Enrico's uploads. 22 logos with a per-logo display `height` so they look even, all in full colour (`color: true`; the CSS grey treatment for white-only files stays available). One Vision's silver-on-black logo is shown dark on a transparent background. Added as clients in December 2026, confirmed by Enrico: Menara Santosa, Pertamina, Coursera, PT Sagateknindo Sejati, PT Istana Karang Laut, Folago. Ecosystem partners (not clients) are a separate `partners` list, shown only on the About page (`#partners`, same component with `items`): Exabytes, Hostinger, IDMC (powered by svo.ai; its white logo is shown with dark letters and the colour svo.ai mark) and Denka Robotics.
+Client logos: data in `clients` in `src/data/site.ts`, rendered by `src/components/LogoMarquee.astro`, a two-row marquee (top row drifts left, bottom row right, pause on hover, static under reduced motion) used on Home and, through `ClientStrip.astro`, above the footer on About, Industries, Services and Training. With `rows={1}` the same component is the centered one-row partners marquee on About. Files in `public/assets/clients`, from the enrico-website repo and Enrico's uploads. 23 logos with a per-logo display `height` so each covers about the same visual area (rule in the comment above `clients`), all in full colour (`color: true`; the CSS grey treatment for white-only files stays available). One Vision's silver-on-black logo is shown dark on a transparent background. Added as clients in December 2026, confirmed by Enrico: Menara Santosa, Pertamina, Coursera, PT Sagateknindo Sejati, PT Istana Karang Laut, Folago. Added later in December 2026: SYCA (Start Your Content Academy), a custom AI tool that builds an AI storytelling calendar (also listed as proof under Media, marketing and creative agencies on Industries). Ecosystem partners (not clients) are a separate `partners` list, shown only on the About page (`#partners`, LogoMarquee with `items` and `rows={1}`): Exabytes, Hostinger, IDMC (powered by svo.ai; its white logo is shown with dark letters and the colour svo.ai mark) and Denka Robotics. Below it, the Ecosystem row (`ecosystem` in `site.ts`) shows AIU's own products as a still, centered row of linked logos (files in `public/assets/ecosystem`): AIU Masterclass, AI Boss Camp, KidsPreneur, InsurAktif, Sambungan (the Training page "Beyond corporate programs" cards reuse these logos by matching name); an entry without a `logo` shows its name as text. The AI Boss Camp file had its off-white background removed here.
 
 ## Open items
 
-- Custom domain: then update `site` in `astro.config.mjs`, `public/robots.txt` and `public/llms.txt`.
+- Custom domain (aiu.co.id): then update `site` in `astro.config.mjs`, `public/robots.txt` and `public/llms.txt`.
 - Optional: Vercel Analytics.
 
 ## Working with Enrico
