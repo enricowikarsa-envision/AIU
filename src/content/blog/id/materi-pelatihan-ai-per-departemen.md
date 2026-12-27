@@ -1,6 +1,6 @@
 ---
 title: "Materi pelatihan AI untuk setiap departemen"
-description: "Apa yang sebaiknya dipelajari pimpinan, finance, procurement, HR, sales dan marketing, legal, operasional, dan tim kreatif dalam pelatihan AI, dengan contoh dari program nyata."
+description: "Apa yang perlu dipelajari pimpinan, finance, procurement, HR, sales, legal, operasional, dan tim kreatif dalam pelatihan AI, dengan contoh program nyata."
 date: 2026-12-19
 author: "Enrico Wikarsa"
 tags: ["Pelatihan AI", "L&D", "Adopsi AI"]

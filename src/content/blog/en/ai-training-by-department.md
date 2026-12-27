@@ -1,6 +1,6 @@
 ---
 title: "What AI training should cover for each department"
-description: "What leadership, finance, procurement, HR, sales and marketing, legal, operations and creative teams should learn in AI training, with examples from real programs."
+description: "What leadership, finance, procurement, HR, sales, legal, operations and creative teams should learn in AI training, with examples from real programs."
 date: 2026-12-19
 author: "Enrico Wikarsa"
 tags: ["AI training", "L&D", "AI adoption"]

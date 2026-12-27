@@ -29,7 +29,7 @@ export const industryPages: IndustryPage[] = [
     key: 'insurance', en: 'insurance', id: 'asuransi', color: COLORS.blue, statue: 'content',
     en_: {
       title: 'AI training for insurance agents and agencies in Indonesia | AIU',
-      desc: 'AI personal-branding training for insurance agents: content, carousels, short videos, motion graphics and a personal landing page that brings in better prospects and recruits.',
+      desc: 'AI personal-branding training for insurance agents: content, carousels, short videos and a landing page that brings in better prospects and recruits.',
       label: 'Insurance',
       h1: 'AI training for insurance agents, from first prompt to landing page.',
       lede: 'Agents learn to make their own educational content with AI and build a personal landing page, so prospects and recruits find them, trust them and get in touch.',
@@ -81,7 +81,7 @@ export const industryPages: IndustryPage[] = [
     },
     id_: {
       title: 'Pelatihan AI untuk agen dan agency asuransi di Indonesia | AIU',
-      desc: 'Pelatihan AI personal branding untuk agen asuransi: konten, carousel, short video, motion graphic, dan landing page pribadi yang mendatangkan prospek dan calon rekrutan yang lebih berkualitas.',
+      desc: 'Pelatihan AI personal branding untuk agen asuransi: konten, carousel, short video, dan landing page pribadi untuk prospek dan rekrutan yang lebih baik.',
       label: 'Asuransi',
       h1: 'Pelatihan AI untuk agen asuransi, dari prompt pertama sampai landing page.',
       lede: 'Agen belajar membuat konten edukasi sendiri dengan AI dan membangun landing page pribadi, agar calon nasabah dan calon rekrutan menemukan, memercayai, dan menghubungi mereka.',
@@ -138,7 +138,7 @@ export const industryPages: IndustryPage[] = [
     key: 'legal', en: 'legal', id: 'hukum', color: COLORS.coral, statue: 'advisory',
     en_: {
       title: 'AI training for law firms and legal teams in Indonesia | AIU',
-      desc: 'Hands-on AI training for law firms and in-house legal teams: legal research, contract review, drafting and verifying AI output, with lawyers in control and confidentiality built in.',
+      desc: 'Hands-on AI training for law firms and in-house legal teams: legal research, contract review, drafting and verifying AI output, with lawyers in control.',
       label: 'Legal and professional services',
       h1: 'AI training for law firms, with lawyers in control.',
       lede: 'Faster research, drafting and review for practice groups and in-house legal teams, built on one discipline: every article, decision and fact the AI cites must trace back to its official source.',
@@ -184,7 +184,7 @@ export const industryPages: IndustryPage[] = [
     },
     id_: {
       title: 'Pelatihan AI untuk firma hukum dan tim legal di Indonesia | AIU',
-      desc: 'Pelatihan AI praktik langsung untuk firma hukum dan tim legal perusahaan: riset hukum, review kontrak, drafting, dan verifikasi hasil AI, dengan lawyer tetap memegang kendali.',
+      desc: 'Pelatihan AI untuk firma hukum dan tim legal: riset hukum, review kontrak, drafting, dan verifikasi hasil AI, dengan lawyer tetap memegang kendali.',
       label: 'Hukum dan jasa profesional',
       h1: 'Pelatihan AI untuk firma hukum, dengan lawyer tetap memegang kendali.',
       lede: 'Riset, drafting, dan review yang lebih cepat untuk practice group dan tim legal perusahaan, dengan satu disiplin: setiap pasal, putusan, dan fakta yang dikutip AI harus bisa ditelusuri ke sumber resminya.',
@@ -235,7 +235,7 @@ export const industryPages: IndustryPage[] = [
     key: 'retail', en: 'retail', id: 'ritel', color: COLORS.amber, statue: 'automation',
     en_: {
       title: 'AI training for retail companies in Indonesia | AIU',
-      desc: 'AI training for retail teams in finance, procurement and merchandising, creative and IT. At MDS Retailing (Matahari), 30 participants across seven functions built 12 working prototypes in two days, using fictional data.',
+      desc: 'AI training for retail teams. At MDS Retailing (Matahari), 30 participants from seven functions built 12 working prototypes in two days on fictional data.',
       label: 'Retail and consumer',
       h1: 'AI training for retail teams that turns SOPs into working tools.',
       lede: 'Retail runs on many teams with many documents. We train each team on its own work, so finance, procurement, merchandising and creative leave with tools they built themselves.',
@@ -288,7 +288,7 @@ export const industryPages: IndustryPage[] = [
     },
     id_: {
       title: 'Pelatihan AI untuk perusahaan ritel di Indonesia | AIU',
-      desc: 'Pelatihan AI untuk tim ritel di finance, procurement dan merchandising, kreatif, serta IT. Di MDS Retailing (Matahari), 30 peserta dari tujuh fungsi membuat 12 prototipe yang berfungsi dalam dua hari dengan data fiktif.',
+      desc: 'Pelatihan AI untuk tim ritel. Di MDS Retailing (Matahari), 30 peserta dari tujuh fungsi membuat 12 prototipe berfungsi dalam dua hari dengan data fiktif.',
       label: 'Ritel dan consumer',
       h1: 'Pelatihan AI untuk tim ritel yang mengubah SOP menjadi tools yang berfungsi.',
       lede: 'Ritel dijalankan banyak tim dengan banyak dokumen. Kami melatih setiap tim dengan pekerjaannya sendiri, sehingga finance, procurement, merchandising, dan kreatif pulang membawa tools yang mereka buat sendiri.',
@@ -346,7 +346,7 @@ export const industryPages: IndustryPage[] = [
     key: 'automotive', en: 'automotive', id: 'otomotif', color: COLORS.green, statue: 'automation',
     en_: {
       title: 'AI for automotive service businesses in Indonesia | AIU',
-      desc: 'AI for workshops, car services and dealers: marketing content and daily reporting that runs itself. At Dokter Mobil, daily sales data is processed automatically and the recap lands in Google Drive every day.',
+      desc: 'AI for workshops, car services and dealers. At Dokter Mobil, daily sales data is processed automatically and the recap lands in Google Drive every day.',
       label: 'Automotive services',
       h1: 'AI for automotive services, from the marketing desk to the workshop floor.',
       lede: 'Car service is hands-on, offline work, and that is exactly why AI fits: the content that brings customers in and the reporting that keeps the business running can largely run on their own.',
@@ -400,7 +400,7 @@ export const industryPages: IndustryPage[] = [
     },
     id_: {
       title: 'AI untuk bisnis layanan otomotif di Indonesia | AIU',
-      desc: 'AI untuk bengkel, layanan mobil, dan dealer: konten marketing dan laporan harian yang berjalan sendiri. Di Dokter Mobil, data penjualan harian diolah otomatis dan rekapnya masuk ke Google Drive setiap hari.',
+      desc: 'AI untuk bengkel, layanan mobil, dan dealer. Di Dokter Mobil, data penjualan harian diolah otomatis dan rekapnya masuk ke Google Drive setiap hari.',
       label: 'Layanan otomotif',
       h1: 'AI untuk layanan otomotif, dari meja marketing sampai lantai bengkel.',
       lede: 'Layanan mobil adalah pekerjaan offline yang serba manual, dan justru karena itu AI cocok: konten yang mendatangkan pelanggan dan laporan yang menjaga bisnis tetap berjalan sebagian besar bisa berjalan sendiri.',

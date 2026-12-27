@@ -4,7 +4,7 @@ import '../styles/global.css';
 import '../styles/site.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { type Lang, type RouteKey, routes, WA } from '../i18n/ui';
+import { type Lang, type RouteKey, routes, WA, ui } from '../i18n/ui';
 import { SOCIAL, EMAIL, team, ORG_ID } from '../data/site';
 
 interface Props {
@@ -20,6 +20,7 @@ interface Props {
   footer?: boolean;
   ogType?: string;
   noindex?: boolean;
+  ogImage?: string;
 }
 const { heroImg, lang, title, description, route, jsonld = [], solidNav = true, footer = true, ogType = 'website', noindex = false, ogImage } = Astro.props;
 const site = Astro.site!.origin;
@@ -48,6 +49,16 @@ const org = {
   foundingDate: '2025',
   founder: team.map((m) => ({ '@type': 'Person', name: m.name, jobTitle: m.role.en, sameAs: [...m.links.map((l) => l[1]), ...Object.values(m.social).filter(Boolean)] })),
 };
+/* Breadcrumb for the top-level pages (Training, Services, Industries, Blog, About, Proposal).
+   Industry, pillar and blog article pages pass their own BreadcrumbList in jsonld. */
+const crumbName = route && route !== 'home' ? (ui[lang].nav as Record<string, string>)[route] : undefined;
+const hasCrumb = jsonld.some((j) => (j as { '@type'?: string })['@type'] === 'BreadcrumbList');
+const crumbLd = crumbName && !noindex && !hasCrumb && !Astro.props.enPath
+  ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: ui[lang].home, item: new URL(lang === 'en' ? '/' : '/id', site).href },
+      { '@type': 'ListItem', position: 2, name: crumbName, item: canonical },
+    ] }]
+  : [];
 const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site}/#website`, url: site, name: 'AIU', inLanguage: lang === 'en' ? 'en' : 'id-ID', publisher: { '@id': ORG_ID } };
 ---
 <!doctype html>
@@ -58,10 +69,12 @@ const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `
 <title>{title}</title>
 <meta name="description" content={description}>
 {noindex && <meta name="robots" content="noindex">}
+{!noindex && <>
 <link rel="canonical" href={canonical}>
 <link rel="alternate" hreflang="en" href={new URL(enPath, site).href}>
 <link rel="alternate" hreflang="id" href={new URL(idPath, site).href}>
 <link rel="alternate" hreflang="x-default" href={new URL(enPath, site).href}>
+</>}
 <link rel="alternate" type="application/rss+xml" title="AIU" href={lang === 'en' ? '/rss.xml' : '/id/rss.xml'}>
 <meta name="theme-color" content="#f4f3ef">
 <meta property="og:type" content={ogType}>
@@ -71,6 +84,7 @@ const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `
 <meta property="og:url" content={canonical}>
 <meta property="og:image" content={ogImage ? new URL(ogImage, site).href : `${site}/og.jpg`}>
 <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'id_ID'}>
+<meta property="og:locale:alternate" content={lang === 'en' ? 'id_ID' : 'en_US'}>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -81,7 +95,7 @@ const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `
 <link rel="preload" href="/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/sc/scrollcraft.css">
 <slot name="head" />
-<script type="application/ld+json" set:html={JSON.stringify([org, webSite, ...jsonld])}></script>
+<script type="application/ld+json" set:html={JSON.stringify([org, webSite, ...crumbLd, ...jsonld])}></script>
 </head>
 <body>
 <Nav lang={lang} current={route} alt={altPath} solid={solidNav} />
