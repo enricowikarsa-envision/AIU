@@ -1,7 +1,10 @@
 /* AIU background textures (website-only aura exception).
    <canvas data-bgfx="smear|fluteprism|prism|stipple|fluted|dotgrid" data-night data-layout>: a live WebGL texture in the
    pillar colours. Draws only while on screen; one still frame under reduced motion.
-   smear: soft corrupted texture that heals as the visitor scrolls through its section. */
+   smear: soft corrupted texture that heals as the visitor scrolls through its section.
+   Start: the textures wait until about 2.5 s after the page has loaded, so the first seconds
+   (loading, first taps) stay light. Until then the CSS aura shows; at each texture's first
+   frame the canvas fades in and the aura fades out (CSS: .is-live, .has-bgfx). */
 (function () {
   var cv = [].slice.call(document.querySelectorAll('canvas[data-bgfx]'));
   if (!cv.length) return;
@@ -119,7 +122,7 @@
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 
   var items = [];
-  cv.forEach(function (c) {
+  function init(c) {
     var kind = c.getAttribute('data-bgfx'); if (!BODY[kind]) return;
     var gl = c.getContext('webgl', { antialias: false, alpha: false });
     if (!gl) return;
@@ -140,9 +143,9 @@
     gl.uniform1f(u.N, night ? 1 : 0);
     var lay = LAYOUT[c.getAttribute('data-layout')] || LAYOUT[kind];
     gl.uniform4fv(u.P1, lay[0]); gl.uniform4fv(u.P2, lay[1]);
-    c.classList.add('is-live'); c.parentElement.classList.add('has-bgfx');
-    items.push({ c: c, gl: gl, u: u, kind: kind, vis: false, dirty: true, heal: c.closest('[data-bgfx-heal]'), seed: +(c.getAttribute('data-seed') || 0) });
-  });
+    var it = { c: c, gl: gl, u: u, kind: kind, vis: false, dirty: true, shown: false, heal: c.closest('[data-bgfx-heal]'), seed: +(c.getAttribute('data-seed') || 0) };
+    items.push(it); io.observe(c);
+  }
 
   function healOf(it) {
     if (!it.heal) return 0;
@@ -160,19 +163,33 @@
     gl.uniform1f(it.u.H, reduce ? 0.85 : healOf(it));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     it.dirty = false;
+    if (!it.shown) { it.shown = true; c.classList.add('is-live'); c.parentElement.classList.add('has-bgfx'); }
   }
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { items.forEach(function (it) { if (it.c === e.target) { it.vis = e.isIntersecting; it.dirty = true; } }); });
   }, { rootMargin: '120px 0px' });
-  items.forEach(function (it) { io.observe(it.c); });
   addEventListener('resize', function () { items.forEach(function (it) { it.dirty = true; }); });
   addEventListener('scroll', function () { items.forEach(function (it) { if (it.heal) it.dirty = true; }); }, { passive: true });
 
-  var t0 = performance.now(), base = 12, frozen = false;
+  var t0 = 0, base = 12, frozen = false;
   window.__bgfx = { items: items, freeze: function (t) { frozen = true; base = t; items.forEach(function (it) { it.dirty = true; }); }, draw: draw };
-  (function loop(now) {
+  function loop(now) {
     var still = reduce || frozen, t = base + (still ? 0 : (now - t0) / 1000);
     for (var i = 0; i < items.length; i++) { var it = items[i]; if (it.vis && (!still || it.dirty)) draw(it, t); }
     requestAnimationFrame(loop);
-  })(t0);
+  }
+  /* start drawing, then set up one canvas per idle slot (shader compiles stay short),
+     the ones on screen first */
+  var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1); };
+  function onScreen(c) { var r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
+  function start() {
+    var queue = cv.filter(onScreen).concat(cv.filter(function (c) { return !onScreen(c); }));
+    t0 = performance.now(); requestAnimationFrame(loop);
+    (function next() {
+      if (!queue.length) return;
+      idle(function () { init(queue.shift()); next(); }, { timeout: 300 });
+    })();
+  }
+  function later() { setTimeout(start, 2500); }
+  if (document.readyState === 'complete') later(); else addEventListener('load', later);
 })();

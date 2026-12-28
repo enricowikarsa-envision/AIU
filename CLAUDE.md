@@ -58,7 +58,7 @@ The design system is a claude.ai artifact; these are the parts that matter here.
 
 ## Live textures (`public/sc/bgfx.js`)
 
-`<canvas class="bgfx" data-bgfx="KIND">` inside a positioned parent. Draws only while on screen, a still frame under reduced motion; if WebGL fails the CSS aura stays. When live, the parent gets `.has-bgfx`, which hides its CSS `.aura` and `.grain` (except the hero grain).
+`<canvas class="bgfx" data-bgfx="KIND">` inside a positioned parent. Draws only while on screen, a still frame under reduced motion; if WebGL fails the CSS aura stays. The textures start about 2.5 s after the page `load` event (set up one canvas per idle slot, on-screen ones first), so loading and first taps stay light: on Lighthouse mobile this took Home from about 46 to 72, Training 60 to 81, Services 52 to 80 (December 2026). Until a canvas draws its first frame the CSS aura shows; at that frame the canvas gets `.is-live` (fades in) and the parent gets `.has-bgfx`, which fades out its CSS `.aura` and `.grain` (except the hero grain).
 
 Attributes: `data-bg="#hex"` base colour, `data-night` dark mode, `data-seed="n"` animation offset, and `data-bgfx-heal` on an ancestor makes `smear` heal (clean) over the first ~35% of that section's scroll. Blob placement per kind is in `LAYOUT`.
 
