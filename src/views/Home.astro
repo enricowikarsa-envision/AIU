@@ -103,7 +103,9 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 const scoreData = { bands: C.bands, recs: C.recs, strong: C.strong, startAt: C.startAt, names: nameNames, msg: C.scoreMsg, wa: WA };
 ---
 <Base lang={lang} title={C.title} description={C.desc} route="home" solidNav={false} jsonld={[faqLd]} heroImg={statues.hero.src}>
-<!-- 1 · HERO: pin + five planes. The peak. -->
+<!-- 1 · HERO: pin + five planes. The peak.
+     The spans are mirrored in global.css (#hero height, 320vh / 220vh) so the space is
+     reserved before the scroll engine runs: change both together. -->
 <section id="hero" data-sc-act="pin" data-sc-span="3.2" data-sc-span-sm="2.2" data-sc-drift="#f4f3ef" data-light="0" data-bgfx-heal>
   <div data-sc-stage class="hero__stage">
     <div class="h-aura aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>

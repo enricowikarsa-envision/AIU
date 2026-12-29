@@ -60,6 +60,17 @@ a { text-decoration: none; }
 .bar__logo svg { width: 100%; height: auto; }
 
 /* ================= ACT 1 · HERO (the peak) ================= */
+/* Reserve the pinned hero's scroll space from the first layout. The engine sets
+   height = span x 100vh and makes the stage sticky only when scrollcraft.js runs,
+   at the end of <body>. If the browser paints before that, the hero is 0px tall
+   (every stage child is absolute) and the next section jumps down by screens:
+   a layout shift of 1.0 on section.gap. These values match the engine's own
+   (data-sc-span="3.2", data-sc-span-sm="2.2" on #hero in Home.astro, and the
+   .sc-stage rules in scrollcraft.css), so nothing moves when it takes over.
+   Keep them in step with those attributes. */
+#hero { position: relative; height: 320vh; }
+#hero > .hero__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; z-index: var(--sc-z-stage); }
+@media (max-width: 860px) { #hero { height: 220vh; } }
 .hero__stage { background: #f1f0ec; }
 /* Reserve the pinned hero's space before the scroll engine mounts (it sets the same height
    inline: data-sc-span x 100vh, data-sc-span-sm on phones). Without this the hero is 0px tall
@@ -412,6 +423,10 @@ a { text-decoration: none; }
   .tabs::after { content: ""; flex: 0 0 1.6rem; }
 
   /* Four stages: a plain vertical stack instead of the sideways slide (see Base.astro) */
+  /* No compositor layer for the rail on phones, also before the swap: scrollcraft.css gives
+     [data-sc-pan] will-change: transform, and when Base.astro removes data-sc-pan at mount,
+     Chrome counts the layered rail as a layout shift although it is far below the fold. */
+  #approach .rail { will-change: auto; }
   #approach.sc-act--sm .method__stage { display: block; padding-block: clamp(3.5rem, 12vw, 5rem); }
   #approach.sc-act--sm .rail { display: flex; flex-direction: column; gap: 1rem; transform: none !important; }
   #approach.sc-act--sm .rail__lead { flex: none; padding-right: 0; margin-bottom: .8rem; }
