@@ -7,7 +7,7 @@ import ClientStrip from '../components/ClientStrip.astro';
 import Testimonials from '../components/Testimonials.astro';
 import { icon, INDUSTRY_ICONS } from '../data/icons';
 import { t, r, wa, type Lang } from '../i18n/ui';
-import { industries, alsoWorking, clients, cases, trainingResults, trainedAcross, ownProof, COLORS } from '../data/site';
+import { industries, alsoWorking, clients, cases, trainingResults, trainedAcross, ownProof, COLORS , statues } from '../data/site';
 import { industryHref, industryPhoto, CASE_NAMES } from '../data/industryPages';
 
 const { lang } = Astro.props as { lang: Lang };
@@ -64,7 +64,7 @@ const name = (w: any) => (typeof w === 'string' ? w : w[lang]);
 const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
 const lightOf: Record<string, number> = { [COLORS.blue]: 0, [COLORS.green]: 1, [COLORS.amber]: 2, [COLORS.coral]: 3 };
 ---
-<Base lang={lang} title={C.title} description={C.desc} route="industries" jsonld={[faqLd]}>
+<Base lang={lang} title={C.title} description={C.desc} route="industries" jsonld={[faqLd]} heroImg={statues.content.src}>
   <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="content" light={2} ph2="#d9533f" tex="dotgrid" seed={1}>
     <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
     <a class="btn btn--ghost" href="#results">{C.cases}</a>

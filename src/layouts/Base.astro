@@ -89,8 +89,8 @@ const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest?v=2">
-{heroImg && <link rel="preload" as="image" href={heroImg.replace(/\.webp$/, '-800.webp')} media="(max-width: 860px)" fetchpriority="high">}
-{heroImg && <link rel="preload" as="image" href={heroImg} media="(min-width: 861px)" fetchpriority="high">}
+{heroImg && <link rel="preload" as="image" href={heroImg.replace(/\.webp$/, '-800.webp')} media="(max-width: 860px)" fetchpriority="high" crossorigin>}
+{heroImg && <link rel="preload" as="image" href={heroImg} media="(min-width: 861px)" fetchpriority="high" crossorigin>}
 <link rel="preload" href="/fonts/Geist-Light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/sc/scrollcraft.css">
@@ -103,11 +103,8 @@ const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `
   <slot />
 </main>
 {footer && <Footer lang={lang} />}
-<script is:inline src="/sc/scrollcraft.js"></script>
-<script is:inline src="/sc/bgfx.js" defer></script>
-<script is:inline src="/sc/inner.js" defer></script>
 <script is:inline>
-/* Phones (860px and narrower), before the scroll engine mounts:
+/* Phones (860px and narrower), before the scroll engine loads:
    data-sc-span-sm replaces data-sc-span, so pinned acts hold the page for fewer screens;
    data-sc-act-sm replaces data-sc-act (a pan becomes a plain flow and its rail stacks in CSS);
    canvases marked data-bgfx-desktop are removed, so only the key textures stay live
@@ -121,6 +118,21 @@ if (matchMedia('(max-width: 860px)').matches) {
   });
   [].forEach.call(document.querySelectorAll('canvas[data-bgfx-desktop]'), function (c) { c.parentNode.removeChild(c); });
 }
+/* Pinned acts: reserve their scroll height and make their stage sticky now, exactly as the
+   engine does at mount (data-sc-span x 100vh, default 1.5; class sc-stage on the stage), so the
+   first paint already has the final layout even when scrollcraft.js arrives late. Without this,
+   a paint before mount shows short sections that then grow (CLS up to 1.0 on phones). */
+[].forEach.call(document.querySelectorAll('[data-sc-act="pin"], [data-sc-act="pan"], [data-sc-act="scrub"]'), function (el) {
+  el.style.height = (parseFloat(el.getAttribute('data-sc-span')) || 1.5) * 100 + 'vh';
+  el.classList.add('sc-act--pinned');
+  var st = el.querySelector('[data-sc-stage]') || el.querySelector('.sc-stage');
+  if (st) st.classList.add('sc-stage');
+});
+</script>
+<script is:inline src="/sc/scrollcraft.js"></script>
+<script is:inline src="/sc/bgfx.js" defer></script>
+<script is:inline src="/sc/inner.js" defer></script>
+<script is:inline>
 ScrollCraft.mount(document.body);
 /* Statues below the top of the page: set their light mask (a CSS mask image, which would
    otherwise download at once) only when they come within about a screen of view, so the

@@ -5,7 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import ClientStrip from '../components/ClientStrip.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
-import { COLORS, ORG_ID } from '../data/site';
+import { COLORS, ORG_ID , statues } from '../data/site';
 import { industryPages } from '../data/industryPages';
 
 const { lang, k } = Astro.props as { lang: Lang; k: string };
@@ -30,7 +30,7 @@ const crumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', i
   { '@type': 'ListItem', position: 3, name: C.label, item: new URL(self, site).href },
 ] };
 ---
-<Base lang={lang} title={C.title} description={C.desc} route="industries" enPath={EN_PATH} idPath={ID_PATH} jsonld={[serviceLd, faqLd, crumbLd]}>
+<Base lang={lang} title={C.title} description={C.desc} route="industries" enPath={EN_PATH} idPath={ID_PATH} jsonld={[serviceLd, faqLd, crumbLd]} heroImg={statues[page.statue as keyof typeof statues].src}>
   <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue={page.statue} light={0} tex="dotgrid" seed={5}>
     <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
     <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>

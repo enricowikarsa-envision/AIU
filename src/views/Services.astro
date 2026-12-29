@@ -7,7 +7,7 @@ import CtaBand from '../components/CtaBand.astro';
 import TrustGrid from '../components/TrustGrid.astro';
 import ClientStrip from '../components/ClientStrip.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
-import { pillars, steps, COLORS, faqCore, stages, criteria, buildList, ownership, engage, paths, trust, ORG_ID } from '../data/site';
+import { pillars, steps, COLORS, faqCore, stages, criteria, buildList, ownership, engage, paths, trust, ORG_ID , statues } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -97,7 +97,7 @@ const jsonld = pillars.map((p) => ({ '@context': 'https://schema.org', '@type': 
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: C.faq.map((f) => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) };
 const colors = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
 ---
-<Base lang={lang} title={C.title} description={C.desc} route="services" jsonld={[...jsonld, faqLd]}>
+<Base lang={lang} title={C.title} description={C.desc} route="services" jsonld={[...jsonld, faqLd]} heroImg={statues.automation.src}>
   <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="automation" light={1} tex="fluted" seed={2}>
     <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
     <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>

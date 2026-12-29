@@ -8,7 +8,7 @@ import ClientStrip from '../components/ClientStrip.astro';
 import LogoMarquee from '../components/LogoMarquee.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
 import { icon } from '../data/icons';
-import { pillars, team, teamLine, principles, stats, statsNote, story, beliefs, ecosystem, partners, trust, COLORS, ORG_ID } from '../data/site';
+import { pillars, team, teamLine, principles, stats, statsNote, story, beliefs, ecosystem, partners, trust, COLORS, ORG_ID , statues } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -55,7 +55,7 @@ const SOC = [['instagram', 'Instagram'], ['linkedin', 'LinkedIn']] as const;
 const fc = [COLORS.blue, COLORS.green, COLORS.amber, COLORS.coral];
 const BELIEF_ICONS = ['route', 'wrench', 'flow', 'person'];
 ---
-<Base lang={lang} title={C.title} description={C.desc} route="about" jsonld={people}>
+<Base lang={lang} title={C.title} description={C.desc} route="about" jsonld={people} heroImg={statues.advisory.src}>
   <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="advisory" light={3} tex="prism" seed={4}>
     <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
     <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>

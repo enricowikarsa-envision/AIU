@@ -61,6 +61,12 @@ a { text-decoration: none; }
 
 /* ================= ACT 1 · HERO (the peak) ================= */
 .hero__stage { background: #f1f0ec; }
+/* Reserve the pinned hero's space before the scroll engine mounts (it sets the same height
+   inline: data-sc-span x 100vh, data-sc-span-sm on phones). Without this the hero is 0px tall
+   at first paint and everything below jumps down at mount (CLS 1.0 in some Lighthouse runs). */
+#hero { height: 320vh; }
+.hero__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+@media (max-width: 860px) { #hero { height: 220vh; } }
 .hero__stage > * { position: absolute; }
 .h-aura { inset: 0; transform: translate3d(calc((var(--lx) - .5) * 4vw), calc(var(--push, 0) * -5vh), 0) scale(calc(1 + var(--push, 0) * .12)); }
 .h-aura i:nth-child(1) { width: 62vw; height: 62vw; right: -6vw; top: -26vw; background: rgb(var(--lc)); opacity: .62; }

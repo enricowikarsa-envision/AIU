@@ -7,7 +7,7 @@ import ClientStrip from '../components/ClientStrip.astro';
 import Testimonials from '../components/Testimonials.astro';
 import { t, r, wa, type Lang } from '../i18n/ui';
 import { icon } from '../data/icons';
-import { pillars, stats, formats, modules, includes, programs, beyond, ecosystem, trainingFaq, COLORS, ORG_ID } from '../data/site';
+import { pillars, stats, formats, modules, includes, programs, beyond, ecosystem, trainingFaq, COLORS, ORG_ID , statues } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
@@ -64,7 +64,7 @@ const share = [14, 29, 50, 100];
 const mbCfg = JSON.stringify({ ...C.mb, formats: formats.map((f) => f.t[lang]) });
 const tick = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
-<Base lang={lang} title={C.title} description={C.desc} route="training" jsonld={[courseLd, modulesLd, faqLd]}>
+<Base lang={lang} title={C.title} description={C.desc} route="training" jsonld={[courseLd, modulesLd, faqLd]} heroImg={statues.training.src}>
   <PageHero lang={lang} label={C.label} title={C.h1} lede={C.lede} statue="training" light={0} tex="stipple" tag={{ t: pillars[0].brand, c: pillars[0].color }}>
     <a class="btn btn--blue" href={r('proposal', lang)}>{u.proposal}</a>
     <a class="btn btn--ghost" href={wa(u.ctaMsg)}>{u.cta}</a>

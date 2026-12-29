@@ -10,12 +10,14 @@ const sm = s.src.replace(/\.webp$/, '-800.webp');
 // A CSS mask image downloads as soon as the page renders, even when the <img> is lazy.
 // So only the top-of-page (eager) statue gets its mask in the HTML; the others carry it in
 // data-mask / data-mask-sm, and the script in Base.astro sets it when they come near the screen.
+// Browsers fetch CSS mask images in CORS mode, so the eager statue's <img> (and its preload in
+// Base.astro) is CORS too (crossorigin): image, preload and mask then share one download.
 const vars = `--src: url('${s.src}'); --src-sm: url('${sm}');`;
 ---
 <div class={`lit ${cls}`} style={`${eager ? vars : ''}${style}`} data-mask={eager ? undefined : s.src} data-mask-sm={eager ? undefined : sm}>
   <picture>
     <source media="(max-width: 860px)" srcset={sm}>
-    <img src={s.src} width={s.w} height={s.h} alt={s.alt[lang]} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async">
+    <img src={s.src} width={s.w} height={s.h} alt={s.alt[lang]} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} crossorigin={eager ? 'anonymous' : undefined} decoding="async">
   </picture>
   <div class="sheen sheen--c" aria-hidden="true"></div>
   <div class="sheen sheen--h" aria-hidden="true"></div>
