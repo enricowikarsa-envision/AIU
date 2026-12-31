@@ -4,7 +4,7 @@
 
 Name: AIU (tagline "AI for You"), formerly AI University & Agency (renamed December 2026). Service lines and their labels: Training (AIU for Business), Automation & Systems (AIU Labs), Content & Digital IP (AIU Studio), Advisory (AIU Advisory).
 
-Key facts (updated December 2026): 300+ companies trained and advised; 1,000+ professionals trained; 59+ sessions; 7 cities across Indonesia. Founding partners: Edward Santoso (Chief Growth Officer), Enrico Wikarsa (Chief Executive Officer), Kristian Ekachandra (Chief Operating Officer), Rizki Malik (Chief Marketing Officer). Training proposals within 2 working days; the first consultation is free. Contact: WhatsApp +62 851-4728-0296, aiuniversity2025@gmail.com.
+Key facts (updated December 2026): 300+ companies trained and advised; 1,000+ professionals trained; 59+ sessions; 7 cities across Indonesia. Leadership team: Edward Santoso (Chief Growth Officer), Enrico Wikarsa (Chief Executive Officer), Kristian Ekachandra (Chief Operating Officer), Rizki Malik (Chief Marketing Officer). Training proposals within 2 working days; the first consultation is free. Contact: WhatsApp +62 851-4728-0296, aiuniversity2025@gmail.com.
 
 Results include: Top Coach Indonesia (up to 15x team productivity after training), Chirobone Wellness (80% of sales closings handled by an AI chatbot CRM), MDS Retailing (Matahari) (12 of 12 teams shipped a working prototype in a 2-day program), InsurAktif (10x ROI with its first enterprise client).
 
@@ -13,7 +13,7 @@ Results include: Top Coach Indonesia (up to 15x team productivity after training
 - [Training](https://www.aiuna.id/training): formats, eight modules (including AI agents such as Hermes Agent and OpenClaw, AI assistants for work on Claude, ChatGPT or Microsoft Copilot, and AI for content marketing), what every program includes, recent programs, training FAQ
 - [Services](https://www.aiuna.id/services): how we work (four stages), four service lines, ways to engage, data and trust, FAQ
 - [Industries and case studies](https://www.aiuna.id/industries): eleven industries with challenges, use cases, proof and recommended start; six case studies; training results
-- [About](https://www.aiuna.id/about): why AIU exists, story (founded 2025 by AI practitioners; a first year of AI implementation, corporate training from early 2026, AIU Masterclass and AI Boss Camp, Forward Deployed AI since the second half of 2026), Forward Deployed AI explained, founding partners, beliefs, commitments
+- [About](https://www.aiuna.id/about): why AIU exists, story (founded 2025 by AI practitioners; a first year of AI implementation, corporate training from early 2026, AIU Masterclass and AI Boss Camp, Forward Deployed AI since the second half of 2026), Forward Deployed AI explained, leadership team, beliefs, commitments
 - [In-house AI training](https://www.aiuna.id/in-house-ai-training): in-house AI training for companies in Indonesia: formats, modules, how a program runs, cost range (Rp 15 million to about Rp 35 million), vendor checklist, data, cities, FAQ
 - [AI training for insurance agents](https://www.aiuna.id/industries/insurance): AI personal branding for agents (content, carousels, short video, motion graphics, personal landing page), programs for Manulife agencies Allstar Miracle, Team Gaspol and One Vision Finansial
 - [AI training for law firms](https://www.aiuna.id/industries/legal): legal research, contract review, drafting and verifying AI output; Assegaf Hamzah & Partners program
