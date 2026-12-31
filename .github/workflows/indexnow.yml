@@ -1,0 +1,77 @@
+# Tells IndexNow (Bing, and the search engines that share its index) about new or
+# changed blog articles once Vercel has finished deploying them to production.
+# Runs on Vercel's production deployment_status event, so URLs are only sent when
+# the new version is live. Manual run: Actions > IndexNow > Run workflow, with URLs.
+name: IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Full URLs on https://www.aiuna.id to submit, separated by spaces"
+        required: true
+
+permissions:
+  contents: read
+  deployments: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Collect URLs
+        id: urls
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          MANUAL_URLS: ${{ github.event.inputs.urls }}
+          SHA: ${{ github.event.deployment.sha }}
+          DEPLOY_ID: ${{ github.event.deployment.id }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            printf '%s\n' $MANUAL_URLS > urls.txt
+          else
+            # the production deployment before this one
+            PREV=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=Production&per_page=30" \
+              --jq "[.[] | select(.id < $DEPLOY_ID)][0].sha // empty")
+            if [ -z "$PREV" ] || ! git cat-file -e "$PREV" 2>/dev/null; then PREV="$SHA^"; fi
+            echo "Changed files $PREV..$SHA:"
+            git diff --name-only "$PREV" "$SHA" | tee changed.txt
+            bash scripts/indexnow-urls.sh < changed.txt > urls.txt
+          fi
+          echo "URLs to submit:"; cat urls.txt
+          echo "count=$(grep -c . urls.txt || true)" >> "$GITHUB_OUTPUT"
+      - name: Submit to IndexNow
+        if: steps.urls.outputs.count != '0'
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, sys
+          urls = [u.strip() for u in open("urls.txt") if u.strip().startswith("https://www.aiuna.id/")]
+          if not urls:
+              print("Nothing on www.aiuna.id to submit."); sys.exit(0)
+          body = json.dumps({
+              "host": "www.aiuna.id",
+              "key": "fb76222964963db685599bdc71303f98",
+              "keyLocation": "https://www.aiuna.id/fb76222964963db685599bdc71303f98.txt",
+              "urlList": urls,
+          }).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+              headers={"Content-Type": "application/json; charset=utf-8"}, method="POST")
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  print("IndexNow answered", r.status, "for", len(urls), "URLs")
+          except urllib.error.HTTPError as e:
+              print("IndexNow answered", e.code, e.read()[:300]); sys.exit(1)
+          PY
